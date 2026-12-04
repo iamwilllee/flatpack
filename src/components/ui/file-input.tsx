@@ -26,6 +26,18 @@ export type FileInputProps = {
 
 const size = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`)
 
+function syncFiles(input: HTMLInputElement | null, files: File[]) {
+  if (!input) return
+  if (files.length === 0) {
+    input.value = ''
+    return
+  }
+  if (typeof DataTransfer === 'undefined') return
+  const transfer = new DataTransfer()
+  files.forEach((file) => transfer.items.add(file))
+  input.files = transfer.files
+}
+
 /** Drop zone plus a file list. Click or drop; it only collects files, uploading is up to you. */
 export function FileInput({
   accept, multiple, maxSize, title = 'Drop files here or click to browse', hint, disabled, value, onFilesChange, onReject,
@@ -38,19 +50,13 @@ export function FileInput({
 
   const commit = (next: File[]) => {
     if (value === undefined) setInner(next)
+    else syncFiles(input.current, value) // The picker already changed the native FileList.
     onFilesChange?.(next)
   }
-  // Keep the real input in step with the list so native form submission and validation see it.
-  React.useEffect(() => {
-    const el = input.current
-    if (!el || typeof DataTransfer === 'undefined') return
-    const dt = new DataTransfer()
-    files.forEach((f) => dt.items.add(f))
-    el.files = dt.files
-  }, [files])
+  React.useLayoutEffect(() => syncFiles(input.current, files), [files])
 
   const add = (list: FileList | null) => {
-    if (!list) return
+    if (disabled || !list) return
     const all = Array.from(list)
     const ok = all.filter((f) => !maxSize || f.size <= maxSize)
     const bad = all.filter((f) => maxSize && f.size > maxSize)
@@ -94,7 +100,7 @@ export function FileInput({
               <FileIcon size={16} />
               <span>{f.name}</span>
               <span data-slot="file-list-size">{size(f.size)}</span>
-              <button type="button" data-slot="button" data-variant="ghost" data-size="icon" aria-label={removeLabel(f.name)} onClick={() => remove(i)} style={{ width: 'var(--fp-control-sm)', height: 'var(--fp-control-sm)' }}><X size={16} /></button>
+              <button type="button" data-slot="button" data-variant="ghost" data-size="icon" disabled={disabled} aria-label={removeLabel(f.name)} onClick={() => remove(i)} style={{ width: 'var(--fp-control-sm)', height: 'var(--fp-control-sm)' }}><X size={16} /></button>
             </li>
           ))}
         </ul>

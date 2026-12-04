@@ -165,9 +165,9 @@ test('themes swap accent and surface radius, in light and dark', async ({ page }
   const base = await read(null, 'light')
   expect(base.accent).toBe(base.ink) // the default theme keeps ink as its only accent
   expect(base.surface).toBe('0')
-  expect(await read('sage', 'light')).toMatchObject({ accent: '#236b4b', surface: '10px' })
-  expect(await read('sage', 'dark')).toMatchObject({ accent: '#a6d4aa', surface: '10px' })
-  expect(await read('catalog', 'dark')).toMatchObject({ accent: '#f5f5f5', surface: '4px' })
+  expect(await read('midcentury', 'light')).toMatchObject({ accent: '#a95335', surface: '5px' })
+  expect(await read('midcentury', 'dark')).toMatchObject({ accent: '#e6a58b', surface: '5px' })
+  expect(await read('bauhaus', 'dark')).toMatchObject({ accent: '#97abe5', surface: '0px' })
 })
 
 test('floating layers use their own radius, which themes and the square preset change', async ({ page }) => {
@@ -190,8 +190,8 @@ test('floating layers use their own radius, which themes and the square preset c
     expect(await radius({}, slot), slot).toBe('20px')
   }
   expect(await radius({ 'data-fp-shape': 'square' }, 'dialog-content')).toBe('0px')
-  expect(await radius({ 'data-fp-theme': 'catalog' }, 'dialog-content')).toBe('8px')
-  expect(await radius({ 'data-fp-theme': 'sage' }, 'dialog-content')).toBe('16px')
+  expect(await radius({ 'data-fp-theme': 'bauhaus' }, 'dialog-content')).toBe('8px')
+  expect(await radius({ 'data-fp-theme': 'cream' }, 'dialog-content')).toBe('16px')
   // Multi-line fields cannot be pills, so they take the same rounded radius.
   expect(await radius({}, 'composer')).toBe('20px')
   expect(await radius({}, 'textarea')).toBe('20px')
@@ -208,20 +208,20 @@ test.describe('gallery themes and site blocks', () => {
     await page.waitForSelector('.fp-tune-scope')
     const accent = () => page.locator('.fp-tune-scope').first().evaluate((el) => getComputedStyle(el).getPropertyValue('--fp-accent').trim())
     const before = await accent()
-    await page.getByRole('tab', { name: 'Sage' }).click()
-    await expect.poll(accent).toBe('#236b4b')
-    expect(before).not.toBe('#236b4b')
-    expect(page.url()).toContain('theme=sage')
+    await page.getByRole('tab', { name: 'Mid-century Modern' }).click()
+    await expect.poll(accent).toBe('#a95335')
+    expect(before).not.toBe('#a95335')
+    expect(page.url()).toContain('theme=midcentury')
     await page.reload()
-    await expect(page.getByRole('tab', { name: 'Sage' })).toHaveAttribute('aria-selected', 'true')
-    await page.getByRole('tab', { name: 'Flatpack' }).click()
+    await expect(page.getByRole('tab', { name: 'Mid-century Modern' })).toHaveAttribute('aria-selected', 'true')
+    await page.getByRole('tab', { name: 'Minimalist' }).click()
     expect(page.url()).not.toContain('theme=')
   })
 
   test('templates take the same theme switch', async ({ page }) => {
-    await page.goto('/#/templates?theme=catalog')
+    await page.goto('/#/templates?theme=bauhaus')
     await page.waitForSelector('.fp-tune-scope')
-    await expect(page.locator('.fp-tune-scope').first()).toHaveAttribute('data-fp-theme', 'catalog')
+    await expect(page.locator('.fp-tune-scope').first()).toHaveAttribute('data-fp-theme', 'bauhaus')
   })
 
   test('directory filters by search and category and offers a way out of empty results', async ({ page }) => {
@@ -259,7 +259,7 @@ test.describe('entrance reveal', () => {
     await expect(heading).toHaveAttribute('data-reveal', 'enter')
     await page.getByRole('button', { name: 'Replay' }).first().click()
     await expect(page.getByRole('heading', { name: 'Write it down once.' }).first()).toHaveCSS('animation-name', 'fp-reveal')
-    // The theme decides the pace: Sage moves 14px over 560ms, the default theme only fades.
+    // Interior themes inherit the default fade.
     const pace = (theme: string | null) => page.evaluate((t) => {
       const el = document.createElement('div')
       el.setAttribute('data-reveal', 'enter')
@@ -272,7 +272,7 @@ test.describe('entrance reveal', () => {
       return out
     }, theme)
     expect(await pace(null)).toEqual({ duration: 240, distance: '0px' })
-    expect(await pace('sage')).toEqual({ duration: 560, distance: '14px' })
+    expect(await pace('bauhaus')).toEqual({ duration: 240, distance: '0px' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.reload()
     await expect(page.getByRole('heading', { name: 'Write it down once.' }).first()).toHaveCSS('animation-name', 'none')

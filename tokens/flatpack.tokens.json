@@ -501,100 +501,263 @@
           {
             "value": "flatpack",
             "code": "f",
-            "zh": "Flatpack",
-            "en": "Flatpack",
+            "zh": "简约风",
+            "en": "Minimalist",
             "zhDesc": "黑白、胶囊控件、直角内容面",
             "enDesc": "Black and white, pill controls, square surfaces",
-            "vars": {}
+            "vars": {},
+            "swatches": [
+              "#0a0a0a",
+              "#6b6b6b",
+              "#a3a3a3",
+              "#f5f5f5",
+              "#ffffff"
+            ]
           },
           {
-            "value": "catalog",
-            "code": "c",
-            "zh": "Catalog",
-            "en": "Catalog",
-            "zhDesc": "中性黑白、Arial 排版、内容面 4px 小圆角，适合商品目录和内容站",
-            "enDesc": "Neutral black and white, Arial, 4px surfaces. For catalogs and content sites",
+            "value": "midcentury",
+            "code": "midcentury",
+            "zh": "中古风",
+            "en": "Mid-century Modern",
+            "swatches": [
+              "#f6ecd6",
+              "#c28a46",
+              "#a95335",
+              "#667349",
+              "#4b332a"
+            ],
             "vars": {
-              "radius-surface": "4px",
+              "radius-control": "5px",
+              "radius-surface": "5px",
               "radius-floating": "8px",
-              "sans": "Arial, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-              "reveal-duration": "480ms",
-              "reveal-step": "50ms",
-              "reveal-distance": "10px",
-              "reveal-duration-sm": "400ms",
-              "reveal-distance-sm": "6px"
+              "panel-bg": "#4b332a",
+              "panel-ink": "#ffffff"
             },
             "light": {
-              "bg": "#ffffff",
-              "surface": "#f5f5f5",
-              "line": "#e3e3e3",
-              "line-strong": "#c4c4c4",
-              "muted": "#626262",
-              "ink": "#111111",
-              "accent": "#111111",
+              "bg": "#f6ecd6",
+              "surface": "#ede3cd",
+              "line": "#d6c9b5",
+              "line-strong": "#ab9b8a",
+              "muted": "#7b675a",
+              "ink": "#4b332a",
+              "accent": "#a95335",
               "on-accent": "#ffffff",
-              "danger": "#ad2828",
-              "success": "#2e7d32",
-              "scrim": "rgba(0, 0, 0, 0.4)"
+              "danger": "#952b30",
+              "success": "#316643",
+              "scrim": "rgba(0, 0, 0, 0.42)"
             },
             "dark": {
-              "bg": "#121212",
-              "surface": "#242424",
-              "line": "#383838",
-              "line-strong": "#5a5a5a",
-              "muted": "#b3b3b3",
-              "ink": "#f5f5f5",
-              "accent": "#f5f5f5",
-              "on-accent": "#121212",
-              "danger": "#ff9b9b",
-              "success": "#66bb6a",
-              "scrim": "rgba(0, 0, 0, 0.7)"
-            }
+              "bg": "#241d1a",
+              "surface": "#2f2824",
+              "line": "#4d4642",
+              "line-strong": "#827c76",
+              "muted": "#beb9b0",
+              "ink": "#faf6ea",
+              "accent": "#e6a58b",
+              "on-accent": "#151515",
+              "danger": "#ffaca6",
+              "success": "#a8dbbc",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "zhDesc": "胡桃木与赤陶",
+            "enDesc": "Walnut and terracotta"
           },
           {
-            "value": "sage",
-            "code": "s",
-            "zh": "Sage",
-            "en": "Sage",
-            "zhDesc": "绿色强调、柔和灰底、10px 圆角，适合工具、SaaS 和会员工作台",
-            "enDesc": "Green accent, soft gray-green ground, 10px radius. For tools, SaaS and member workspaces",
+            "value": "industrial",
+            "code": "industrial",
+            "zh": "工业风",
+            "en": "Industrial",
+            "swatches": [
+              "#191d20",
+              "#323a40",
+              "#cad1d3",
+              "#ff731a",
+              "#f1f3ef"
+            ],
             "vars": {
-              "radius-control": "10px",
-              "radius-surface": "10px",
-              "radius-floating": "16px",
-              "sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
-              "reveal-duration": "560ms",
-              "reveal-step": "70ms",
-              "reveal-distance": "14px",
-              "reveal-duration-sm": "440ms",
-              "reveal-distance-sm": "8px"
+              "radius-control": "2px",
+              "radius-surface": "2px",
+              "radius-floating": "8px",
+              "panel-bg": "#323a40",
+              "panel-ink": "#ffffff"
             },
             "light": {
-              "bg": "#f8f9f7",
-              "surface": "#f0f2ee",
-              "line": "#e1e6df",
-              "line-strong": "#c3ccc1",
-              "muted": "#656f66",
-              "ink": "#202722",
-              "accent": "#236b4b",
-              "on-accent": "#ffffff",
-              "danger": "#c3453d",
-              "success": "#2e7d32",
-              "scrim": "rgba(20, 26, 22, 0.4)"
+              "bg": "#191d20",
+              "surface": "#24282a",
+              "line": "#424647",
+              "line-strong": "#787b7b",
+              "muted": "#b5b7b5",
+              "ink": "#f1f3ef",
+              "accent": "#ff731a",
+              "on-accent": "#151515",
+              "danger": "#ffaca6",
+              "success": "#a8dbbc",
+              "scrim": "rgba(0, 0, 0, 0.42)"
             },
             "dark": {
-              "bg": "#141a16",
-              "surface": "#1b231d",
-              "line": "#323d33",
-              "line-strong": "#4c5a4d",
-              "muted": "#a1ada0",
-              "ink": "#edf0ea",
-              "accent": "#a6d4aa",
-              "on-accent": "#16271b",
-              "danger": "#f38c85",
-              "success": "#66bb6a",
-              "scrim": "rgba(0, 0, 0, 0.7)"
-            }
+              "bg": "#141616",
+              "surface": "#202222",
+              "line": "#414242",
+              "line-strong": "#7b7d7d",
+              "muted": "#bdbebe",
+              "ink": "#ffffff",
+              "accent": "#ffc098",
+              "on-accent": "#151515",
+              "danger": "#ffaca6",
+              "success": "#a8dbbc",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "zhDesc": "石墨与信号橙",
+            "enDesc": "Graphite and signal orange"
+          },
+          {
+            "value": "song",
+            "code": "song",
+            "zh": "宋式风",
+            "en": "Song Dynasty",
+            "swatches": [
+              "#f7f8f2",
+              "#afccc1",
+              "#785c43",
+              "#9d4035",
+              "#233f39"
+            ],
+            "vars": {
+              "radius-control": "3px",
+              "radius-surface": "3px",
+              "radius-floating": "8px",
+              "panel-frame": "1px solid currentColor",
+              "panel-title-weight": "400",
+              "theme-heading": "Georgia, \"Songti SC\", \"STSong\", serif"
+            },
+            "light": {
+              "panel-bg": "#afccc1",
+              "panel-ink": "#233f39",
+              "bg": "#f7f8f2",
+              "surface": "#e9eee8",
+              "line": "#cccfc5",
+              "line-strong": "#98a39a",
+              "muted": "#5e7169",
+              "ink": "#233f39",
+              "accent": "#233f39",
+              "on-accent": "#ffffff",
+              "danger": "#952b30",
+              "success": "#316643",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "dark": {
+              "panel-bg": "#304b44",
+              "panel-ink": "#e1ece5",
+              "bg": "#17201e",
+              "surface": "#222b29",
+              "line": "#424946",
+              "line-strong": "#7b7f7b",
+              "muted": "#babcb7",
+              "ink": "#faf8f2",
+              "accent": "#9ca9a6",
+              "on-accent": "#151515",
+              "danger": "#ffaca6",
+              "success": "#a8dbbc",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "zhDesc": "宣纸与青瓷",
+            "enDesc": "Rice paper and celadon"
+          },
+          {
+            "value": "cream",
+            "code": "cream",
+            "zh": "奶油风",
+            "en": "Cream Style",
+            "swatches": [
+              "#fffaef",
+              "#f2e4cf",
+              "#e7bf9f",
+              "#995d46",
+              "#42342d"
+            ],
+            "vars": {
+              "radius-control": "999px",
+              "radius-surface": "16px",
+              "radius-floating": "16px",
+              "panel-bg": "#42342d",
+              "panel-ink": "#ffffff"
+            },
+            "light": {
+              "bg": "#fffaef",
+              "surface": "#f6f0e5",
+              "line": "#dbd4ca",
+              "line-strong": "#aca39a",
+              "muted": "#776b63",
+              "ink": "#42342d",
+              "accent": "#995d46",
+              "on-accent": "#ffffff",
+              "danger": "#952b30",
+              "success": "#316643",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "dark": {
+              "bg": "#211d1b",
+              "surface": "#2c2826",
+              "line": "#4b4745",
+              "line-strong": "#837f7c",
+              "muted": "#c1beb9",
+              "ink": "#fffcf7",
+              "accent": "#d1b6ac",
+              "on-accent": "#151515",
+              "danger": "#ffaca6",
+              "success": "#a8dbbc",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "zhDesc": "奶油白与杏色",
+            "enDesc": "Cream and apricot"
+          },
+          {
+            "value": "bauhaus",
+            "code": "bauhaus",
+            "zh": "包豪斯",
+            "en": "Bauhaus",
+            "swatches": [
+              "#f2f2f2",
+              "#171719",
+              "#1745c5",
+              "#de382b",
+              "#f5c335"
+            ],
+            "vars": {
+              "radius-control": "2px",
+              "radius-surface": "0px",
+              "radius-floating": "8px",
+              "panel-bg": "#171719",
+              "panel-ink": "#ffffff"
+            },
+            "light": {
+              "bg": "#f2f2f2",
+              "surface": "#e6e6e6",
+              "line": "#cccccc",
+              "line-strong": "#939393",
+              "muted": "#555555",
+              "ink": "#171719",
+              "accent": "#1745c5",
+              "on-accent": "#ffffff",
+              "danger": "#952b30",
+              "success": "#316643",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "dark": {
+              "bg": "#141414",
+              "surface": "#201f1f",
+              "line": "#40403e",
+              "line-strong": "#7a7976",
+              "muted": "#bab9b5",
+              "ink": "#fbf9f3",
+              "accent": "#97abe5",
+              "on-accent": "#151515",
+              "danger": "#ffaca6",
+              "success": "#a8dbbc",
+              "scrim": "rgba(0, 0, 0, 0.42)"
+            },
+            "zhDesc": "原色与几何",
+            "enDesc": "Primary colours and geometry"
           }
         ]
       }
@@ -643,27 +806,20 @@
         "values": {
           "shape": "square"
         }
-      },
-      {
-        "id": "catalog",
-        "zh": "Catalog",
-        "en": "Catalog",
-        "zhDesc": "商品目录、内容站",
-        "enDesc": "Catalogs and content sites",
-        "values": {
-          "theme": "catalog"
-        }
-      },
-      {
-        "id": "sage",
-        "zh": "Sage",
-        "en": "Sage",
-        "zhDesc": "工具、SaaS、工作台",
-        "enDesc": "Tools, SaaS, workspaces",
-        "values": {
-          "theme": "sage"
-        }
       }
+    ],
+    "retiredThemeCodes": [
+      "c",
+      "s",
+      "parisian",
+      "nordic",
+      "minimal",
+      "timber",
+      "italian",
+      "luxe",
+      "wabi",
+      "courtyard",
+      "classical"
     ]
   },
   "layout": {

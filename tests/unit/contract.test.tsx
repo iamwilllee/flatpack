@@ -373,6 +373,27 @@ describe('Tree, Carousel, Calendar', () => {
     expect(onIndexChange).toHaveBeenCalledWith(1)
     expect(screen.getByRole('group', { name: 'Bild 2 von 3' })).toBeInTheDocument()
   })
+  it('positions an uncontrolled Carousel on its default slide at mount', () => {
+    const offset = vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.textContent === 'c' ? 640 : 0
+    })
+    const scroll = vi.spyOn(Element.prototype, 'scrollTo')
+    try {
+      render(<Carousel slides={['a', 'b', 'c']} defaultIndex={2} />)
+      expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ left: 640 }))
+      expect(screen.getByText('3 / 3')).toBeVisible()
+    } finally {
+      offset.mockRestore()
+      scroll.mockRestore()
+    }
+  })
+  it('moves from the focused day in the displayed month', async () => {
+    render(<Calendar defaultMonth={new Date(2042, 3, 1)} locale="en-US" />)
+    const first = screen.getByRole('gridcell', { name: /April 1, 2042/ })
+    first.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    await vi.waitFor(() => expect(screen.getByRole('gridcell', { name: /April 2, 2042/ })).toHaveFocus())
+  })
   it('Calendar follows `month` and localizes its buttons', async () => {
     const onMonthChange = vi.fn()
     render(<Calendar month={new Date(2026, 0, 1)} onMonthChange={onMonthChange} locale="en" previousMonthLabel="Vorheriger Monat" nextMonthLabel="Nächster Monat" />)
@@ -393,6 +414,24 @@ describe('DatePicker and FileInput in forms', () => {
     const onOpenChange = vi.fn()
     render(<DatePicker open aria-label="Due" onOpenChange={onOpenChange} locale="en" />)
     expect(await screen.findByRole('grid')).toBeInTheDocument()
+  })
+  it('restores the native input when the parent rejects the picked file', async () => {
+    const change = vi.fn()
+    render(<FileInput required name="attachment" aria-label="Attachment" value={[]} onFilesChange={change} />)
+    const input = screen.getByLabelText<HTMLInputElement>('Attachment')
+    const next = new File(['new'], 'new.txt')
+    await userEvent.upload(input, next)
+    expect(change).toHaveBeenCalledWith([next])
+    expect(input.files).toHaveLength(0)
+    expect(input.validity.valueMissing).toBe(true)
+  })
+  it('disables removal of existing files', async () => {
+    const change = vi.fn()
+    render(<FileInput disabled value={[new File(['x'], 'report.pdf')]} onFilesChange={change} />)
+    const remove = screen.getByRole('button', { name: 'Remove report.pdf' })
+    expect(remove).toBeDisabled()
+    await userEvent.click(remove)
+    expect(change).not.toHaveBeenCalled()
   })
   it('FileInput is controlled, named and localizable', async () => {
     const file = new File(['x'], 'plan.pdf', { type: 'application/pdf' })

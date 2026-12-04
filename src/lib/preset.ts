@@ -3,12 +3,13 @@
 //   fp1-<one option code per dial, in dial order>
 import tokens from '../../tokens/flatpack.tokens.json'
 
-export type DialOption = { value: string; code: string; zh: string; en: string; vars: Record<string, string>; webfont?: string; gray?: Record<string, string>; zhDesc?: string; enDesc?: string; light?: Record<string, string>; dark?: Record<string, string> }
+export type DialOption = { value: string; code: string; zh: string; en: string; vars: Record<string, string>; swatches?: string[]; webfont?: string; gray?: Record<string, string>; zhDesc?: string; enDesc?: string; light?: Record<string, string>; dark?: Record<string, string> }
 export type Dial = { id: string; zh: string; en: string; default: string; optional?: boolean; zhNote?: string; enNote?: string; options: DialOption[] }
 export type Preset = { id: string; zh: string; en: string; zhDesc: string; enDesc: string; values: Record<string, string> }
 export type Values = Record<string, string>
 
 export const DIALS = tokens.tune.dials as unknown as Dial[]
+export const THEMES = DIALS.find((dial) => dial.id === 'theme')!.options
 export const PRESETS = tokens.tune.presets as unknown as Preset[]
 export const DEFAULTS: Values = Object.fromEntries(DIALS.map((d) => [d.id, d.default]))
 
@@ -24,6 +25,10 @@ export function decodePreset(code: string): Values | null {
   if (parts.shift() !== 'fp1' || parts.length > DIALS.length) return null
   const out: Values = {}
   for (let i = 0; i < DIALS.length; i++) {
+    if (DIALS[i].id === 'theme' && tokens.tune.retiredThemeCodes.includes(parts[i])) {
+      out.theme = DIALS[i].default
+      continue
+    }
     const o = i < parts.length ? DIALS[i].options.find((x) => x.code === parts[i]) : DIALS[i].options.find((x) => x.value === DIALS[i].default)
     if (!o) return null
     out[DIALS[i].id] = o.value

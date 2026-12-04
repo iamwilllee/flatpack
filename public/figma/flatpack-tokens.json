@@ -444,33 +444,33 @@
       "type": "sizing"
     }
   },
-  "theme-catalog-light": {
+  "theme-midcentury-light": {
     "bg": {
-      "value": "#ffffff",
+      "value": "#f6ecd6",
       "type": "color"
     },
     "surface": {
-      "value": "#f5f5f5",
+      "value": "#ede3cd",
       "type": "color"
     },
     "line": {
-      "value": "#e3e3e3",
+      "value": "#d6c9b5",
       "type": "color"
     },
     "line-strong": {
-      "value": "#c4c4c4",
+      "value": "#ab9b8a",
       "type": "color"
     },
     "muted": {
-      "value": "#626262",
+      "value": "#7b675a",
       "type": "color"
     },
     "ink": {
-      "value": "#111111",
+      "value": "#4b332a",
       "type": "color"
     },
     "accent": {
-      "value": "#111111",
+      "value": "#a95335",
       "type": "color"
     },
     "on-accent": {
@@ -478,19 +478,23 @@
       "type": "color"
     },
     "danger": {
-      "value": "#ad2828",
+      "value": "#952b30",
       "type": "color"
     },
     "success": {
-      "value": "#2e7d32",
+      "value": "#316643",
       "type": "color"
     },
     "scrim": {
-      "value": "rgba(0, 0, 0, 0.4)",
+      "value": "rgba(0, 0, 0, 0.42)",
       "type": "color"
     },
+    "radius-control": {
+      "value": "5",
+      "type": "borderRadius"
+    },
     "radius-surface": {
-      "value": "4",
+      "value": "5",
       "type": "borderRadius"
     },
     "radius-floating": {
@@ -498,79 +502,191 @@
       "type": "borderRadius"
     }
   },
-  "theme-catalog-dark": {
+  "theme-midcentury-dark": {
     "bg": {
-      "value": "#121212",
+      "value": "#241d1a",
       "type": "color"
     },
     "surface": {
-      "value": "#242424",
+      "value": "#2f2824",
       "type": "color"
     },
     "line": {
-      "value": "#383838",
+      "value": "#4d4642",
       "type": "color"
     },
     "line-strong": {
-      "value": "#5a5a5a",
+      "value": "#827c76",
       "type": "color"
     },
     "muted": {
-      "value": "#b3b3b3",
+      "value": "#beb9b0",
       "type": "color"
     },
     "ink": {
-      "value": "#f5f5f5",
+      "value": "#faf6ea",
       "type": "color"
     },
     "accent": {
-      "value": "#f5f5f5",
+      "value": "#e6a58b",
       "type": "color"
     },
     "on-accent": {
-      "value": "#121212",
+      "value": "#151515",
       "type": "color"
     },
     "danger": {
-      "value": "#ff9b9b",
+      "value": "#ffaca6",
       "type": "color"
     },
     "success": {
-      "value": "#66bb6a",
+      "value": "#a8dbbc",
       "type": "color"
     },
     "scrim": {
-      "value": "rgba(0, 0, 0, 0.7)",
+      "value": "rgba(0, 0, 0, 0.42)",
       "type": "color"
     }
   },
-  "theme-sage-light": {
+  "theme-industrial-light": {
     "bg": {
-      "value": "#f8f9f7",
+      "value": "#191d20",
       "type": "color"
     },
     "surface": {
-      "value": "#f0f2ee",
+      "value": "#24282a",
       "type": "color"
     },
     "line": {
-      "value": "#e1e6df",
+      "value": "#424647",
       "type": "color"
     },
     "line-strong": {
-      "value": "#c3ccc1",
+      "value": "#787b7b",
       "type": "color"
     },
     "muted": {
-      "value": "#656f66",
+      "value": "#b5b7b5",
       "type": "color"
     },
     "ink": {
-      "value": "#202722",
+      "value": "#f1f3ef",
       "type": "color"
     },
     "accent": {
-      "value": "#236b4b",
+      "value": "#ff731a",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "2",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "2",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "8",
+      "type": "borderRadius"
+    }
+  },
+  "theme-industrial-dark": {
+    "bg": {
+      "value": "#141616",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#202222",
+      "type": "color"
+    },
+    "line": {
+      "value": "#414242",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#7b7d7d",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#bdbebe",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#ffc098",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    }
+  },
+  "theme-song-light": {
+    "panel-bg": {
+      "value": "#afccc1",
+      "type": "color"
+    },
+    "panel-ink": {
+      "value": "#233f39",
+      "type": "color"
+    },
+    "bg": {
+      "value": "#f7f8f2",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#e9eee8",
+      "type": "color"
+    },
+    "line": {
+      "value": "#cccfc5",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#98a39a",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#5e7169",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#233f39",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#233f39",
       "type": "color"
     },
     "on-accent": {
@@ -578,23 +694,135 @@
       "type": "color"
     },
     "danger": {
-      "value": "#c3453d",
+      "value": "#952b30",
       "type": "color"
     },
     "success": {
-      "value": "#2e7d32",
+      "value": "#316643",
       "type": "color"
     },
     "scrim": {
-      "value": "rgba(20, 26, 22, 0.4)",
+      "value": "rgba(0, 0, 0, 0.42)",
       "type": "color"
     },
     "radius-control": {
-      "value": "10",
+      "value": "3",
       "type": "borderRadius"
     },
     "radius-surface": {
-      "value": "10",
+      "value": "3",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "8",
+      "type": "borderRadius"
+    }
+  },
+  "theme-song-dark": {
+    "panel-bg": {
+      "value": "#304b44",
+      "type": "color"
+    },
+    "panel-ink": {
+      "value": "#e1ece5",
+      "type": "color"
+    },
+    "bg": {
+      "value": "#17201e",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#222b29",
+      "type": "color"
+    },
+    "line": {
+      "value": "#424946",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#7b7f7b",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#babcb7",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#faf8f2",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#9ca9a6",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    }
+  },
+  "theme-cream-light": {
+    "bg": {
+      "value": "#fffaef",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#f6f0e5",
+      "type": "color"
+    },
+    "line": {
+      "value": "#dbd4ca",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#aca39a",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#776b63",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#42342d",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#995d46",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#952b30",
+      "type": "color"
+    },
+    "success": {
+      "value": "#316643",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "999",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "16",
       "type": "borderRadius"
     },
     "radius-floating": {
@@ -602,49 +830,153 @@
       "type": "borderRadius"
     }
   },
-  "theme-sage-dark": {
+  "theme-cream-dark": {
     "bg": {
-      "value": "#141a16",
+      "value": "#211d1b",
       "type": "color"
     },
     "surface": {
-      "value": "#1b231d",
+      "value": "#2c2826",
       "type": "color"
     },
     "line": {
-      "value": "#323d33",
+      "value": "#4b4745",
       "type": "color"
     },
     "line-strong": {
-      "value": "#4c5a4d",
+      "value": "#837f7c",
       "type": "color"
     },
     "muted": {
-      "value": "#a1ada0",
+      "value": "#c1beb9",
       "type": "color"
     },
     "ink": {
-      "value": "#edf0ea",
+      "value": "#fffcf7",
       "type": "color"
     },
     "accent": {
-      "value": "#a6d4aa",
+      "value": "#d1b6ac",
       "type": "color"
     },
     "on-accent": {
-      "value": "#16271b",
+      "value": "#151515",
       "type": "color"
     },
     "danger": {
-      "value": "#f38c85",
+      "value": "#ffaca6",
       "type": "color"
     },
     "success": {
-      "value": "#66bb6a",
+      "value": "#a8dbbc",
       "type": "color"
     },
     "scrim": {
-      "value": "rgba(0, 0, 0, 0.7)",
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    }
+  },
+  "theme-bauhaus-light": {
+    "bg": {
+      "value": "#f2f2f2",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#e6e6e6",
+      "type": "color"
+    },
+    "line": {
+      "value": "#cccccc",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#939393",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#555555",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#171719",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#1745c5",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#952b30",
+      "type": "color"
+    },
+    "success": {
+      "value": "#316643",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "2",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "0",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "8",
+      "type": "borderRadius"
+    }
+  },
+  "theme-bauhaus-dark": {
+    "bg": {
+      "value": "#141414",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#201f1f",
+      "type": "color"
+    },
+    "line": {
+      "value": "#40403e",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#7a7976",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#bab9b5",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#fbf9f3",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#97abe5",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
       "type": "color"
     }
   },
@@ -709,10 +1041,16 @@
       "density-compact",
       "density-roomy",
       "gray-warm",
-      "theme-catalog-light",
-      "theme-catalog-dark",
-      "theme-sage-light",
-      "theme-sage-dark"
+      "theme-midcentury-light",
+      "theme-midcentury-dark",
+      "theme-industrial-light",
+      "theme-industrial-dark",
+      "theme-song-light",
+      "theme-song-dark",
+      "theme-cream-light",
+      "theme-cream-dark",
+      "theme-bauhaus-light",
+      "theme-bauhaus-dark"
     ]
   }
 }

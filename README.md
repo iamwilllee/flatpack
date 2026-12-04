@@ -7,7 +7,7 @@ English | [简体中文](./README.zh-CN.md)
 Flatpack UI is a React component library. Interactive parts are built on [Base UI](https://base-ui.com) (behavior, keyboard and accessibility), and the whole look lives in one stylesheet. You install it with the shadcn CLI, so the source is copied into your project and you own it.
 
 - **77 components** and **5 installable blocks** (login, settings, orders, chat, agent run)
-- **Light and dark**, three themes (Flatpack, Catalog, Sage) and a Create page to tune density, fonts and shape
+- **Light and dark**, six themes (Minimalist, Mid-century Modern, Industrial, Song Dynasty, Cream Style, Bauhaus) and a Create page to tune density, fonts and shape
 - **Made for AI too**: llms.txt, a Markdown page per component, an agent skill, and the shadcn MCP server
 
 Docs and live examples: **https://iamwilllee.github.io/flatpack/**
@@ -37,7 +37,7 @@ You need React 19, Tailwind CSS 4 and TypeScript.
 
 4. Remove any stock shadcn `:root` / `.dark` color variables. Flatpack defines its own.
 
-Light is the default. Dark mode is `data-theme="dark"` on `<html>`; to follow the system setting, set it from `matchMedia('(prefers-color-scheme: dark)')` before first paint. A theme other than the default is `data-fp-theme="sage"` (or `catalog`) on any element.
+Light is the default. Dark mode is `data-theme="dark"` on `<html>`; to follow the system setting, set it from `matchMedia('(prefers-color-scheme: dark)')` before first paint. A theme other than the default is `data-fp-theme="bauhaus"` on any element.
 
 Coming from shadcn/ui? [MIGRATION.md](./MIGRATION.md) lists what is renamed and how the tokens map.
 

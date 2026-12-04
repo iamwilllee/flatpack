@@ -55,6 +55,10 @@ export function Calendar(props: CalendarProps) {
   const days = Array.from({ length: 42 }, (_, i) => addDays(first, i))
   const disabled = (d: Date) => (!!min && d < startOfDay(min)) || (!!max && d > startOfDay(max))
 
+  const tabDay = days.find((d) => sameDay(d, focus) && !disabled(d))
+    ?? days.find((d) => d.getMonth() === month.getMonth() && !disabled(d))
+    ?? days.find((d) => !disabled(d))
+
   const range = props.mode === 'range' ? props.value : undefined
   const rangeEnd = range?.from && !range.to ? hover : range?.to ?? null
   const inRange = (d: Date) => {
@@ -76,17 +80,18 @@ export function Calendar(props: CalendarProps) {
   }
 
   const move = (d: Date) => {
+    if (disabled(d)) return
     setFocus(d)
     if (d.getMonth() !== month.getMonth() || d.getFullYear() !== month.getFullYear()) setMonth(new Date(d.getFullYear(), d.getMonth(), 1))
     requestAnimationFrame(() => grid.current?.querySelector<HTMLButtonElement>('[data-focus="true"]')?.focus())
   }
-  const onKeyDown = (e: React.KeyboardEvent) => {
+  const onKeyDown = (e: React.KeyboardEvent, day: Date) => {
     const k = e.key
     const step: Record<string, () => Date> = {
-      ArrowLeft: () => addDays(focus, -1), ArrowRight: () => addDays(focus, 1),
-      ArrowUp: () => addDays(focus, -7), ArrowDown: () => addDays(focus, 7),
-      PageUp: () => new Date(focus.getFullYear(), focus.getMonth() - 1, focus.getDate()),
-      PageDown: () => new Date(focus.getFullYear(), focus.getMonth() + 1, focus.getDate()),
+      ArrowLeft: () => addDays(day, -1), ArrowRight: () => addDays(day, 1),
+      ArrowUp: () => addDays(day, -7), ArrowDown: () => addDays(day, 7),
+      PageUp: () => new Date(day.getFullYear(), day.getMonth() - 1, day.getDate()),
+      PageDown: () => new Date(day.getFullYear(), day.getMonth() + 1, day.getDate()),
     }
     if (step[k]) { e.preventDefault(); move(step[k]()) }
   }
@@ -98,14 +103,14 @@ export function Calendar(props: CalendarProps) {
         <span data-slot="calendar-title" aria-live="polite">{title}</span>
         <button type="button" data-slot="button" data-variant="ghost" data-size="icon" aria-label={nextMonthLabel} onClick={() => setMonth(addMonths(month, 1))} style={{ width: 'var(--fp-control-sm)', height: 'var(--fp-control-sm)' }}><ChevronRight size={16} /></button>
       </div>
-      <div data-slot="calendar-grid" role="grid" ref={grid} onKeyDown={onKeyDown} onMouseLeave={() => setHover(null)}>
+      <div data-slot="calendar-grid" role="grid" ref={grid} onMouseLeave={() => setHover(null)}>
         <div role="row" data-slot="calendar-row">
           {weekdays.map((w, i) => <span key={i} data-slot="calendar-weekday" role="columnheader">{w}</span>)}
         </div>
         {Array.from({ length: Math.ceil(days.length / 7) }, (_, w) => days.slice(w * 7, w * 7 + 7)).map((week) => (
           <div role="row" data-slot="calendar-row" key={week[0].toISOString()}>
         {week.map((d) => {
-          const focusable = sameDay(d, focus) || (!days.some((x) => sameDay(x, focus)) && sameDay(d, month))
+          const focusable = sameDay(d, tabDay)
           return (
             <button
               key={d.toISOString()}
@@ -121,6 +126,7 @@ export function Calendar(props: CalendarProps) {
               aria-label={new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(d)}
               tabIndex={focusable ? 0 : -1}
               disabled={disabled(d)}
+              onKeyDown={(e) => onKeyDown(e, d)}
               onClick={() => choose(d)}
               onMouseEnter={() => setHover(d)}
             >

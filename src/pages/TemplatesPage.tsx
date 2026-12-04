@@ -105,7 +105,7 @@ export default function TemplatesPage() {
             { value: 'admin', label: t('tpl.admin') },
           ]}
         />
-        <div style={{ display: 'flex', gap: 'var(--fp-space-4)', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 'var(--fp-space-4)', alignItems: 'center', flexWrap: 'wrap', maxWidth: '100%' }}>
           <ThemeSwitch value={theme} onChange={setTheme} />
           <div role="group" aria-label="Device" style={{ display: 'flex' }}>
             <Button size="icon-sm" variant={device === 'desktop' ? 'default' : 'ghost'} onClick={() => setDevice('desktop')} aria-label="Desktop" aria-pressed={device === 'desktop'}><Monitor size={16} /></Button>

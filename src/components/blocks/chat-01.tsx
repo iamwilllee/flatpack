@@ -25,33 +25,60 @@ const echo = (text: string, signal: AbortSignal) =>
     signal.addEventListener('abort', () => { window.clearTimeout(t); reject(new DOMException('Aborted', 'AbortError')) })
   })
 
-let seq = 0
-const nextId = () => `m${++seq}`
+type Conversation = { draft: string; messages: ChatMessage[]; pending: AbortController | null }
+let messageSequence = 0
+const nextMessageId = () => `chat-message-${++messageSequence}`
+const empty: Conversation = { draft: '', messages: [], pending: null }
 
 /**
  * Assistant screen: a conversation list, the messages, and a Composer that sends with Enter and
  * stops a running reply. The conversation list folds away below 720px of its own width.
  */
 export function Chat01({ initialMessages = [], onSend = echo, conversations = ['Restock plan', 'Return policy copy', 'Q4 price check'] }: Chat01Props) {
-  const [messages, setMessages] = React.useState(initialMessages)
-  const [active, setActive] = React.useState(conversations[0])
-  const [pending, setPending] = React.useState<AbortController | null>(null)
+  const [created, setCreated] = React.useState<string[]>(() => conversations.length ? [] : ['Untitled chat'])
+  const names = [...new Set([...created, ...conversations])]
+  const [selected, setSelected] = React.useState(conversations[0] ?? 'Untitled chat')
+  const active = names.includes(selected) ? selected : names[0] ?? 'Untitled chat'
+  const [threads, setThreads] = React.useState(() => new Map<string, Conversation>([
+    [active, { ...empty, messages: initialMessages }],
+  ]))
+  const { messages, pending, draft } = threads.get(active) ?? empty
+  const requests = React.useRef(new Set<AbortController>())
   const end = React.useRef<HTMLDivElement>(null)
 
-  React.useEffect(() => { end.current?.scrollIntoView?.({ block: 'nearest' }) }, [messages, pending])
+  React.useEffect(() => {
+    const running = requests.current
+    return () => { for (const controller of running) controller.abort() }
+  }, [])
+  React.useEffect(() => { end.current?.scrollIntoView?.({ block: 'nearest' }) }, [active, messages, pending])
 
+  // Each handler keeps the conversation it was created for, even after a sidebar switch.
+  const update = (change: (thread: Conversation) => Conversation) => {
+    setThreads((previous) => new Map(previous).set(active, change(previous.get(active) ?? empty)))
+  }
   const send = async (text: string) => {
-    setMessages((m) => [...m, { id: nextId(), role: 'user', content: text }])
     const ctrl = new AbortController()
-    setPending(ctrl)
+    requests.current.add(ctrl)
+    const message: ChatMessage = { id: nextMessageId(), role: 'user', content: text }
+    update((thread) => ({ ...thread, messages: [...thread.messages, message], pending: ctrl }))
+    let content: React.ReactNode
     try {
-      const reply = await onSend(text, ctrl.signal)
-      if (!ctrl.signal.aborted) setMessages((m) => [...m, { id: nextId(), role: 'assistant', content: reply }])
+      content = await onSend(text, ctrl.signal)
     } catch {
-      if (!ctrl.signal.aborted) setMessages((m) => [...m, { id: nextId(), role: 'assistant', content: 'Something went wrong. Try again.' }])
+      content = 'Something went wrong. Try again.'
     } finally {
-      setPending((p) => (p === ctrl ? null : p))
+      requests.current.delete(ctrl)
     }
+    if (ctrl.signal.aborted) return
+    const reply: ChatMessage = { id: nextMessageId(), role: 'assistant', content }
+    update((thread) => ({ ...thread, messages: [...thread.messages, reply], pending: null }))
+  }
+  const newChat = () => {
+    const used = new Set([...names, active])
+    let name = 'Untitled chat'
+    for (let n = 2; used.has(name); n++) name = `Untitled chat ${n}`
+    setCreated([name, ...created])
+    setSelected(name)
   }
 
   return (
@@ -59,10 +86,10 @@ export function Chat01({ initialMessages = [], onSend = echo, conversations = ['
       <div data-slot="block-chat-layout">
         <Sidebar data-block-chat-list="" aria-label="Conversations">
           <div style={{ padding: 'var(--fp-space-3)' }}>
-            <Button size="sm" variant="outline" style={{ width: '100%' }} onClick={() => { pending?.abort(); setMessages([]) }}><Plus size={16} /> New chat</Button>
+            <Button size="sm" variant="outline" style={{ width: '100%' }} onClick={newChat}><Plus size={16} /> New chat</Button>
           </div>
           <SidebarSection label="Recent">
-            {conversations.map((c) => <SidebarItem key={c} active={c === active} icon={<MessageSquare size={16} />} onClick={() => setActive(c)}>{c}</SidebarItem>)}
+            {names.map((c) => <SidebarItem key={c} active={c === active} icon={<MessageSquare size={16} />} onClick={() => setSelected(c)}>{c}</SidebarItem>)}
           </SidebarSection>
         </Sidebar>
         <div data-slot="block-chat-main">
@@ -76,9 +103,11 @@ export function Chat01({ initialMessages = [], onSend = echo, conversations = ['
           </div>
           <div data-slot="block-chat-input">
             <Composer
+              value={draft}
+              onValueChange={(draft) => update((thread) => ({ ...thread, draft }))}
               placeholder="Ask anything"
               loading={pending != null}
-              onStop={() => { pending?.abort(); setPending(null) }}
+              onStop={() => { pending?.abort(); update((thread) => ({ ...thread, pending: null })) }}
               onSubmit={send}
               leading={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--fp-space-2)' }}><Kbd>⏎</Kbd> send · <Kbd>⇧⏎</Kbd> new line</span>}
               actions={<Button size="icon" variant="ghost" aria-label="Attach file"><Paperclip size={16} /></Button>}

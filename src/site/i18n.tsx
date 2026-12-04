@@ -126,6 +126,8 @@ const dict = {
   'blocks.all': { zh: '全部', en: 'All' },
 
   // create page
+  'create.themes': { zh: '主题', en: 'Themes' },
+  'create.adjustments': { zh: '微调', en: 'Adjustments' },
   'create.title': { zh: '调参', en: 'Create' },
   'create.sub': { zh: '只开放不破坏三条原则的设置', en: 'Only settings that keep the three rules' },
   'create.reset': { zh: '重置', en: 'Reset' },

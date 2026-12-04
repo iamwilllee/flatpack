@@ -35,7 +35,7 @@ export function Login01({ brand = 'Flatpack', headline = 'Build with clarity.', 
       <div data-slot="block-login-layout">
         <div data-slot="block-login-panel" className="fp-invert">
           <div style={{ fontWeight: 'var(--fp-weight-semibold)' }}>{brand}</div>
-          <div style={{ fontSize: 'var(--fp-text-2xl)', fontWeight: 'var(--fp-weight-semibold)', letterSpacing: 'var(--fp-tracking-display)', lineHeight: 1.1 }}>{headline}</div>
+          <div style={{ fontSize: 'var(--fp-text-2xl)', fontFamily: 'var(--fp-heading, var(--fp-theme-heading, var(--fp-sans)))', fontWeight: 'var(--fp-panel-title-weight, var(--fp-weight-semibold))', letterSpacing: 'var(--fp-tracking-display)', lineHeight: 1.1 }}>{headline}</div>
         </div>
         <div data-slot="block-login-form">
           <h2 style={{ fontSize: 'var(--fp-text-lg)', fontWeight: 'var(--fp-weight-semibold)', margin: '0 0 var(--fp-space-2)' }}>Sign in</h2>

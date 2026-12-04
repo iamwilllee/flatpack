@@ -10,9 +10,10 @@ import { CodeBlock } from '@/components/ui/code-block'
 import { Field, FieldControl } from '@/components/ui/field'
 import { Slider } from '@/components/ui/slider'
 import { Badge } from '@/components/ui/badge'
+import { CreateThemePicker } from '@/site/CreateThemePicker'
 import { screenMap } from '@/blocks/BlockScreens'
 import { useTheme, setTheme, followSystem, hasSavedTheme } from '@/site/theme'
-import { DIALS, PRESETS, DEFAULTS, encodePreset, decodePreset, scopeAttrs, cssVars, themeColors, webfonts, matchPreset, type Values } from '@/lib/preset'
+import { DIALS, THEMES, PRESETS, DEFAULTS, encodePreset, decodePreset, scopeAttrs, cssVars, themeColors, webfonts, matchPreset, type Values } from '@/lib/preset'
 
 // Only dials that keep the three rules are exposed. Shadow, blur and thickness are the rules
 // themselves; accent color and surface radius change only through a theme, as one unit.
@@ -52,9 +53,10 @@ function TypeSpecimen() {
 export default function CreatePage() {
   const { t, lang } = useI18n()
   const { theme } = useTheme()
-  const [vals, setVals] = useState<Values>(() => readHashPreset() ?? DEFAULTS)
+  const [vals, setVals] = useState<Values>(() => readHashPreset() ?? { ...DEFAULTS, theme: 'midcentury' })
   const [mode, setMode] = useState<'system' | 'light' | 'dark'>(() => (hasSavedTheme() ? theme : 'system'))
-  const [screen, setScreen] = useState<Screen>('type')
+  const [screen, setScreen] = useState<Screen>('login')
+  const [panel, setPanel] = useState<'themes' | 'adjustments'>('themes')
   const [codeInput, setCodeInput] = useState('')
   const [codeError, setCodeError] = useState(false)
   const [linkCopied, setLinkCopied] = useState(false)
@@ -110,6 +112,7 @@ export default function CreatePage() {
     return [...fonts, ...(fonts.length ? [''] : []), ':root {', ...(body.length ? body : ['  /* defaults: nothing to override */']), '}', ...palette].join('\n')
   }, [vals])
 
+  const selectedTheme = THEMES.find((option) => option.value === vals.theme)
   const Preview = screen === 'type' ? TypeSpecimen : screenMap[screen]
 
   return (
@@ -120,63 +123,71 @@ export default function CreatePage() {
             <h1 style={{ fontSize: 'var(--fp-text-lg)' }}>{t('create.title')}</h1>
             <div style={{ fontSize: 'var(--fp-text-sm)', color: 'var(--fp-muted)', marginTop: 'var(--fp-space-1)' }}>{t('create.sub')}</div>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => setVals(DEFAULTS)} title={t('create.reset')} aria-label={t('create.reset')}><RotateCcw size={16} /></Button>
+          <Button variant="ghost" size="icon" onClick={() => { setVals(DEFAULTS); setPanel('adjustments') }} title={t('create.reset')} aria-label={t('create.reset')}><RotateCcw size={16} /></Button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--fp-space-5)' }}>
-          <div>
-            <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)' }}>{t('create.preset')}</div>
-            <Select
-              aria-label={t('create.preset')}
-              value={preset ?? 'custom'}
-              options={[...PRESETS.map((p) => ({ value: p.id, label: `${L(p)} · ${lang === 'zh' ? p.zhDesc : p.enDesc}` })), ...(preset ? [] : [{ value: 'custom', label: t('create.custom') }])]}
-              onValueChange={(id) => { const p = PRESETS.find((x) => x.id === id); if (p) setVals({ ...DEFAULTS, ...p.values }) }}
-            />
-          </div>
+        <Segmented aria-label={t('create.title')} value={panel} onValueChange={setPanel} options={[
+          { value: 'themes', label: t('create.themes') },
+          { value: 'adjustments', label: t('create.adjustments') },
+        ]} />
+        {panel === 'themes' ? (
+          <CreateThemePicker value={vals.theme} onChange={(theme) => setVals((previous) => ({ ...previous, theme }))} />
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--fp-space-5)', marginTop: 'var(--fp-space-5)' }}>
+            <div>
+              <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)' }}>{t('create.preset')}</div>
+              <Select
+                aria-label={t('create.preset')}
+                value={preset ?? 'custom'}
+                options={[...PRESETS.map((p) => ({ value: p.id, label: `${L(p)} · ${lang === 'zh' ? p.zhDesc : p.enDesc}` })), ...(preset ? [] : [{ value: 'custom', label: t('create.custom') }])]}
+                onValueChange={(id) => { const p = PRESETS.find((x) => x.id === id); if (p) setVals({ ...DEFAULTS, ...p.values }) }}
+              />
+            </div>
 
-          <div>
-            <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)' }}>{t('create.mode')}</div>
-            <Segmented value={mode} onValueChange={chooseMode} options={[
-              { value: 'system', label: t('create.modeSystem') },
-              { value: 'light', label: t('create.modeLight') },
-              { value: 'dark', label: t('create.modeDark') },
-            ]} />
-          </div>
+            <div>
+              <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)' }}>{t('create.mode')}</div>
+              <Segmented value={mode} onValueChange={chooseMode} options={[
+                { value: 'system', label: t('create.modeSystem') },
+                { value: 'light', label: t('create.modeLight') },
+                { value: 'dark', label: t('create.modeDark') },
+              ]} />
+            </div>
 
-          {DIALS.map((dial) => {
-            const long = dial.options.some((o) => L(o).length > 8) || dial.options.length > 3
-            return (
-              <div key={dial.id}>
-                <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)', display: 'flex', gap: 'var(--fp-space-2)' }}>
-                  {L(dial)}{dial.optional && <span>· {t('create.optional')}</span>}
+            {DIALS.filter((dial) => dial.id !== 'theme').map((dial) => {
+              const long = dial.options.some((o) => L(o).length > 8) || dial.options.length > 3
+              return (
+                <div key={dial.id}>
+                  <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)', display: 'flex', gap: 'var(--fp-space-2)' }}>
+                    {L(dial)}{dial.optional && <span>· {t('create.optional')}</span>}
+                  </div>
+                  {long ? (
+                    <Select aria-label={L(dial)} value={vals[dial.id]} options={dial.options.map((o) => ({ value: o.value, label: L(o) }))} onValueChange={(v) => setVals({ ...vals, [dial.id]: v })} />
+                  ) : (
+                    <Segmented value={vals[dial.id]} options={dial.options.map((o) => ({ value: o.value, label: L(o) }))} onValueChange={(v: string) => setVals({ ...vals, [dial.id]: v })} />
+                  )}
+                  {(dial.zhNote || dial.enNote) && (
+                    <p style={{ fontSize: 'var(--fp-text-xs)', color: 'var(--fp-muted)', marginTop: 'var(--fp-space-2)' }}>{lang === 'zh' ? dial.zhNote : dial.enNote}</p>
+                  )}
                 </div>
-                {long ? (
-                  <Select aria-label={L(dial)} value={vals[dial.id]} options={dial.options.map((o) => ({ value: o.value, label: L(o) }))} onValueChange={(v) => setVals({ ...vals, [dial.id]: v })} />
-                ) : (
-                  <Segmented value={vals[dial.id]} options={dial.options.map((o) => ({ value: o.value, label: L(o) }))} onValueChange={(v: string) => setVals({ ...vals, [dial.id]: v })} />
-                )}
-                {(dial.zhNote || dial.enNote) && (
-                  <p style={{ fontSize: 'var(--fp-text-xs)', color: 'var(--fp-muted)', marginTop: 'var(--fp-space-2)' }}>{lang === 'zh' ? dial.zhNote : dial.enNote}</p>
-                )}
+              )
+            })}
+
+            <p style={{ fontSize: 'var(--fp-text-xs)', color: 'var(--fp-muted)' }}>{t('create.locked')}</p>
+
+            <div>
+              <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)' }}>{t('create.code')}</div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--fp-space-2)', marginBottom: 'var(--fp-space-2)' }}>
+                <code className="fp-num" style={{ fontSize: 'var(--fp-text-sm)', whiteSpace: 'nowrap' }}>{code}</code>
+                <Button variant="ghost" size="sm" onClick={copyLink}>{linkCopied ? <Check size={16} /> : <Link2 size={16} />} {linkCopied ? t('create.copied') : t('create.share')}</Button>
               </div>
-            )
-          })}
-
-          <p style={{ fontSize: 'var(--fp-text-xs)', color: 'var(--fp-muted)' }}>{t('create.locked')}</p>
-
-          <div>
-            <div className="fp-label" style={{ marginBottom: 'var(--fp-space-2)' }}>{t('create.code')}</div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--fp-space-2)', marginBottom: 'var(--fp-space-2)' }}>
-              <code className="fp-num" style={{ fontSize: 'var(--fp-text-sm)', whiteSpace: 'nowrap' }}>{code}</code>
-              <Button variant="ghost" size="sm" onClick={copyLink}>{linkCopied ? <Check size={16} /> : <Link2 size={16} />} {linkCopied ? t('create.copied') : t('create.share')}</Button>
+              <div style={{ display: 'flex', gap: 'var(--fp-space-2)' }}>
+                <Input value={codeInput} onChange={(e) => { setCodeInput(e.target.value); setCodeError(false) }} onKeyDown={(e) => { if (e.key === 'Enter') applyCode() }} placeholder={t('create.codePlaceholder')} aria-label={t('create.code')} />
+                <Button variant="outline" onClick={applyCode}>{t('create.apply')}</Button>
+              </div>
+              {codeError && <p style={{ fontSize: 'var(--fp-text-xs)', color: 'var(--fp-danger)', marginTop: 'var(--fp-space-1)' }}>{t('create.codeInvalid')}</p>}
             </div>
-            <div style={{ display: 'flex', gap: 'var(--fp-space-2)' }}>
-              <Input value={codeInput} onChange={(e) => { setCodeInput(e.target.value); setCodeError(false) }} onKeyDown={(e) => { if (e.key === 'Enter') applyCode() }} placeholder={t('create.codePlaceholder')} aria-label={t('create.code')} />
-              <Button variant="outline" onClick={applyCode}>{t('create.apply')}</Button>
-            </div>
-            {codeError && <p style={{ fontSize: 'var(--fp-text-xs)', color: 'var(--fp-danger)', marginTop: 'var(--fp-space-1)' }}>{t('create.codeInvalid')}</p>}
           </div>
-        </div>
+        )}
       </aside>
 
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -188,8 +199,22 @@ export default function CreatePage() {
           <Segmented value={screen} onValueChange={setScreen} options={SCREENS.map((s) => ({ value: s, label: s === 'type' ? t('create.screenType') : s === 'assistant' ? 'AI assistant' : s[0].toUpperCase() + s.slice(1) }))} />
         </div>
         <div className="fp-tune-scope" {...scopeAttrs(vals)} style={{ border: '1px solid var(--fp-line)', overflowX: 'auto' }}>
-          <div style={{ minWidth: screen === 'type' ? 0 : 720 }}>{Preview && <Preview />}</div>
+          <div style={{ minWidth: ['type', 'login', 'assistant', 'settings'].includes(screen) ? 0 : 720 }}>{Preview && <Preview />}</div>
         </div>
+
+        {selectedTheme?.swatches && (
+          <figure className="fp-material-palette">
+            <figcaption>
+              <strong>{L(selectedTheme)}</strong>
+              <span>{lang === 'zh' ? selectedTheme.zhDesc : selectedTheme.enDesc}</span>
+            </figcaption>
+            <ul>
+              {selectedTheme.swatches.map((color) => (
+                <li key={color}><i style={{ backgroundColor: color }} /><code>{color.toUpperCase()}</code></li>
+              ))}
+            </ul>
+          </figure>
+        )}
 
         <section style={{ marginTop: 'var(--fp-space-8)' }}>
           <h2 style={{ fontSize: 'var(--fp-text-lg)', marginBottom: 'var(--fp-space-2)' }}>{t('create.export')}</h2>

@@ -25,6 +25,7 @@ export function decodePreset(code) {
   // Codes made before a dial existed are shorter; missing dials take their default.
   if (parts.shift() !== 'fp1' || parts.length > DIALS.length) throw new Error(`bad preset code: ${code}`)
   return Object.fromEntries(DIALS.map((d, i) => {
+    if (d.id === 'theme' && T.tune.retiredThemeCodes.includes(parts[i])) return [d.id, d.default]
     const o = i < parts.length ? d.options.find((x) => x.code === parts[i]) : d.options.find((x) => x.value === d.default)
     if (!o) throw new Error(`bad preset code: ${code} (${d.id})`)
     return [d.id, o.value]
@@ -294,7 +295,7 @@ function markdown(lang, { full = true } = {}) {
   const themes = DIALS.find((d) => d.id === 'theme').options
   L.push(zh ? '### 主题' : '### Themes')
   L.push('')
-  L.push(zh ? '主题是一整套配色、强调色、内容面圆角和字体栈，不改组件代码。在任意元素上写 `data-fp-theme="sage"` 即可局部切换；浅深色仍由 `data-theme` 决定。' : 'A theme is a whole palette, accent, surface radius and font stack; component code does not change. Set `data-fp-theme="sage"` on any element to switch a subtree; light and dark still come from `data-theme`.')
+  L.push(zh ? '主题是一整套配色、强调色、内容面圆角和字体栈，不改组件代码。在任意元素上写 `data-fp-theme="bauhaus"` 即可局部切换；浅深色仍由 `data-theme` 决定。' : 'A theme is a whole palette, accent, surface radius and font stack; component code does not change. Set `data-fp-theme="bauhaus"` on any element to switch a subtree; light and dark still come from `data-theme`.')
   L.push('')
   L.push(zh ? '| 主题 | 说明 | 强调色（浅 / 深） | 内容面圆角 |' : '| Theme | Use | Accent (light / dark) | Surface radius |')
   L.push('|---|---|---|---|')

@@ -22,7 +22,7 @@ const SAMPLE: Order[] = [
 ]
 
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'CNY', maximumFractionDigits: 0 })
-const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
+const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
 const columns: DataTableColumn<Order>[] = [
   { key: 'id', header: 'Order', sortable: true, cell: (o) => <span className="fp-num">{o.id}</span> },

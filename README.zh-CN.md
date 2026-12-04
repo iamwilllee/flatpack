@@ -7,7 +7,7 @@
 Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://base-ui.com)（状态、键盘操作和无障碍由它负责），外观全部写在一个样式文件里。安装用 shadcn CLI，源码会复制到你的项目里，归你所有。
 
 - **77 个组件**，**5 个可安装的区块**（登录、设置、订单、对话、Agent 运行）
-- **浅色和深色**，三套主题（Flatpack、Catalog、Sage），还有一个 Create 页可以调密度、字体和形状
+- **浅色和深色**，六套主题（简约风、中古风、工业风、宋式风、奶油风、包豪斯），还有一个 Create 页可以调密度、字体和形状
 - **也为 AI 准备好了**：llms.txt、每个组件一份 Markdown、一个 Agent 技能，以及 shadcn MCP
 
 文档和在线示例：**https://iamwilllee.github.io/flatpack/**
@@ -37,7 +37,7 @@ Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://bas
 
 4. 删掉 shadcn 默认的 `:root` / `.dark` 颜色变量，Flatpack 有自己的一套。
 
-默认是浅色。深色模式是在 `<html>` 上写 `data-theme="dark"`；想跟随系统，就在首屏渲染前根据 `matchMedia('(prefers-color-scheme: dark)')` 设置它。要用默认以外的主题，在任意元素上写 `data-fp-theme="sage"`（或 `catalog`）。
+默认是浅色。深色模式是在 `<html>` 上写 `data-theme="dark"`；想跟随系统，就在首屏渲染前根据 `matchMedia('(prefers-color-scheme: dark)')` 设置它。要用默认以外的主题，在任意元素上写 `data-fp-theme="bauhaus"`。
 
 从 shadcn/ui 迁移过来？[MIGRATION.md](./MIGRATION.md)（英文）列出了改名对照和 token 对照。
 

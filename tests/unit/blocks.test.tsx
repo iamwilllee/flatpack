@@ -1,6 +1,6 @@
 // The installable blocks in src/components/blocks: each one's main flow, as a user would do it.
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Login01 } from '@/components/blocks/login-01'
 import { Settings01 } from '@/components/blocks/settings-01'
@@ -49,6 +49,10 @@ describe('Settings01', () => {
 })
 
 describe('DataTable01', () => {
+  it('displays the order calendar date', () => {
+    render(<DataTable01 />)
+    expect(screen.getByText('A-1042').closest('tr')).toHaveTextContent('May 2')
+  })
   it('filters by search and status, offers a way out of empty results', async () => {
     render(<DataTable01 />)
     await userEvent.type(screen.getByRole('textbox', { name: 'Search orders' }), 'mei')
@@ -72,6 +76,23 @@ describe('DataTable01', () => {
 })
 
 describe('Chat01', () => {
+  it('keeps late replies and unsent drafts in their conversation', async () => {
+    let finish!: (value: string) => void
+    render(<Chat01 conversations={['First', 'Second']} onSend={() => new Promise<string>((resolve) => { finish = resolve })} />)
+    const box = screen.getByRole('textbox', { name: 'Message' })
+    await userEvent.type(box, 'Question{Enter}')
+    await userEvent.click(screen.getByRole('button', { name: 'Second' }))
+    await userEvent.type(box, 'Draft')
+    await act(async () => finish('Reply to first'))
+    expect(screen.getByRole('log')).not.toHaveTextContent('Reply to first')
+    await userEvent.click(screen.getByRole('button', { name: 'First' }))
+    expect(screen.getByRole('log')).toHaveTextContent('Reply to first')
+    expect(box).toHaveValue('')
+    await userEvent.click(screen.getByRole('button', { name: 'New chat' }))
+    expect(screen.getByRole('log')).not.toHaveTextContent('Question')
+    await userEvent.click(screen.getByRole('button', { name: 'Second' }))
+    expect(box).toHaveValue('Draft')
+  })
   it('sends a message, shows the reply, and can stop a running one', async () => {
     let finish: (v: string) => void = () => {}
     const onSend = vi.fn((_text: string, signal: AbortSignal) => new Promise<string>((resolve, reject) => {

@@ -19,12 +19,13 @@ export type CarouselProps = {
 export function Carousel({ slides, index: indexProp, defaultIndex = 0, onIndexChange, className, 'aria-label': ariaLabel = 'Carousel', previousLabel = 'Previous', nextLabel = 'Next', slideLabel = (i, n) => `${i} / ${n}` }: CarouselProps) {
   const view = React.useRef<HTMLDivElement>(null)
   const [indexState, setIndexState] = React.useState(defaultIndex)
+  const initialIndex = React.useRef(defaultIndex)
   const index = indexProp ?? indexState
 
   const scrollTo = (i: number, behavior: ScrollBehavior = 'smooth') => {
     const el = view.current
     const slide = el?.children[i] as HTMLElement | undefined
-    if (el && slide) el.scrollTo({ left: slide.offsetLeft - el.offsetLeft, behavior })
+    if (el && slide) el.scrollTo({ left: slide.offsetLeft - (el.children[0] as HTMLElement).offsetLeft, behavior })
   }
   const go = (i: number) => {
     const n = Math.max(0, Math.min(slides.length - 1, i))
@@ -35,15 +36,19 @@ export function Carousel({ slides, index: indexProp, defaultIndex = 0, onIndexCh
   const onScroll = () => {
     const el = view.current
     if (!el) return
-    const w = (el.children[0] as HTMLElement | undefined)?.offsetWidth ?? 1
-    const next = Math.round(el.scrollLeft / w)
+    const first = el.children[0] as HTMLElement | undefined
+    const second = el.children[1] as HTMLElement | undefined
+    if (!first || !second) return
+    const stride = second.offsetLeft - first.offsetLeft
+    if (stride <= 0) return
+    const next = Math.min(slides.length - 1, Math.max(0, Math.round(el.scrollLeft / stride)))
     if (next === index) return
     if (indexProp === undefined) setIndexState(next)
     onIndexChange?.(next)
   }
   // A controlled index moves the slides; an uncontrolled one follows the reader's scrolling.
-  React.useEffect(() => {
-    if (indexProp !== undefined) scrollTo(indexProp)
+  React.useLayoutEffect(() => {
+    scrollTo(indexProp ?? initialIndex.current, 'instant')
   }, [indexProp])
 
   return (

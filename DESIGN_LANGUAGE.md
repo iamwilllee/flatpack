@@ -95,19 +95,22 @@
 | 标题字距 | -0.03em / -0.02em / 0 | -0.02em |
 | 灰阶色温（可选） | 中性 / 暖灰 | 中性 |
 | 形状 | 胶囊 / 直角 | 胶囊 |
-| 主题 | Flatpack / Catalog / Sage | Flatpack |
+| 主题 | 简约风 / 中古风 / 工业风 / 宋式风 / 奶油风 / 包豪斯 | 简约风 |
 
 ### 主题
 
-主题是一整套配色、强调色、内容面圆角和字体栈，不改组件代码。在任意元素上写 `data-fp-theme="sage"` 即可局部切换；浅深色仍由 `data-theme` 决定。
+主题是一整套配色、强调色、内容面圆角和字体栈，不改组件代码。在任意元素上写 `data-fp-theme="bauhaus"` 即可局部切换；浅深色仍由 `data-theme` 决定。
 
 | 主题 | 说明 | 强调色（浅 / 深） | 内容面圆角 |
 |---|---|---|---|
 | `flatpack` | 黑白、胶囊控件、直角内容面 | `ink` | 0 |
-| `catalog` | 中性黑白、Arial 排版、内容面 4px 小圆角，适合商品目录和内容站 | `#111111` / `#f5f5f5` | 4px |
-| `sage` | 绿色强调、柔和灰底、10px 圆角，适合工具、SaaS 和会员工作台 | `#236b4b` / `#a6d4aa` | 10px |
+| `midcentury` | 胡桃木与赤陶 | `#a95335` / `#e6a58b` | 5px |
+| `industrial` | 石墨与信号橙 | `#ff731a` / `#ffc098` | 2px |
+| `song` | 宣纸与青瓷 | `#233f39` / `#9ca9a6` | 3px |
+| `cream` | 奶油白与杏色 | `#995d46` / `#d1b6ac` | 16px |
+| `bauhaus` | 原色与几何 | `#1745c5` / `#97abe5` | 0px |
 
-预设：默认（规范默认值）、后台紧凑（紧凑间距、Inter、15px 正文）、编辑长文（宽松间距、衬线标题、字重 500）、全直角（所有控件改成直角，接近 x.ai 的硬朗风格）、Catalog（商品目录、内容站）、Sage（工具、SaaS、工作台）。导出的预设码形如 `fp1-d-s-s-16-6-2-n-p`，写进 `tokens/overrides.json` 或运行 `npm run build:tokens -- --preset <code>` 即可生效；任意元素加 `data-fp-density="compact"` 这类属性也能局部切换。
+预设：默认（规范默认值）、后台紧凑（紧凑间距、Inter、15px 正文）、编辑长文（宽松间距、衬线标题、字重 500）、全直角（所有控件改成直角，接近 x.ai 的硬朗风格）。导出的预设码形如 `fp1-d-s-s-16-6-2-n-p`，写进 `tokens/overrides.json` 或运行 `npm run build:tokens -- --preset <code>` 即可生效；任意元素加 `data-fp-density="compact"` 这类属性也能局部切换。
 <!-- tokens:end -->
 
 ---
