@@ -611,57 +611,54 @@
             "enDesc": "Graphite and signal orange"
           },
           {
-            "value": "song",
-            "code": "song",
-            "zh": "宋式风",
-            "en": "Song Dynasty",
+            "value": "verdant",
+            "code": "verdant",
+            "zh": "青绿风",
+            "en": "Verdant",
             "swatches": [
-              "#f7f8f2",
-              "#afccc1",
-              "#785c43",
-              "#9d4035",
-              "#233f39"
+              "#f8f9f7",
+              "#f0f2ee",
+              "#a6d4aa",
+              "#236b4b",
+              "#141a16"
             ],
             "vars": {
-              "radius-control": "3px",
-              "radius-surface": "3px",
-              "radius-floating": "8px",
-              "panel-frame": "1px solid currentColor",
-              "panel-title-weight": "400",
-              "theme-heading": "Georgia, \"Songti SC\", \"STSong\", serif"
+              "radius-control": "10px",
+              "radius-surface": "10px",
+              "radius-floating": "16px",
+              "sans": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n    'Noto Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif",
+              "panel-bg": "#141a16",
+              "panel-ink": "#edf0ea"
             },
             "light": {
-              "panel-bg": "#afccc1",
-              "panel-ink": "#233f39",
-              "bg": "#f7f8f2",
-              "surface": "#e9eee8",
-              "line": "#cccfc5",
-              "line-strong": "#98a39a",
-              "muted": "#5e7169",
-              "ink": "#233f39",
-              "accent": "#233f39",
+              "bg": "#f8f9f7",
+              "surface": "#f0f2ee",
+              "line": "#e1e6df",
+              "line-strong": "#c3ccc1",
+              "muted": "#656f66",
+              "ink": "#202722",
+              "accent": "#236b4b",
               "on-accent": "#ffffff",
-              "danger": "#952b30",
-              "success": "#316643",
-              "scrim": "rgba(0, 0, 0, 0.42)"
+              "danger": "#c3453d",
+              "success": "#2e7d32",
+              "scrim": "rgba(20, 26, 22, 0.4)"
             },
             "dark": {
-              "panel-bg": "#304b44",
-              "panel-ink": "#e1ece5",
-              "bg": "#17201e",
-              "surface": "#222b29",
-              "line": "#424946",
-              "line-strong": "#7b7f7b",
-              "muted": "#babcb7",
-              "ink": "#faf8f2",
-              "accent": "#9ca9a6",
-              "on-accent": "#151515",
-              "danger": "#ffaca6",
-              "success": "#a8dbbc",
-              "scrim": "rgba(0, 0, 0, 0.42)"
+              "panel-bg": "#1b231d",
+              "bg": "#141a16",
+              "surface": "#1b231d",
+              "line": "#323d33",
+              "line-strong": "#4c5a4d",
+              "muted": "#a1ada0",
+              "ink": "#edf0ea",
+              "accent": "#a6d4aa",
+              "on-accent": "#16271b",
+              "danger": "#f38c85",
+              "success": "#66bb6a",
+              "scrim": "rgba(0, 0, 0, 0.7)"
             },
-            "zhDesc": "宣纸与青瓷",
-            "enDesc": "Rice paper and celadon"
+            "zhDesc": "柔和灰绿底、森林绿强调、10px 圆角",
+            "enDesc": "Soft gray-green, forest green accents and 10px corners"
           },
           {
             "value": "cream",
@@ -819,7 +816,8 @@
       "luxe",
       "wabi",
       "courtyard",
-      "classical"
+      "classical",
+      "song"
     ]
   },
   "layout": {

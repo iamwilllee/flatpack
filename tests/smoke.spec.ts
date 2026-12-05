@@ -167,6 +167,9 @@ test('themes swap accent and surface radius, in light and dark', async ({ page }
   expect(base.surface).toBe('0')
   expect(await read('midcentury', 'light')).toMatchObject({ accent: '#a95335', surface: '5px' })
   expect(await read('midcentury', 'dark')).toMatchObject({ accent: '#e6a58b', surface: '5px' })
+  expect(await read('verdant', 'light')).toMatchObject({ accent: '#236b4b', surface: '10px' })
+  expect(await read('verdant', 'dark')).toMatchObject({ accent: '#a6d4aa', surface: '10px' })
+  expect(await read('song', 'light')).toEqual(base)
   expect(await read('bauhaus', 'dark')).toMatchObject({ accent: '#97abe5', surface: '0px' })
 })
 
@@ -192,6 +195,7 @@ test('floating layers use their own radius, which themes and the square preset c
   expect(await radius({ 'data-fp-shape': 'square' }, 'dialog-content')).toBe('0px')
   expect(await radius({ 'data-fp-theme': 'bauhaus' }, 'dialog-content')).toBe('8px')
   expect(await radius({ 'data-fp-theme': 'cream' }, 'dialog-content')).toBe('16px')
+  expect(await radius({ 'data-fp-theme': 'verdant' }, 'dialog-content')).toBe('16px')
   // Multi-line fields cannot be pills, so they take the same rounded radius.
   expect(await radius({}, 'composer')).toBe('20px')
   expect(await radius({}, 'textarea')).toBe('20px')
@@ -219,9 +223,9 @@ test.describe('gallery themes and site blocks', () => {
   })
 
   test('templates take the same theme switch', async ({ page }) => {
-    await page.goto('/#/templates?theme=bauhaus')
+    await page.goto('/#/templates?theme=verdant')
     await page.waitForSelector('.fp-tune-scope')
-    await expect(page.locator('.fp-tune-scope').first()).toHaveAttribute('data-fp-theme', 'bauhaus')
+    await expect(page.locator('.fp-tune-scope').first()).toHaveAttribute('data-fp-theme', 'verdant')
   })
 
   test('directory filters by search and category and offers a way out of empty results', async ({ page }) => {
