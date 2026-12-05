@@ -7,7 +7,7 @@ English | [简体中文](./README.zh-CN.md)
 Flatpack UI is a React component library. Interactive parts are built on [Base UI](https://base-ui.com) (behavior, keyboard and accessibility), and the whole look lives in one stylesheet. You install it with the shadcn CLI, so the source is copied into your project and you own it.
 
 - **77 components** and **5 installable blocks** (login, settings, orders, chat, agent run)
-- **Light and dark**, six themes (Minimalist, Mid-century Modern, Industrial, Song Dynasty, Cream Style, Bauhaus) and a Create page to tune density, fonts and shape
+- **Light and dark**, six themes (Minimalist, Mid-century Modern, Industrial, Verdant, Cream Style, Bauhaus) and a Create page to tune density, fonts and shape
 - **Made for AI too**: llms.txt, a Markdown page per component, an agent skill, and the shadcn MCP server
 
 Docs and live examples: **https://iamwilllee.github.io/flatpack/**

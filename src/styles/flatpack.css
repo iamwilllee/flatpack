@@ -316,41 +316,39 @@
   --fp-success: #a8dbbc;
   --fp-scrim: rgba(0, 0, 0, 0.42);
 }
-[data-fp-theme="song"] {
-  --fp-panel-bg: #afccc1;
-  --fp-panel-ink: #233f39;
-  --fp-bg: #f7f8f2;
-  --fp-surface: #e9eee8;
-  --fp-line: #cccfc5;
-  --fp-line-strong: #98a39a;
-  --fp-muted: #5e7169;
-  --fp-ink: #233f39;
-  --fp-accent: #233f39;
+[data-fp-theme="verdant"] {
+  --fp-bg: #f8f9f7;
+  --fp-surface: #f0f2ee;
+  --fp-line: #e1e6df;
+  --fp-line-strong: #c3ccc1;
+  --fp-muted: #656f66;
+  --fp-ink: #202722;
+  --fp-accent: #236b4b;
   --fp-on-accent: #ffffff;
-  --fp-danger: #952b30;
-  --fp-success: #316643;
-  --fp-scrim: rgba(0, 0, 0, 0.42);
-  --fp-radius-control: 3px;
-  --fp-radius-surface: 3px;
-  --fp-radius-floating: 8px;
-  --fp-panel-frame: 1px solid currentColor;
-  --fp-panel-title-weight: 400;
-  --fp-theme-heading: Georgia, "Songti SC", "STSong", serif;
+  --fp-danger: #c3453d;
+  --fp-success: #2e7d32;
+  --fp-scrim: rgba(20, 26, 22, 0.4);
+  --fp-radius-control: 10px;
+  --fp-radius-surface: 10px;
+  --fp-radius-floating: 16px;
+  --fp-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --fp-panel-bg: #141a16;
+  --fp-panel-ink: #edf0ea;
 }
-[data-theme="dark"] [data-fp-theme="song"], [data-theme="dark"][data-fp-theme="song"] {
-  --fp-panel-bg: #304b44;
-  --fp-panel-ink: #e1ece5;
-  --fp-bg: #17201e;
-  --fp-surface: #222b29;
-  --fp-line: #424946;
-  --fp-line-strong: #7b7f7b;
-  --fp-muted: #babcb7;
-  --fp-ink: #faf8f2;
-  --fp-accent: #9ca9a6;
-  --fp-on-accent: #151515;
-  --fp-danger: #ffaca6;
-  --fp-success: #a8dbbc;
-  --fp-scrim: rgba(0, 0, 0, 0.42);
+[data-theme="dark"] [data-fp-theme="verdant"], [data-theme="dark"][data-fp-theme="verdant"] {
+  --fp-panel-bg: #1b231d;
+  --fp-bg: #141a16;
+  --fp-surface: #1b231d;
+  --fp-line: #323d33;
+  --fp-line-strong: #4c5a4d;
+  --fp-muted: #a1ada0;
+  --fp-ink: #edf0ea;
+  --fp-accent: #a6d4aa;
+  --fp-on-accent: #16271b;
+  --fp-danger: #f38c85;
+  --fp-success: #66bb6a;
+  --fp-scrim: rgba(0, 0, 0, 0.7);
 }
 [data-fp-theme="cream"] {
   --fp-bg: #fffaef;
@@ -439,7 +437,7 @@ body {
   line-height: var(--fp-leading-body);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { font-family: var(--fp-heading, var(--fp-theme-heading, var(--fp-sans))); font-weight: var(--fp-weight-semibold); line-height: var(--fp-leading-heading); margin: 0; }
+h1, h2, h3, h4 { font-family: var(--fp-heading, var(--fp-sans)); font-weight: var(--fp-weight-semibold); line-height: var(--fp-leading-heading); margin: 0; }
 p { margin: 0; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -1754,7 +1752,7 @@ a[data-slot="citation"]:hover { color: var(--fp-ink); border-color: var(--fp-lin
  * answers the @container queries, so a block fits a page, a side panel or a preview alike. */
 [data-slot="block-login"], [data-slot="block-settings"], [data-slot="block-data-table"], [data-slot="block-chat"], [data-slot="block-agent"] { container-type: inline-size; color: var(--fp-ink); background: var(--fp-bg); }
 [data-slot="block-login-layout"] { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
-[data-slot="block-login-panel"] { outline: var(--fp-panel-frame, none); outline-offset: calc(-1 * var(--fp-space-3)); display: flex; flex-direction: column; justify-content: space-between; gap: var(--fp-space-6); padding: var(--fp-space-7); }
+[data-slot="block-login-panel"] { display: flex; flex-direction: column; justify-content: space-between; gap: var(--fp-space-6); padding: var(--fp-space-7); }
 [data-slot="block-login-form"] { align-self: center; width: 100%; max-width: 400px; margin: 0 auto; padding: var(--fp-space-7); }
 [data-slot="block-settings-layout"] { display: flex; gap: var(--fp-space-6); padding: var(--fp-space-5); min-height: 480px; }
 [data-slot="block-settings-row"] { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fp-space-4); }
