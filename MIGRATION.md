@@ -89,7 +89,7 @@ To keep react-hook-form, skip `Form`, use a plain `<form onSubmit={handleSubmit(
 In shadcn/ui you change a component's look by editing its Tailwind classes. In Flatpack, change a token and every component follows:
 
 - Edit `tokens/flatpack.tokens.json` (if you cloned the repo) and run `npm run build:tokens`, or override the variables in your own CSS: `:root { --fp-accent: #236b4b; }`.
-- Use a whole theme: `data-fp-theme="bauhaus"` or `data-fp-theme="song"` on any element.
+- Use a whole theme: `data-fp-theme="bauhaus"` or `data-fp-theme="verdant"` on any element. Create links for the retired Song Dynasty and Mid-century Modern themes fall back to Minimalist.
 - Change one part for one product: target its slot, `[data-slot="card"] { … }`.
 
 Tailwind classes on a component (`className="mt-4"`) still work for layout. Avoid using them to restyle colour, radius or shadow; that breaks the one-place-to-change rule.

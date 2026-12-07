@@ -1,32 +1,27 @@
 import { useState } from 'react'
-import { Check, Copy, ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Kicker, Separator } from '@/components/ui/primitives'
 import { Card } from '@/components/ui/card'
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table'
-import { docs } from '@/site/componentDocs'
+import { CodeBlock } from '@/components/ui/code-block'
+import { REGISTRY_ORIGIN } from '@/site/origin'
+import { docs, themeSetup } from '@/site/componentDocs'
 import { useI18n } from '@/site/i18n'
 import { setTheme } from '@/site/theme'
 import tokens from '../../tokens/flatpack.tokens.json'
 
 export default function DocsPage({ onNavigate }: { onNavigate: (r: 'components' | 'docs') => void }) {
   const { lang, t } = useI18n()
-  const [copied, setCopied] = useState<string | null>(null)
-  const copy = (key: string, text: string) => {
-    navigator.clipboard?.writeText(text).then(() => { setCopied(key); setTimeout(() => setCopied(null), 1500) }).catch(() => {})
-  }
-
-  const INSTALL = `npm install react react-dom @base-ui/react clsx tailwind-merge lucide-react
-
-# ${lang === 'zh' ? '把 src/styles/flatpack.css 复制到你的项目' : 'copy src/styles/flatpack.css into your project'}
-# ${lang === 'zh' ? '在入口引入（放在 tailwind 之后）' : 'import it in your entry (after tailwind)'}:
-@import "flatpack.css";`
-
-  const USAGE = `import { Button } from "@/components/ui/button"
+  const [count, setCount] = useState(0)
+  const buttonLabel = lang === 'zh' ? '点击次数' : 'Clicks'
+  const USAGE = `import { useState } from "react"
+import { Button } from "@/components/ui/button"
 
 export default function App() {
-  return <Button>${lang === 'zh' ? '构建你的界面' : 'Build your interface'}</Button>
+  const [count, setCount] = useState(0)
+  return <Button onClick={() => setCount(n => n + 1)}>${buttonLabel} · {count}</Button>
 }`
 
   const stack: { n: string; zh: string; en: string }[] = [
@@ -48,9 +43,9 @@ export default function App() {
   }))
 
   const toc = [
+    { id: 'usage', label: t('docs.usageTitle') },
     { id: 'components', label: t('docs.componentsCard') },
     { id: 'stack', label: t('docs.stackTitle') },
-    { id: 'usage', label: t('docs.usageTitle') },
     { id: 'language', label: t('docs.langTitle') },
     { id: 'colors', label: t('docs.colorsTitle') },
     { id: 'theme', label: t('docs.themeTitle') },
@@ -63,6 +58,15 @@ export default function App() {
       <Kicker>{t('docs.kicker')}</Kicker>
       <h1 style={{ fontSize: 'var(--fp-text-2xl)', fontWeight: 'var(--fp-weight-semibold)', letterSpacing: 'var(--fp-tracking-display)', margin: 'var(--fp-space-4) 0 var(--fp-space-3)' }}>{t('docs.title')}</h1>
       <p style={{ fontSize: 'var(--fp-text-base)', color: 'var(--fp-muted)', marginBottom: 'var(--fp-space-6)' }}>{t('docs.intro')}</p>
+
+      <section id="usage" className="fp-quickstart">
+        <h2>{t('docs.usageTitle')}</h2>
+        <CodeBlock code={themeSetup.command(REGISTRY_ORIGIN)} label={lang === 'zh' ? '1 · 安装主题' : '1 · Install the theme'} copyLabel={t('cmp.copy')} />
+        <CodeBlock code={themeSetup.css} label={lang === 'zh' ? '2 · src/index.css，替换原 Tailwind 引入' : '2 · src/index.css — replace the Tailwind import'} copyLabel={t('cmp.copy')} />
+        <CodeBlock code={`npx shadcn@latest add ${REGISTRY_ORIGIN}/r/button.json`} label={lang === 'zh' ? '3 · 添加 Button' : '3 · Add Button'} copyLabel={t('cmp.copy')} />
+        <CodeBlock code={USAGE} label="src/App.tsx" copyLabel={t('cmp.copy')} />
+        <div><Button onClick={() => setCount(n => n + 1)}>{buttonLabel} · {count}</Button></div>
+      </section>
 
       <section id="components" style={{ scrollMarginTop: 96, marginBottom: 'var(--fp-space-8)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--fp-space-4)' }}>
@@ -111,13 +115,6 @@ export default function App() {
             </TableBody>
           </Table>
         </Card>
-        <CodeBlock text={INSTALL} copied={copied === 'install'} onCopy={() => copy('install', INSTALL)} copyLabel={t('cmp.copy')} />
-      </section>
-
-      <section id="usage" style={{ scrollMarginTop: 96, marginBottom: 'var(--fp-space-8)' }}>
-        <h2 style={{ fontSize: 'var(--fp-text-lg)', fontWeight: 'var(--fp-weight-semibold)', marginBottom: 'var(--fp-space-3)' }}>{t('docs.usageTitle')}</h2>
-        <p style={{ color: 'var(--fp-muted)', marginBottom: 'var(--fp-space-3)' }}>{t('docs.usageDesc')}</p>
-        <CodeBlock text={USAGE} copied={copied === 'usage'} onCopy={() => copy('usage', USAGE)} copyLabel={t('cmp.copy')} />
       </section>
 
       <Separator />
@@ -216,20 +213,6 @@ export default function App() {
           style={{ display: 'block', padding: 'var(--fp-space-1) 0', fontSize: 'var(--fp-text-sm)', color: 'var(--fp-muted)', textDecoration: 'none' }}>{x.label}</a>
       ))}
     </aside>
-    </div>
-  )
-}
-
-function CodeBlock({ text, copied, onCopy, copyLabel }: { text: string; copied: boolean; onCopy: () => void; copyLabel: string }) {
-  return (
-    <div style={{ overflow: 'hidden', background: 'var(--fp-surface)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 'var(--fp-space-2) var(--fp-space-3) 0 var(--fp-space-4)' }}>
-        <span style={{ fontFamily: 'var(--fp-mono)', fontSize: 'var(--fp-text-xs)', color: 'var(--fp-muted)' }}>Terminal</span>
-        <Button variant="ghost" size="icon-sm" onClick={onCopy} title={copyLabel} style={{ color: 'var(--fp-muted)' }}>
-          {copied ? <Check size={16} /> : <Copy size={16} />}
-        </Button>
-      </div>
-      <pre style={{ margin: 0, padding: 'var(--fp-space-3) var(--fp-space-4) var(--fp-space-4)', color: 'var(--fp-ink)', fontFamily: 'var(--fp-mono)', fontSize: 'var(--fp-text-sm)', overflowX: 'auto', whiteSpace: 'pre-wrap' }}>{text}</pre>
     </div>
   )
 }

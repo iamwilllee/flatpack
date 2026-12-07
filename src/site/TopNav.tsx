@@ -60,7 +60,7 @@ export function TopNav({ route, dark, onTheme, onNavigate }: {
               </Button>
             </div>
             <a href={REPO_URL} target="_blank" rel="noreferrer" data-slot="button" data-variant="outline" data-size="sm" aria-label={`GitHub, ${t('nav.repo')}`}>
-              GitHub <ArrowUpRight size={16} />
+              <span className="fp-repo-name">GitHub</span> <ArrowUpRight size={16} />
             </a>
             <Button variant="ghost" size="icon-sm" className="fp-topnav-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu" aria-expanded={menuOpen} style={{ display: 'none' }}>
               {menuOpen ? <X size={16} /> : <Menu size={16} />}

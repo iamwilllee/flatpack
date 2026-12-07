@@ -94,10 +94,10 @@ export function AdminSite({ compact = false }: { compact?: boolean }) {
   return (
     <div style={{ display: compact ? 'block' : 'flex', minHeight: 700, background: 'var(--fp-bg)' }}>
       <div style={compact ? { display: 'none' } : { display: 'contents' }}>
-      <Sidebar>
+      <Sidebar className="admin-template-nav">
         <SidebarSection label={compact ? '' : 'Workspace'}>
           <SidebarItem active={page === 'overview'} icon={<LayoutDashboard size={16} />} onClick={() => go('overview')}>Overview</SidebarItem>
-          <SidebarItem active={page === 'orders'} icon={<ShoppingBag size={16} />} onClick={() => go('orders')}>Orders <Badge variant="outline" style={{ marginLeft: 'auto' }}>3</Badge></SidebarItem>
+          <SidebarItem active={page === 'orders'} icon={<ShoppingBag size={16} />} onClick={() => go('orders')}>Orders</SidebarItem>
           <SidebarItem active={page === 'customers'} icon={<Users size={16} />} onClick={() => go('customers')}>Customers</SidebarItem>
         </SidebarSection>
         <SidebarSection label={compact ? '' : 'System'}>
@@ -315,10 +315,10 @@ export function AdminSite({ compact = false }: { compact?: boolean }) {
               <span style={{ fontWeight: 'var(--fp-weight-semibold)', fontSize: 'var(--fp-text-sm)' }}>Northform</span>
               <Button size="icon-sm" variant="ghost" onClick={() => setDrawerOpen(false)} aria-label="Close menu"><X size={16} /></Button>
             </div>
-            <Sidebar>
+            <Sidebar className="admin-template-nav">
               <SidebarSection label="Workspace">
                 <SidebarItem active={page === 'overview'} icon={<LayoutDashboard size={16} />} onClick={() => go('overview')}>Overview</SidebarItem>
-                <SidebarItem active={page === 'orders'} icon={<ShoppingBag size={16} />} onClick={() => go('orders')}>Orders <Badge variant="outline" style={{ marginLeft: 'auto' }}>3</Badge></SidebarItem>
+                <SidebarItem active={page === 'orders'} icon={<ShoppingBag size={16} />} onClick={() => go('orders')}>Orders</SidebarItem>
                 <SidebarItem active={page === 'customers'} icon={<Users size={16} />} onClick={() => go('customers')}>Customers</SidebarItem>
               </SidebarSection>
               <SidebarSection label="System">

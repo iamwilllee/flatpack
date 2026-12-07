@@ -11,15 +11,15 @@ import { Field, FieldControl } from '@/components/ui/field'
 import { Slider } from '@/components/ui/slider'
 import { Badge } from '@/components/ui/badge'
 import { CreateThemePicker } from '@/site/CreateThemePicker'
+import { scenes, sceneForTheme, type Scene } from '@/site/workshopScenes'
+import { Documentation, Journal, Collection, Production, Studio, Exhibition } from '@/site/WorkshopPreviews'
+import { Switch } from '@/components/ui/switch'
 import { screenMap } from '@/blocks/BlockScreens'
 import { useTheme, setTheme, followSystem, hasSavedTheme } from '@/site/theme'
 import { DIALS, THEMES, PRESETS, DEFAULTS, encodePreset, decodePreset, scopeAttrs, cssVars, themeColors, webfonts, matchPreset, type Values } from '@/lib/preset'
 
 // Only dials that keep the three rules are exposed. Shadow, blur and thickness are the rules
 // themselves; accent color and surface radius change only through a theme, as one unit.
-
-const SCREENS = ['type', 'storefront', 'dashboard', 'assistant', 'login', 'settings'] as const
-type Screen = (typeof SCREENS)[number]
 
 function readHashPreset(): Values | null {
   const m = window.location.hash.match(/[?&]p=([\w.-]+)/)
@@ -50,13 +50,25 @@ function TypeSpecimen() {
   )
 }
 
+const previews: Record<Scene, React.ComponentType> = {
+  type: TypeSpecimen, documentation: Documentation, journal: Journal, production: Production,
+  collection: Collection, studio: Studio, exhibition: Exhibition, materials: screenMap.materials,
+  dashboard: screenMap.dashboard, login: screenMap.login, settings: screenMap.settings,
+  storefront: screenMap.storefront, assistant: screenMap.assistant,
+}
+
 export default function CreatePage() {
   const { t, lang } = useI18n()
   const { theme } = useTheme()
-  const [vals, setVals] = useState<Values>(() => readHashPreset() ?? { ...DEFAULTS, theme: 'midcentury' })
+  const [vals, setVals] = useState<Values>(() => readHashPreset() ?? DEFAULTS)
   const [mode, setMode] = useState<'system' | 'light' | 'dark'>(() => (hasSavedTheme() ? theme : 'system'))
-  const [screen, setScreen] = useState<Screen>('login')
-  const [panel, setPanel] = useState<'themes' | 'adjustments'>('themes')
+  const [fixedScene, setFixedScene] = useState<Scene | null>(() => {
+    const requested = new URLSearchParams(window.location.hash.split('?')[1]).get('screen')
+    return requested && Object.prototype.hasOwnProperty.call(scenes, requested) ? requested as Scene : null
+  })
+  const screen = fixedScene ?? sceneForTheme(vals.theme)
+  const [panel, setPanel] = useState<'themes' | 'adjustments'>(() =>
+    new URLSearchParams(window.location.hash.split('?')[1]).get('panel') === 'adjustments' ? 'adjustments' : 'themes')
   const [codeInput, setCodeInput] = useState('')
   const [codeError, setCodeError] = useState(false)
   const [linkCopied, setLinkCopied] = useState(false)
@@ -68,9 +80,13 @@ export default function CreatePage() {
   // keep the code in the URL so the page can be shared or reloaded
   useEffect(() => {
     const base = window.location.hash.split('?')[0] || '#/create'
-    const next = `${base}?p=${code}`
+    const params = new URLSearchParams()
+    if (fixedScene) params.set('screen', fixedScene)
+    if (panel === 'adjustments') params.set('panel', panel)
+    params.set('p', code)
+    const next = `${base}?${params}`
     if (window.location.hash !== next) history.replaceState(null, '', next)
-  }, [code])
+  }, [code, fixedScene, panel])
 
   // load web fonts for the chosen options
   useEffect(() => {
@@ -113,7 +129,7 @@ export default function CreatePage() {
   }, [vals])
 
   const selectedTheme = THEMES.find((option) => option.value === vals.theme)
-  const Preview = screen === 'type' ? TypeSpecimen : screenMap[screen]
+  const Preview = previews[screen]
 
   return (
     <div className="fp-create-layout" style={{ display: 'flex', gap: 'var(--fp-space-8)', alignItems: 'flex-start' }}>
@@ -123,7 +139,7 @@ export default function CreatePage() {
             <h1 style={{ fontSize: 'var(--fp-text-lg)' }}>{t('create.title')}</h1>
             <div style={{ fontSize: 'var(--fp-text-sm)', color: 'var(--fp-muted)', marginTop: 'var(--fp-space-1)' }}>{t('create.sub')}</div>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => { setVals(DEFAULTS); setPanel('adjustments') }} title={t('create.reset')} aria-label={t('create.reset')}><RotateCcw size={16} /></Button>
+          <Button variant="ghost" size="icon" onClick={() => { setVals(DEFAULTS); setFixedScene(null); setPanel('adjustments') }} title={t('create.reset')} aria-label={t('create.reset')}><RotateCcw size={16} /></Button>
         </div>
 
         <Segmented aria-label={t('create.title')} value={panel} onValueChange={setPanel} options={[
@@ -195,11 +211,15 @@ export default function CreatePage() {
           <h2 style={{ fontSize: 'var(--fp-text-xl)', letterSpacing: 'var(--fp-tracking-display)' }}>{t('create.previewTitle')}</h2>
           <p style={{ color: 'var(--fp-muted)', marginTop: 'var(--fp-space-2)' }}>{t('create.previewDesc')}</p>
         </div>
-        <div style={{ overflowX: 'auto', marginBottom: 'var(--fp-space-4)' }}>
-          <Segmented value={screen} onValueChange={setScreen} options={SCREENS.map((s) => ({ value: s, label: s === 'type' ? t('create.screenType') : s === 'assistant' ? 'AI assistant' : s[0].toUpperCase() + s.slice(1) }))} />
+        <div className="work-controls">
+          <label htmlFor="scene-picker">{lang === 'zh' ? '预览场景' : 'Preview scene'}</label>
+          <Select id="scene-picker" value={screen} onValueChange={value => setFixedScene(value as Scene)}
+            options={Object.entries(scenes).map(([value, label]) => ({ value, label: L(label) }))} />
+          <Switch label={lang === 'zh' ? '固定场景' : 'Pin scene'} checked={fixedScene !== null}
+            onCheckedChange={checked => setFixedScene(checked ? screen : null)} />
         </div>
-        <div className="fp-tune-scope" {...scopeAttrs(vals)} style={{ border: '1px solid var(--fp-line)', overflowX: 'auto' }}>
-          <div style={{ minWidth: ['type', 'login', 'assistant', 'settings'].includes(screen) ? 0 : 720 }}>{Preview && <Preview />}</div>
+        <div key={screen} className="fp-tune-scope work-preview" data-scene={screen} {...scopeAttrs(vals)}>
+          <div style={{ minWidth: screen === 'dashboard' || screen === 'storefront' ? 720 : 0 }}><Preview /></div>
         </div>
 
         {selectedTheme?.swatches && (

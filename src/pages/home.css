@@ -1,0 +1,100 @@
+.manual-home { --section-pad: clamp(36px, 5vw, 76px); }
+.manual-home > section { padding-block: var(--section-pad); border-bottom: 1px solid var(--fp-line); }
+.manual-home h1, .manual-home h2 { letter-spacing: var(--fp-tracking-display); line-height: 1.06; text-wrap: balance; }
+.manual-home h1 { font-size: clamp(36px, 4.7vw, 68px); margin-block: 22px; }
+.manual-home h2 { font-size: clamp(32px, 3.3vw, 52px); }
+.manual-home section p { color: var(--fp-muted); max-width: 52ch; margin-top: 14px; }
+.manual-home a:not([data-slot]) { color: inherit; text-underline-offset: 4px; }
+.manual-hero, .manual-components, .manual-install { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(26px, 5vw, 84px); align-items: center; }
+.manual-actions, .manual-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.manual-actions { margin-top: 24px; }
+.manual-heading { justify-content: space-between; align-items: end; margin-bottom: 32px; }
+.manual-label { font-family: var(--fp-mono); font-size: var(--fp-text-sm); }
+.manual-copy > a { display: inline-block; margin-top: 20px; }
+.assembly { min-width: 0; display: grid; justify-items: end; }
+.assembly-stage { width: 100%; height: clamp(390px, 32vw, 470px); position: relative; isolation: isolate; }
+.assembly-base, .assembly-form { position: absolute; left: 14%; top: 22%; width: 56%; padding: 20px; border: 1px solid var(--fp-ink); background: var(--fp-bg); transition: transform .45s ease, opacity .4s; }
+.assembly-base { pointer-events: none; display: grid; gap: 12px; padding-top: 34px; border-radius: 6px; border-bottom-width: 4px; }
+.assembly-base i { height: 27px; border: 1px dashed var(--fp-muted); border-radius: 25px; }
+.assembly-base i:nth-child(3) { width: 20px; height: 20px; border-radius: 3px; }
+.assembly-form { display: grid; gap: 15px; }
+.assembly-part { position: relative; transition: transform .45s ease; }
+.assembly-part > :first-child { width: 100%; }
+.assembly-part > a { white-space: nowrap; position: absolute; top: 50%; left: calc(100% + 28px); transform: translateY(-50%); font: 12px var(--fp-mono); }
+.assembly-part > a::before { content: ''; position: absolute; right: calc(100% + 4px); top: 50%; width: 22px; border-top: 1px solid var(--fp-muted); }
+.assembly-id { display: flex; align-items: center; gap: 10px; transition: transform .55s ease; }
+.assembly-id b { display: grid; place-items: center; width: 34px; height: 34px; background: var(--fp-ink); color: var(--fp-bg); }
+.assembly-id small { display: block; color: var(--fp-muted); font: 11px var(--fp-mono); }
+.assembly[data-view=exploded] .assembly-id { transform: translate(9%,-80px); }
+.assembly-field { position: relative; display: flex; align-items: center; }
+.assembly-field > svg { position: absolute; left: 10px; pointer-events: none; }
+.assembly-field input { padding-inline: 32px; width: 100%; }
+.assembly-field button { position: absolute; right: 3px; }
+.assembly-status { position: absolute; top: 100%; margin-top: 5px; font-size: var(--fp-text-xs); }
+.assembly[data-view=exploded] .assembly-base { transform: translate(-6%, 86%) skew(24deg, -8deg) scaleY(.65); }
+.assembly[data-view=exploded] .assembly-form { transform: skewY(-8deg); background: transparent; border-color: transparent; }
+
+.assembly[data-view=exploded] .assembly-part:nth-of-type(2) { transform: translate(7%,-68px); }
+.assembly[data-view=exploded] .assembly-part:nth-of-type(3) { transform: translate(4%,-52px); }
+.assembly[data-view=exploded] .assembly-part:nth-of-type(4) { transform: translate(2%,-38px); }
+.assembly[data-view=exploded] .assembly-part:nth-of-type(5) { transform: translate(0,-22px); }
+.assembly[data-view=exploded] .assembly-part::after { content: ''; position: absolute; top: 100%; left: 4%; height: 32px; border-left: 1px dashed var(--fp-muted); pointer-events: none; }
+.assembly[data-view=assembled] .assembly-base { opacity: 0; }
+.assembly[data-view=assembled] .assembly-part > a { display: none; }
+
+.manual-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: clamp(24px, 4vw, 60px); }
+.manual-rules h3 { font-size: var(--fp-text-lg); }
+.manual-rules article > p { margin-top: var(--fp-space-2); font-size: var(--fp-text-sm); line-height: 1.65; }
+.rule-specimen { display: flex; align-items: center; gap: 14px; height: 80px; margin-bottom: 16px; border-bottom: 1px solid var(--fp-line); }
+.rule-square { width: 48px; height: 32px; border-color: var(--fp-ink); }
+.rule-pill { width: 60px; height: 28px; border-radius: var(--fp-radius-control); background: var(--fp-ink); }
+.rule-contrast { display: flex; align-items: baseline; gap: 12px; font-size: 36px; }
+.rule-contrast span { font-size: 20px; color: var(--fp-muted); }
+.rule-spacing { display: grid; width: 110px; padding: 8px 12px; gap: 3px; }
+.rule-spacing i { height: 2px; background: var(--fp-muted); }
+.rule-spacing i:first-child { width: 42%; margin-bottom: 7px; background: var(--fp-ink); }
+.rule-spacing i:last-child { width: 76%; }
+.type-bench { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--fp-line); }
+.type-proof { display: grid; min-height: 205px; place-items: center; color: var(--fp-bg); background: var(--fp-ink); overflow: hidden; }
+.type-proof span { white-space: nowrap; letter-spacing: -.06em; }
+.type-tools { display: grid; align-content: center; padding: clamp(14px, 2.5vw, 36px); gap: 26px; }
+.manual-block [data-slot=material-layout] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0; gap: clamp(24px, 5vw, 72px); }
+.manual-block [data-slot=material-gallery] { position: relative; }
+.manual-block [data-slot=material-gallery] figcaption { position: absolute; bottom: 12px; left: 12px; padding: 0; }
+.manual-block [data-slot=material-photo] { max-height: 410px; display: grid; align-content: center; }
+.template-previews, .swatch-book { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(12px, 2vw, 32px); }
+.template-previews a { text-decoration: none; padding: clamp(12px, 2vw, 24px); background: var(--fp-surface); }
+.template-previews strong { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; }
+.template-previews a:hover strong { text-decoration: underline; }
+.template-thumbnail { display: block; width: 100%; height: auto; border: 1px solid var(--fp-line); }
+.template-previews small { display: block; margin-top: 4px; color: var(--fp-muted); }
+.swatch-book { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; }
+.swatch-book figure { position: relative; margin: 0; padding: 8px; border: 1px solid var(--fp-line); }
+.swatch-book figure::before { content: ''; position: absolute; top: 15px; left: 15px; width: 10px; height: 10px; border: 1px solid var(--fp-muted); border-radius: 50%; background: var(--fp-bg); }
+.swatch-book img { width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; display: block; }
+.swatch-book figure div { display: flex; }
+.swatch-book i { height: 12px; flex: 1; }
+.swatch-book figcaption { padding-top: 10px; font-size: var(--fp-text-sm); }
+.manual-install [data-slot=code-block-pre] { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media(max-width:760px) {
+  .manual-hero, .manual-components, .manual-install { grid-template-columns: minmax(0,1fr); }
+  .assembly-stage { height: 370px; }
+  .assembly-form, .assembly-base { left: 9%; width: 61%; padding: 14px; }
+  .manual-block [data-slot=material-layout] { grid-template-columns: minmax(0,1fr); }
+  .swatch-book { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .type-proof { min-height: 158px; }
+  .type-bench { grid-template-columns: 1.1fr 1fr; }
+  .template-previews { grid-template-columns: minmax(0,1fr); }
+  .template-previews a { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 16px; }
+  .template-previews strong { margin: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .assembly-id, .assembly-form, .assembly-base, .assembly-part { transition: none; }
+}
+
+@media(max-width:480px) {
+  .assembly-part > a { left: calc(100% + 10px); font-size: 10px; }
+  .assembly-part > a::before { width: 7px; }
+  .template-previews a { display: block; }
+  .template-previews strong { margin-top: 12px; }
+}

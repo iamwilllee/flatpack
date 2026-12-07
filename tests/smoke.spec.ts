@@ -165,8 +165,8 @@ test('themes swap accent and surface radius, in light and dark', async ({ page }
   const base = await read(null, 'light')
   expect(base.accent).toBe(base.ink) // the default theme keeps ink as its only accent
   expect(base.surface).toBe('0')
-  expect(await read('midcentury', 'light')).toMatchObject({ accent: '#a95335', surface: '5px' })
-  expect(await read('midcentury', 'dark')).toMatchObject({ accent: '#e6a58b', surface: '5px' })
+  expect(await read('verdant', 'light')).toMatchObject({ accent: '#236b4b', surface: '10px' })
+  expect(await read('verdant', 'dark')).toMatchObject({ accent: '#a6d4aa', surface: '10px' })
   expect(await read('bauhaus', 'dark')).toMatchObject({ accent: '#97abe5', surface: '0px' })
 })
 
@@ -203,26 +203,13 @@ test('floating layers use their own radius, which themes and the square preset c
 })
 
 test.describe('gallery themes and site blocks', () => {
-  test('the theme switch restyles every block preview and survives in the URL', async ({ page }) => {
-    await page.goto('/#/blocks')
-    await page.waitForSelector('.fp-tune-scope')
-    const accent = () => page.locator('.fp-tune-scope').first().evaluate((el) => getComputedStyle(el).getPropertyValue('--fp-accent').trim())
-    const before = await accent()
-    await page.getByRole('tab', { name: 'Mid-century Modern' }).click()
-    await expect.poll(accent).toBe('#a95335')
-    expect(before).not.toBe('#a95335')
-    expect(page.url()).toContain('theme=midcentury')
-    await page.reload()
-    await expect(page.getByRole('tab', { name: 'Mid-century Modern' })).toHaveAttribute('aria-selected', 'true')
-    await page.getByRole('tab', { name: 'Minimalist' }).click()
-    expect(page.url()).not.toContain('theme=')
-  })
-
-  test('templates take the same theme switch', async ({ page }) => {
-    await page.goto('/#/templates?theme=bauhaus')
-    await page.waitForSelector('.fp-tune-scope')
-    await expect(page.locator('.fp-tune-scope').first()).toHaveAttribute('data-fp-theme', 'bauhaus')
-  })
+  for (const gallery of ['blocks', 'templates']) {
+    test(`${gallery} opens a shared theme without a theme picker`, async ({ page }) => {
+      await page.goto(`/#/${gallery}?theme=bauhaus`)
+      await expect(page.locator('.fp-tune-scope').first()).toHaveAttribute('data-fp-theme', 'bauhaus')
+      await expect(page.getByRole('tablist', { name: 'Theme', exact: true })).toHaveCount(0)
+    })
+  }
 
   test('directory filters by search and category and offers a way out of empty results', async ({ page }) => {
     await page.goto('/#/blocks')

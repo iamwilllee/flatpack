@@ -881,7 +881,7 @@ export const docs: ComponentDoc[] = [
   },
   {
     id: 'date-picker', title: 'DatePicker / DateRange', category: '数据录入', categoryEn: 'Data entry',
-    description: '输入框样式的触发器加弹出日历。区间选择第一次点开始、第二次点结束，选完自动关闭。',
+    description: '选择日期或日期范围，输入框可展开日历。区间选择第一次点开始、第二次点结束，选完自动关闭。',
     descriptionEn: 'An input-style trigger with a popover calendar. For a range, the first click sets the start and the second the end; it closes when done.',
     importPath: '@/components/ui/date-picker',
     usage: `import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"\n\n<DatePicker onValueChange={setDate} />`,

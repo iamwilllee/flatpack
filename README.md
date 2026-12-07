@@ -6,8 +6,8 @@ English | [简体中文](./README.zh-CN.md)
 
 Flatpack UI is a React component library. Interactive parts are built on [Base UI](https://base-ui.com) (behavior, keyboard and accessibility), and the whole look lives in one stylesheet. You install it with the shadcn CLI, so the source is copied into your project and you own it.
 
-- **77 components** and **5 installable blocks** (login, settings, orders, chat, agent run)
-- **Light and dark**, six themes (Minimalist, Mid-century Modern, Industrial, Song Dynasty, Cream Style, Bauhaus) and a Create page to tune density, fonts and shape
+- **77 components** and **6 installable blocks** (material selector, login, settings, orders, chat, agent run)
+- **Light and dark**, six themes (Minimalist, Industrial, Verdant, Cream Style, Bauhaus, Paper & Ink) and a Create page to tune density, fonts and shape
 - **Made for AI too**: llms.txt, a Markdown page per component, an agent skill, and the shadcn MCP server
 
 Docs and live examples: **https://iamwilllee.github.io/flatpack/**
@@ -72,7 +72,7 @@ Pick one or combine them.
 | AI | Composer, Message, Thinking, ToolCall, TaskList, Approval, Diff, Sources |
 | Utility | VisuallyHidden |
 
-**Blocks** are whole screens built only from these components: `login-01`, `settings-01`, `data-table-01` (orders), `chat-01` (assistant) and `agent-01` (an agent run with a plan, an approval before it deletes anything, and a cited summary). They install into `components/blocks/`.
+**Blocks** are whole screens built only from these components: `material-selector-01` (chair finishes and specifications), `login-01`, `settings-01`, `data-table-01` (orders), `chat-01` (assistant) and `agent-01` (an agent run with a plan, an approval before it deletes anything, and a cited summary). They install into `components/blocks/`.
 
 The scope is "common parts, heavy parts only as far as most apps need". The calendar has no third-party dependency, FileInput collects files but does not upload them, and Tree expands and selects but does not drag. A rich-text editor, a Markdown renderer, Cascader and Transfer are left out on purpose.
 
@@ -120,7 +120,7 @@ The site is bilingual (中 / EN in the top bar) and built entirely from Flatpack
 | Components | Every component on one page, each with copyable code |
 | Docs | Installation, usage, the design language, colors, themes and Figma tokens; one page per component with a live preview, examples and an API table |
 | Create | Tune density, fonts, type size, weight, tracking, shape and theme on real screens, then export `tokens/overrides.json`, a CLI command or CSS. Presets travel in the URL |
-| Blocks | 12 full screens in five groups (Corporate, Commerce, Dashboard, Account, AI). The installable ones show their real source and install command |
+| Blocks | 13 full screens in five groups (Corporate, Commerce, Dashboard, Account, AI). The installable ones show their real source and install command |
 | Templates | Three complete sites you can use: Corporate, Commerce and Dashboard, with desktop and phone views. Narrow previews switch to the real mobile layout |
 
 Below 980px the whole site switches to a mobile layout, and no page scrolls sideways at 390px. Photos in the templates come from [Unsplash](https://unsplash.com/license); the links live in `src/site/photos.ts`.

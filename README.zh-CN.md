@@ -6,8 +6,8 @@
 
 Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://base-ui.com)（状态、键盘操作和无障碍由它负责），外观全部写在一个样式文件里。安装用 shadcn CLI，源码会复制到你的项目里，归你所有。
 
-- **77 个组件**，**5 个可安装的区块**（登录、设置、订单、对话、Agent 运行）
-- **浅色和深色**，六套主题（简约风、中古风、工业风、宋式风、奶油风、包豪斯），还有一个 Create 页可以调密度、字体和形状
+- **77 个组件**，**6 个可安装的区块**（材质与规格、登录、设置、订单、对话、Agent 运行）
+- **浅色和深色**，六套主题（简约风、工业风、青绿风、奶油风、包豪斯、纸墨风），还有一个 Create 页可以调密度、字体和形状
 - **也为 AI 准备好了**：llms.txt、每个组件一份 Markdown、一个 Agent 技能，以及 shadcn MCP
 
 文档和在线示例：**https://iamwilllee.github.io/flatpack/**
@@ -72,7 +72,7 @@ Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://bas
 | AI | Composer、Message、Thinking、ToolCall、TaskList、Approval、Diff、Sources |
 | 工具 | VisuallyHidden |
 
-**区块**是只用这些组件拼成的整屏：`login-01`、`settings-01`、`data-table-01`（订单）、`chat-01`（对话）和 `agent-01`（一次 Agent 运行：计划、删除前的审批、带来源的总结）。它们安装到 `components/blocks/`。
+**区块**是只用这些组件拼成的整屏：`material-selector-01`（餐椅材质与规格）、`login-01`、`settings-01`、`data-table-01`（订单）、`chat-01`（对话）和 `agent-01`（一次 Agent 运行：计划、删除前的审批、带来源的总结）。它们安装到 `components/blocks/`。
 
 范围是"常用件都有，重型件只做到大多数产品够用"。日历不依赖第三方库，FileInput 只收集文件、不负责上传，Tree 能展开和选择、不支持拖拽。富文本编辑器、Markdown 渲染、Cascader 和 Transfer 有意不做。
 
@@ -120,7 +120,7 @@ Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://bas
 | 组件 | 所有组件放在一页，每个都带可复制的代码 |
 | 文档 | 安装、使用、设计语言、色板、主题和 Figma tokens；每个组件一页，有实时预览、示例和 API 表 |
 | Create | 在真实整屏上调密度、字体、字号、字重、字距、形状和主题，导出 `tokens/overrides.json`、CLI 命令或 CSS。预设码写在 URL 里，可以直接分享 |
-| 整屏 | 12 个整屏，分五组（Corporate、Commerce、Dashboard、Account、AI）。可安装的区块会显示真实源码和安装命令 |
+| 整屏 | 13 个整屏，分五组（Corporate、Commerce、Dashboard、Account、AI）。可安装的区块会显示真实源码和安装命令 |
 | 整站示例 | 三个能真实操作的整站：官网、电商和后台，可切桌面和手机视图。预览区变窄时会换成真正的移动端布局 |
 
 视口小于 980px 时整站切换到移动端布局，390px 宽度下任何页面都不会横向滚动。整站示例里的照片来自 [Unsplash](https://unsplash.com/license)，链接都在 `src/site/photos.ts`。

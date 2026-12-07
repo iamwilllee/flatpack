@@ -16,6 +16,8 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCap
 import { Sidebar, SidebarSection, SidebarItem } from '@/components/ui/sidebar'
 import { ProductSite, Directory, Workbench } from '@/blocks/SiteScreens'
 import { toast } from '@/components/ui/toast'
+import { MaterialSelector01 } from '@/components/blocks/material-selector-01'
+import { useI18n } from '@/site/i18n'
 import { Login01 } from '@/components/blocks/login-01'
 import { Settings01 } from '@/components/blocks/settings-01'
 import { DataTable01 } from '@/components/blocks/data-table-01'
@@ -213,12 +215,18 @@ export function Assistant() {
   return <Chat01 initialMessages={seed} />
 }
 
+function Materials() {
+  const { lang } = useI18n()
+  return <MaterialSelector01 lang={lang} />
+}
+
 export const screenMap: Record<string, React.ComponentType> = {
   'product-site': ProductSite,
   directory: Directory,
   workbench: Workbench,
   assistant: Assistant,
   agent: Agent01,
+  materials: Materials,
   storefront: Storefront,
   'product-detail': ProductDetail,
   cart: CartCheckout,

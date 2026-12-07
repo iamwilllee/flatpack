@@ -1,7 +1,7 @@
 /* ===== Flatpack UI — component showcase ===== */
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {
-  Check, Search, ShoppingBag, Code2, Copy,
+  Check, Search, ShoppingBag, LayoutGrid,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
@@ -37,144 +37,58 @@ import { Collapse } from '@/components/ui/collapse'
 import { Pagination } from '@/components/ui/pagination'
 import { docs } from '@/site/componentDocs'
 import { ExtraDemo, EXTRA_IDS } from '@/site/DocDemosExtra'
+import { ComponentDetail } from '@/site/ComponentDetail'
 import { ComponentIcon } from '@/site/componentIcons'
 
 const extraDocs = EXTRA_IDS.map((id) => docs.find((d) => d.id === id)!).filter(Boolean)
 
-const sections = [
-  { id: 'buttons', label: 'Button', icon: <ComponentIcon id="buttons" /> },
-  { id: 'card', label: 'Card', icon: <ComponentIcon id="card" /> },
-  { id: 'badge', label: 'Badge', icon: <ComponentIcon id="badge" /> },
-  { id: 'input', label: 'Input', icon: <ComponentIcon id="input" /> },
-  { id: 'dialog', label: 'Dialog', icon: <ComponentIcon id="dialog" /> },
-  { id: 'tabs', label: 'Tabs', icon: <ComponentIcon id="tabs" /> },
-  { id: 'sheet', label: 'Sheet', icon: <ComponentIcon id="sheet" /> },
-  { id: 'dropdown-menu', label: 'Dropdown', icon: <ComponentIcon id="dropdown-menu" /> },
-  { id: 'table', label: 'Table', icon: <ComponentIcon id="table" /> },
-  { id: 'breadcrumb', label: 'Breadcrumb', icon: <ComponentIcon id="breadcrumb" /> },
-  { id: 'image', label: 'Image', icon: <ComponentIcon id="image" /> },
-  { id: 'avatar', label: 'Avatar', icon: <ComponentIcon id="avatar" /> },
-  { id: 'empty', label: 'Empty', icon: <ComponentIcon id="empty" /> },
-  { id: 'steps', label: 'Steps', icon: <ComponentIcon id="steps" /> },
-  { id: 'select', label: 'Select', icon: <ComponentIcon id="select" /> },
-  { id: 'checkbox', label: 'Checkbox', icon: <ComponentIcon id="checkbox" /> },
-  { id: 'radio', label: 'Radio', icon: <ComponentIcon id="radio" /> },
-  { id: 'switch', label: 'Switch', icon: <ComponentIcon id="switch" /> },
-  { id: 'alert', label: 'Alert', icon: <ComponentIcon id="alert" /> },
-  { id: 'skeleton', label: 'Skeleton', icon: <ComponentIcon id="skeleton" /> },
-  { id: 'tooltip', label: 'Tooltip', icon: <ComponentIcon id="tooltip" /> },
-  { id: 'progress', label: 'Progress', icon: <ComponentIcon id="progress" /> },
-  { id: 'popover', label: 'Popover', icon: <ComponentIcon id="popover" /> },
-  { id: 'segmented', label: 'Segmented', icon: <ComponentIcon id="segmented" /> },
-  { id: 'divider', label: 'Divider', icon: <ComponentIcon id="divider" /> },
-  { id: 'statistic', label: 'Statistic', icon: <ComponentIcon id="statistic" /> },
-  { id: 'collapse', label: 'Collapse', icon: <ComponentIcon id="collapse" /> },
-  { id: 'pagination', label: 'Pagination', icon: <ComponentIcon id="pagination" /> },
-  { id: 'masonry', label: 'Masonry', icon: <ComponentIcon id="masonry" /> },
-  ...extraDocs.map((d) => ({ id: d.id, label: d.title, icon: <ComponentIcon id={d.id} /> })),
-]
-
-const CODES: Record<string, string> = {
-  "cmp-buttons": "<Button>Primary</Button>\n<Button variant=\"secondary\">Secondary</Button>\n<Button variant=\"outline\">Outline</Button>\n<Button variant=\"ghost\">Ghost</Button>\n<Button variant=\"link\">Link</Button>\n<Button size=\"sm\">Small</Button>\n<Button size=\"icon\"><Search size={16} /></Button>",
-  "cmp-badge": "<Badge>New</Badge>\n<Badge variant=\"blue\">On sale</Badge>\n<Badge variant=\"data\">LIVE 04</Badge>\n<Badge variant=\"outline\">Done</Badge>",
-  "cmp-card": "<Card>\n  <CardHeader>\n    <CardTitle>Side table</CardTitle>\n    <CardDescription>Aluminium / 65 × 65 cm</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <Image ratio=\"4:3\" alt=\"Side table\" src=\"/product.jpg\" />\n  </CardContent>\n  <CardFooter>\n    <strong>¥ 499</strong>\n    <Button size=\"sm\">Add to cart</Button>\n  </CardFooter>\n</Card>",
-  "cmp-input": "<Label>Room name</Label>\n<Input placeholder=\"e.g. Living room\" />\n\n<Label>Dimensions (cm)</Label>\n<Input defaultValue=\"65 × 65\" />",
-  "cmp-dialog": "<Dialog>\n  <DialogTrigger>Open instructions</DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Confirm configuration</DialogTitle>\n      <DialogDescription>\n        Check each setting before you continue.\n      </DialogDescription>\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose>Back</DialogClose>\n      <DialogClose><Button>Next</Button></DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>",
-  "cmp-tabs": "<Tabs defaultValue=\"spec\">\n  <TabsList>\n    <TabsTrigger value=\"spec\">Specs</TabsTrigger>\n    <TabsTrigger value=\"review\">Reviews</TabsTrigger>\n    <TabsTrigger value=\"care\">Care</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"spec\">Solid wood frame, 30 kg capacity.</TabsContent>\n  <TabsContent value=\"review\">\"Ten minutes to assemble.\"</TabsContent>\n  <TabsContent value=\"care\">Wipe with a clean soft cloth.</TabsContent>\n</Tabs>",
-  "cmp-sheet": "<Sheet>\n  <SheetTrigger>Cart (2)</SheetTrigger>\n  <SheetContent title=\"Cart\">\n    {/* Cart items */}\n    <Button style={{ width: '100%' }}>Checkout</Button>\n  </SheetContent>\n</Sheet>",
-  "cmp-dropdown-menu": "<DropdownMenu>\n  <DropdownMenuTrigger>Categories</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>Living room</DropdownMenuItem>\n    <DropdownMenuItem>Bedroom</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>Office</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>",
-  "cmp-table": "<Table>\n  <TableCaption>Item list</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Item</TableHead><TableHead>Qty</TableHead><TableHead>Status</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Monitor</TableCell><TableCell>1</TableCell>\n      <TableCell><Badge variant=\"outline\">Done</Badge></TableCell>\n    </TableRow>\n  </TableBody>\n</Table>",
-  "cmp-breadcrumb": "<Breadcrumb>\n  <BreadcrumbItem><BreadcrumbLink>Home</BreadcrumbLink></BreadcrumbItem>\n  <BreadcrumbSeparator />\n  <BreadcrumbItem><BreadcrumbLink>Bedroom</BreadcrumbLink></BreadcrumbItem>\n  <BreadcrumbSeparator />\n  <BreadcrumbItem><BreadcrumbCurrent>Beds & mattresses</BreadcrumbCurrent></BreadcrumbItem>\n</Breadcrumb>",
-  "cmp-image": "<Image ratio=\"square\" alt=\"Square\" src=\"/product.jpg\" />\n<Image ratio=\"4:3\" alt=\"4:3\" src=\"/room.jpg\" />\n<Image ratio=\"3:4\" alt=\"3:4\" src=\"/detail.jpg\" />\n\n{/* Falls back to the alt placeholder if loading fails; 16:9 is supported too */}",
-  "cmp-avatar": "<Avatar size=\"sm\" name=\"Li\" />\n<Avatar size=\"md\" name=\"Ming Wang\" />\n<Avatar size=\"lg\" name=\"Anna\" src=\"/avatar.jpg\" />\n\n{/* Uses initials without an image, and degrades gracefully on load errors */}",
-  "cmp-empty": "<Empty\n  title=\"No results found\"\n  description=\"Try another category or adjust your filters.\"\n  action={<Button size=\"sm\">Clear filters</Button>}\n/>",
-  "cmp-steps": "<Steps\n  current={1}\n  steps={[\n    { title: 'Create project', description: 'Enter project details' },\n    { title: 'Configure', description: 'Set core parameters' },\n    { title: 'Publish', description: 'Confirm and save' },\n    { title: 'Done' },\n  ]}\n/>",
-  "cmp-select": "<Select\n  options={[\n    { value: 'living', label: 'Living room' },\n    { value: 'bedroom', label: 'Bedroom' },\n    { value: 'kitchen', label: 'Kitchen' },\n  ]}\n  defaultValue=\"living\"\n  aria-label=\"Room\"\n  onValueChange={(value) => console.log(value)}\n/>",
-  "cmp-checkbox": "<Checkbox defaultChecked label=\"Sofa\" />\n<Checkbox label=\"Table\" />\n<Checkbox indeterminate label=\"Rug\" />\n<Checkbox disabled defaultChecked label=\"Archived\" />",
-  "cmp-radio": "<RadioGroup\n  defaultValue=\"standard\"\n  options={[\n    { value: 'standard', label: 'Standard (3–5 days)' },\n    { value: 'express', label: 'Express (next day)' },\n    { value: 'pickup', label: 'Store pickup', disabled: true },\n  ]}\n/>",
-  "cmp-switch": "<Switch defaultChecked label=\"New arrivals\" />\n<Switch label=\"Price alerts\" />\n<Switch disabled label=\"Locked\" />",
-  "cmp-alert": "<Alert variant=\"info\" title=\"Delivery\">\n  Arriving Nov 20.\n</Alert>\n<Alert variant=\"success\" title=\"Added to cart\">\n  Side table added.\n</Alert>\n<Alert variant=\"warning\" title=\"Low stock\">Only 3 left.</Alert>\n<Alert variant=\"error\" title=\"Address missing\" onClose={() => {}}>\n  Add a shipping address.\n</Alert>",
-  "cmp-skeleton": "<Skeleton circle width={44} height={44} />\n<SkeletonText lines={3} />\n\n{/* Skeleton also accepts width / height; shimmer animation on by default */}",
-  "cmp-tooltip": "<Tooltip content=\"Tooltip on top\">\n  <Button size=\"sm\" variant=\"outline\">Top tooltip</Button>\n</Tooltip>\n<Tooltip content=\"Tooltip on bottom\" side=\"bottom\">\n  <Button size=\"sm\" variant=\"outline\">Bottom tooltip</Button>\n</Tooltip>",
-  "cmp-progress": "<Progress value={64} label=\"Task progress\" showValue />\n<Progress value={30} size=\"sm\" aria-label=\"Upload\" />\n<Progress value={90} size=\"lg\" showValue aria-label=\"Storage used\" />",
-  "cmp-popover": "<Popover>\n  <PopoverTrigger>Delivery details</PopoverTrigger>\n  <PopoverContent title=\"Estimated delivery\">\n    Your order arrives Nov 20.\n    The courier will text you before dispatch.\n  </PopoverContent>\n</Popover>",
-  "cmp-segmented": "<Segmented\n  defaultValue=\"week\"\n  options={[\n    { value: 'day', label: 'D' },\n    { value: 'week', label: 'W' },\n    { value: 'month', label: 'M' },\n    { value: 'year', label: 'Y', disabled: true },\n  ]}\n/>",
-  "cmp-divider": "<Divider />\n<Divider label=\"or pick a room\" />\n<div>\n  <span>Living room</span><Divider orientation=\"vertical\" /><span>Bedroom</span>\n</div>",
-  "cmp-statistic": "<Statistic\n  label=\"Orders\"\n  value=\"1,472\"\n  trend={{ value: 12.4 }}\n  hint=\"vs last month\"\n/>\n<Statistic label=\"Avg. order\" value=\"899\" prefix=\"¥\" />",
-  "cmp-collapse": "<Collapse\n  defaultActive={['ship']}\n  items={[\n    { key: 'ship', title: 'Delivery & pickup', children: 'Free shipping over ¥199.' },\n    { key: 'return', title: 'Returns policy', children: 'Return or exchange within 365 days.' },\n    { key: 'pay', title: 'Payment methods', children: 'Alipay, WeChat Pay and cards accepted.' },\n  ]}\n/>",
-  "cmp-pagination": "<Pagination\n  total={96}\n  pageSize={10}\n  defaultValue={4}\n  onValueChange={(page) => console.log(page)}\n/>",
-  "cmp-masonry": "<Masonry\n  columns={{ xs: 1, sm: 2, md: 3 }}\n  gutter={12}\n  items={items}\n  itemRender={({ height }) => <div style={{ height }} />}\n  onLayoutChange={(layout) => console.log(layout)}\n/>"
+function Demo({ id, title, note, children }: { id: string; title: string; note?: string; children: React.ReactNode }) {
+  const docId = id === 'cmp-buttons' ? 'button' : id.slice(4)
+  return <section id={id} className="fp-demo">
+    <header className="catalog-demo-heading"><h2><a href={`#/components/${docId}`}>{title}</a></h2>
+      {note && <span className="fp-label">{note}</span>}
+    </header>
+    {children}
+  </section>
+}
+function searchText(text: string) {
+  return text.toLowerCase().replace(/[\s_-]+/g, '')
 }
 
-function Demo({ id, title, note, code: codeProp, children }: { id?: string; title: string; note?: string; code?: string; children: React.ReactNode }) {
-  const { t } = useI18n()
-  const [showCode, setShowCode] = useState(false)
-  const [copied, setCopied] = useState(false)
-  const code = codeProp ?? (id ? CODES[id] : undefined)
-  const copy = () => {
-    if (!code) return
-    navigator.clipboard?.writeText(code).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    }).catch(() => {})
-  }
-  return (
-    <div id={id} style={{ display: 'block', scrollMarginTop: 80 }} className="fp-demo">
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--fp-space-3)', marginBottom: 'var(--fp-space-4)' }}>
-        <h2 style={{ fontSize: 'var(--fp-text-base)', fontFamily: 'inherit', lineHeight: 'inherit' }}>{title}</h2>
-        {note && <span className="fp-label">{note}</span>}
-        {code && (
-          <Button
-            variant="link"
-            size="sm"
-            onClick={() => setShowCode(!showCode)}
-            style={{ marginLeft: 'auto', gap: 'var(--fp-space-1)', color: showCode ? 'var(--fp-ink)' : 'var(--fp-muted)', fontSize: 'var(--fp-text-xs)', padding: 0, height: 'auto' }}
-          >
-            <Code2 size={16} /> {showCode ? t('cmp.hideCode') : t('cmp.viewCode')}
-          </Button>
-        )}
-      </div>
-      {children}
-      {showCode && code && (
-        <div style={{ marginTop: 'var(--fp-space-3)', overflow: 'hidden', background: 'var(--fp-surface)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 'var(--fp-space-2) var(--fp-space-3) 0 var(--fp-space-4)' }}>
-            <span style={{ fontFamily: 'var(--fp-mono)', fontSize: 'var(--fp-text-xs)', color: 'var(--fp-muted)' }}>TSX</span>
-            <Button variant="ghost" size="icon-sm" onClick={copy} title={t('cmp.copy')} style={{ color: 'var(--fp-muted)' }}>
-              {copied ? <Check size={16} /> : <Copy size={16} />}
-            </Button>
-          </div>
-          <pre style={{ margin: 0, padding: 'var(--fp-space-3)', color: 'var(--fp-ink)', fontFamily: 'var(--fp-mono)', fontSize: 'var(--fp-text-xs)', overflowX: 'auto', whiteSpace: 'pre-wrap' }}>{code}</pre>
-        </div>
-      )}
-    </div>
-  )
-}
-export default function ComponentsPage() {
+export default function ComponentsPage({ id }: { id: string | null }) {
   const { t, lang } = useI18n()
-  const [active, setActive] = useState('buttons')
+  const [query, setQuery] = useState('')
+  const [sidebarQuery, setSidebarQuery] = useState('')
+  const term = searchText(query)
+  const matches = term ? docs.filter((doc) =>
+    [doc.id, doc.title, doc.description, doc.descriptionEn, doc.category, doc.categoryEn, doc.usage.split('\n')[0]]
+      .some((field) => field && searchText(field).includes(term))) : []
+  const selected = docs.find(doc => doc.id === id)
+  const overviewScroll = useRef(0)
+  useLayoutEffect(() => {
+    window.scrollTo(0, id ? 0 : overviewScroll.current)
+  }, [id])
+  const sidebarDocs = id && sidebarQuery ? docs.filter(doc => searchText(doc.title + doc.id).includes(searchText(sidebarQuery))) : docs
+  const all = lang === 'zh' ? '全部组件' : 'All components'
 
   return (
-    <div className="fp-comp-layout" style={{ display: 'flex', gap: 'var(--fp-space-6)', alignItems: 'flex-start' }}>
+    <div onClickCapture={event => {
+      const link = (event.target as Element).closest('a')
+      if (!id && link?.hash.startsWith('#/components/')) overviewScroll.current = window.scrollY
+    }} className="fp-comp-layout" style={{ display: 'flex', gap: 'var(--fp-space-6)', alignItems: 'flex-start' }}>
       <aside className="fp-comp-aside" style={{
         width: 200, flexShrink: 0, position: 'sticky', top: 112,
       }}>
         <div className="fp-label" style={{ padding: 'var(--fp-space-2) var(--fp-space-3) var(--fp-space-3)' }}>{t('cmp.sidebar')}</div>
-        {sections.map((s) => (
-          <SidebarItem
-            key={s.id}
-            active={active === s.id}
-            icon={s.icon}
-            onClick={() => {
-              setActive(s.id)
-              document.getElementById('cmp-' + s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-            }}
-          >
-            {s.label}
-          </SidebarItem>
-        ))}
+        {selected && <Input type="search" className="catalog-nav-search" aria-label={lang === 'zh' ? '筛选组件导航' : 'Filter component navigation'}
+          placeholder={lang === 'zh' ? '搜索组件' : 'Find a component'} value={sidebarQuery} onChange={event => setSidebarQuery(event.target.value)} />}
+        <SidebarItem active={!selected} icon={<LayoutGrid size={16} />} render={<a href="#/components" />}>{all}</SidebarItem>
+        {sidebarDocs.map(doc => <SidebarItem key={doc.id} active={doc.id === id} icon={<ComponentIcon id={doc.id} />}
+          render={<a href={`#/components/${doc.id}`} />}>{doc.title}</SidebarItem>)}
       </aside>
 
       <div style={{ flex: 1, minWidth: 0 }}>
+        {selected ? <ComponentDetail key={selected.id} doc={selected} /> : <>
         <Kicker>{t('cmp.kicker')}</Kicker>
         <h1 style={{ fontSize: 'var(--fp-text-2xl)', fontWeight: 'var(--fp-weight-semibold)', letterSpacing: 'var(--fp-tracking-display)', margin: 'var(--fp-space-4) 0 var(--fp-space-3)' }}>
           {t('cmp.title')}
@@ -183,6 +97,16 @@ export default function ComponentsPage() {
           {t('cmp.intro')}
         </p>
 
+        <Input type="search" leading={<Search size={16} />} aria-label={lang === 'zh' ? '搜索组件' : 'Search components'} placeholder={lang === 'zh' ? '搜索组件，例如「日期范围」或 Button' : 'Search components, e.g. date range or Button'} value={query} onChange={(event) => setQuery(event.target.value)} />
+        {term ? (
+          <section className="fp-component-results">
+            <p role="status">{lang === 'zh' ? `找到 ${matches.length} 个组件` : `${matches.length} results`}</p>
+            {matches.map((doc) => <a href={`#/components/${doc.id}`} key={doc.id}>
+              <strong>{doc.title}</strong><span>{lang === 'zh' ? doc.description : doc.descriptionEn}</span>
+            </a>)}
+            {!matches.length && <Button variant="outline" onClick={() => setQuery('')}>{lang === 'zh' ? '清除筛选' : 'Clear filter'}</Button>}
+          </section>
+        ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap: 'var(--fp-space-8) var(--fp-space-7)', marginTop: 'var(--fp-space-6)' }}>
 
             <Demo id="cmp-buttons" title="Button" note="5 variants / 4 sizes">
@@ -495,11 +419,13 @@ export default function ComponentsPage() {
             </Demo>
 
             {extraDocs.map((d) => (
-              <Demo key={d.id} id={`cmp-${d.id}`} title={d.title} note={lang === 'zh' ? d.category : d.categoryEn} code={d.examples[0]?.code}>
+              <Demo key={d.id} id={`cmp-${d.id}`} title={d.title} note={lang === 'zh' ? d.category : d.categoryEn}>
                 <div style={{ display: 'flex', justifyContent: 'center' }}><ExtraDemo id={d.id} /></div>
               </Demo>
             ))}
           </div>
+        )}
+        </>}
       </div>
     </div>
   )

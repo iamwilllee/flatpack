@@ -71,6 +71,7 @@ for (const file of files) {
 // Blocks: whole screens built from the components. They install into components/blocks/.
 const BLOCK_DIR = path.join(ROOT, 'src/components/blocks')
 const BLOCKS = {
+  'material-selector-01': 'Dining chair configurator with four photographed finishes, close-ups, specifications, price and dispatch time.',
   'login-01': 'Sign-in screen: brand panel and a validated email and password form.',
   'settings-01': 'Account settings: section list and a profile form with switches and a toast on save.',
   'data-table-01': 'Orders list: search, status chips with counts, a sortable and selectable table, bulk delete.',
@@ -80,7 +81,11 @@ const BLOCKS = {
 for (const file of fs.readdirSync(BLOCK_DIR).filter((f) => f.endsWith('.tsx')).sort()) {
   const name = file.replace(/\.tsx$/, '')
   if (!BLOCKS[name]) throw new Error(`Add a description for block ${name} in build-registry.mjs`)
-  const content = fs.readFileSync(path.join(BLOCK_DIR, file), 'utf8')
+  // Embed local product images in the installed source so a consumer needs no remote media server.
+  const content = fs.readFileSync(path.join(BLOCK_DIR, file), 'utf8').replace(
+    /^import (\w+) from '(\.\/chair\/[\w-]+\.webp)'$/gm,
+    (_, binding, asset) => `const ${binding} = 'data:image/webp;base64,${fs.readFileSync(path.join(BLOCK_DIR, asset)).toString('base64')}'`,
+  )
   const deps = []
   if (/@base-ui\/react/.test(content)) deps.push('@base-ui/react')
   if (/lucide-react/.test(content)) deps.push('lucide-react')

@@ -26,6 +26,8 @@ function redirectMovedDoc() {
 
 function parseHash(): { route: Route; docId: string | null } {
   const hash = window.location.hash
+  const component = hash.match(/^#\/components\/([\w-]+)$/)
+  if (component) return { route: 'components', docId: docs.find(d => d.id === component[1])?.id ?? null }
   const docMatch = hash.match(/^#\/docs\/components\/([\w-]+)$/)
   if (docMatch && docs.some((d) => d.id === docMatch[1])) {
     return { route: 'docs', docId: docMatch[1] }
@@ -57,14 +59,14 @@ function AppShell() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--fp-bg)', color: 'var(--fp-ink)' }}>
       <TopNav route={route} dark={dark} onTheme={toggle} onNavigate={navigate} />
-      {docId ? (
+      {docId && route === 'docs' ? (
         <Suspense fallback={null}><ComponentDocPage key={docId} id={docId} onNavigate={navigate} /></Suspense>
       ) : (
         <>
           <main className="fp-container" style={{ paddingBlock: route === 'home' ? 0 : 'var(--fp-space-7) var(--fp-space-9)' }}>
             <Suspense fallback={null}>
-              {route === 'home' && <HomePage onNavigate={navigate} />}
-              {route === 'components' && <ComponentsPage />}
+              {route === 'home' && <HomePage />}
+              {route === 'components' && <ComponentsPage id={docId} />}
               {route === 'create' && <CreatePage />}
               {route === 'blocks' && <BlocksPage />}
               {route === 'docs' && <DocsPage onNavigate={navigate} />}

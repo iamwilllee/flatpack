@@ -1,6 +1,7 @@
 // Full-screen block definitions for the Blocks gallery.
 // Each block is a real screen composed entirely from Flatpack UI components. Blocks with a
 // `registry` name are installable files in src/components/blocks; their code tab shows that file.
+import materialSelector from '@/components/blocks/material-selector-01.tsx?raw'
 import login01 from '@/components/blocks/login-01.tsx?raw'
 import settings01 from '@/components/blocks/settings-01.tsx?raw'
 import dataTable01 from '@/components/blocks/data-table-01.tsx?raw'
@@ -84,6 +85,12 @@ export const blocks: Block[] = [
     ))}
   </div>
 </div>`,
+  },
+  {
+    id: 'materials', title: 'Material selector', category: 'Commerce', registry: 'material-selector-01',
+    description: '选择餐椅的木材和面料，查看材质特写、价格与交期。',
+    descriptionEn: 'Compare chair finishes, upholstery details, prices and delivery times.',
+    code: materialSelector,
   },
   {
     id: 'product-detail', title: 'Product detail', category: 'Commerce',

@@ -87,7 +87,7 @@ export default defineConfig({ plugins: [react(), tailwindcss()], resolve: { alia
   await run('npm', ['install', '--no-audit', '--no-fund'], { cwd: APP })
 
   step('shadcn add: theme, components, block')
-  for (const name of ['flatpack-theme', 'button', 'sidebar', 'primitives', 'dropdown-menu', 'data-table-01', 'login-01',
+  for (const name of ['flatpack-theme', 'button', 'sidebar', 'primitives', 'dropdown-menu', 'data-table-01', 'login-01', 'material-selector-01',
     // Used by examples/project-overview, the page an agent built from SKILL.md.
     'input', 'badge', 'avatar', 'segmented', 'select', 'statistic', 'status-dot', 'field', 'form', 'dialog', 'toast',
     // The AI group.
@@ -106,6 +106,7 @@ import { Button } from '@/components/ui/button'
 import { Sidebar, SidebarSection, SidebarItem } from '@/components/ui/sidebar'
 import { Kicker, Separator } from '@/components/ui/primitives'
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { MaterialSelector01 } from '@/components/blocks/material-selector-01'
 import { Login01 } from '@/components/blocks/login-01'
 import { DataTable01 } from '@/components/blocks/data-table-01'
 import App from './App'
@@ -125,6 +126,7 @@ createRoot(document.getElementById('root')!).render(
     <Button>Go</Button>
     <Sidebar><SidebarSection label="A"><SidebarItem active>One</SidebarItem></SidebarSection></Sidebar>
     <DropdownMenu><DropdownMenuTrigger>Menu</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>Item</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+    <MaterialSelector01 />
     <Login01 />
     <DataTable01 />
     <App />
