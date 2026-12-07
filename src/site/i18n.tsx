@@ -173,6 +173,7 @@ const dict = {
   'tpl.close': { zh: '关闭', en: 'Close' },
 
   // app footer
+  'app.changelog': { zh: '更新日志', en: 'Changelog' },
   'app.footerA': { zh: 'Flatpack UI · 看的方，用的圆 · 黑白 · 留白', en: 'Flatpack UI · Square to read, round to touch · Black and white · Whitespace' },
   'app.footerB': { zh: `${N} 个组件 · 浅色与深色 · 1 个 CSS 文件`, en: `${N} components · light and dark · 1 CSS file` },
 } satisfies Record<string, Entry>
@@ -183,8 +184,10 @@ const LangContext = React.createContext<{ lang: Lang; setLang: (l: Lang) => void
 
 function detectLang(): Lang {
   if (typeof window === 'undefined') return 'en'
-  const saved = window.localStorage.getItem('fp-lang')
-  if (saved === 'zh' || saved === 'en') return saved
+  try {
+    const saved = window.localStorage.getItem('fp-lang')
+    if (saved === 'zh' || saved === 'en') return saved
+  } catch { /* Storage may be blocked even when the browser language is available. */ }
   return navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en'
 }
 

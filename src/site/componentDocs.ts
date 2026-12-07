@@ -41,9 +41,9 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/button',
     usage: `import { Button } from "@/components/ui/button"\n\n<Button>Build your interface</Button>`,
     examples: [
-      { title: '变体', titleEn: 'Variants', code: `<Button>Primary</Button>\n<Button variant="secondary">Secondary</Button>\n<Button variant="outline">Outline</Button>\n<Button variant="ghost">Ghost</Button>\n<Button variant="destructive">Delete</Button>\n<Button variant="link">Link</Button>`, render: 'preview' },
-      { title: '尺寸', titleEn: 'Sizes', code: `<Button size="sm">Small</Button>\n<Button size="default">Default</Button>\n<Button size="lg">Large</Button>\n<Button size="icon"><Search size={15} /></Button>`, render: 'preview' },
-      { title: '禁用', titleEn: 'Disabled', code: `<Button disabled>Disabled</Button>`, render: 'preview' },
+      { title: '变体', titleEn: 'Variants', code: `import { Button } from "@/components/ui/button"\n\n<Button>Primary</Button>\n<Button variant="secondary">Secondary</Button>\n<Button variant="outline">Outline</Button>\n<Button variant="ghost">Ghost</Button>\n<Button variant="destructive">Delete</Button>\n<Button variant="link">Link</Button>`, render: 'preview' },
+      { title: '尺寸', titleEn: 'Sizes', code: `import { Button } from "@/components/ui/button"\nimport { Search } from "lucide-react"\n\n<Button size="sm">Small</Button>\n<Button size="default">Default</Button>\n<Button size="lg">Large</Button>\n<Button size="icon"><Search size={15} /></Button>`, render: 'preview' },
+      { title: '禁用', titleEn: 'Disabled', code: `import { Button } from "@/components/ui/button"\n\n<Button disabled>Disabled</Button>`, render: 'preview' },
     ],
     api: [
       { prop: 'variant', type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"', default: '"default"', desc: '视觉变体。destructive 只用红色文字和描边，不填充', descEn: 'Visual variant. destructive is red text and ring only, never a fill' },
@@ -59,7 +59,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/card',
     usage: `import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"\n\n<Card>\n  <CardHeader>\n    <CardTitle>Title</CardTitle>\n  </CardHeader>\n  <CardContent>Content</CardContent>\n</Card>`,
     examples: [
-      { title: '产品卡片', titleEn: 'Product card', code: `<Card>\n  <CardHeader>\n    <CardTitle>Minimal side table</CardTitle>\n    <CardDescription>Aluminum / 65 × 65 cm</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <Image ratio="4:3" alt="Side table" src="/product.jpg" />\n  </CardContent>\n  <CardFooter>\n    <strong>¥ 499</strong>\n    <Button size="sm">Add to cart</Button>\n  </CardFooter>\n</Card>`, render: 'preview' },
+      { title: '产品卡片', titleEn: 'Product card', code: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Image } from "@/components/ui/image"\nimport { Button } from "@/components/ui/button"\n\n<Card>\n  <CardHeader>\n    <CardTitle>Walnut dining chair</CardTitle>\n    <CardDescription>Walnut / natural linen</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <Image ratio="4:3" alt="Walnut dining chair" src="https://iamwilllee.github.io/flatpack/v/0.2.1/examples/chair.webp" />\n  </CardContent>\n  <CardFooter>\n    <strong>¥ 499</strong>\n    <Button size="sm">Add to cart</Button>\n  </CardFooter>\n</Card>`, render: 'preview' },
     ],
     api: [
       { prop: ' children', type: 'ReactNode', desc: '任意子组件', descEn: 'Any child nodes' },
@@ -74,7 +74,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/badge',
     usage: `import { Badge } from "@/components/ui/badge"\n\n<Badge>New</Badge>`,
     examples: [
-      { title: '变体', titleEn: 'Variants', code: `<Badge>New</Badge>\n<Badge variant="outline">For sale</Badge>\n<Badge variant="success">In stock</Badge>\n<Badge variant="danger">Sold out</Badge>`, render: 'preview' },
+      { title: '变体', titleEn: 'Variants', code: `import { Badge } from "@/components/ui/badge"\n\n<Badge>New</Badge>\n<Badge variant="outline">For sale</Badge>\n<Badge variant="success">In stock</Badge>\n<Badge variant="danger">Sold out</Badge>`, render: 'preview' },
     ],
     api: [
       { prop: 'variant', type: '"default" | "outline" | "success" | "danger"', default: '"default"', desc: '视觉变体：墨底 / 描边 / 成功文字 / 错误文字。状态色只上文字，不铺底色', descEn: 'Visual variant: ink fill / outline / success text / danger text. Status colors apply to text only, never a fill' },
@@ -88,8 +88,8 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/input',
     usage: `import { Input, Label } from "@/components/ui/input"\n\n<Label>Room name</Label>\n<Input placeholder="e.g. Living room" />`,
     examples: [
-      { title: '基础表单', titleEn: 'Basic form', code: `<Label>Room name</Label>\n<Input placeholder="e.g. Living room" />\n\n<Label>Dimensions (cm)</Label>\n<Input defaultValue="65 × 65" />`, render: 'preview' },
-      { title: '搜索框：浅灰底与前置图标', titleEn: 'Search: filled with a leading icon', code: `<Input variant="filled" leading={<Search size={16} />} placeholder="找一个项目" />\n\n<Input leading={<Search size={16} />} trailing={<Kbd>⌘K</Kbd>} placeholder="Search docs" />`, render: 'preview' },
+      { title: '基础表单', titleEn: 'Basic form', code: `import { Label, Input } from "@/components/ui/input"\n\n<Label>Room name</Label>\n<Input placeholder="e.g. Living room" />\n\n<Label>Dimensions (cm)</Label>\n<Input defaultValue="65 × 65" />`, render: 'preview' },
+      { title: '搜索框：浅灰底与前置图标', titleEn: 'Search: filled with a leading icon', code: `import { Input } from "@/components/ui/input"\nimport { Search } from "lucide-react"\nimport { Kbd } from "@/components/ui/kbd"\n\n<Input variant="filled" leading={<Search size={16} />} placeholder="找一个项目" />\n\n<Input leading={<Search size={16} />} trailing={<Kbd>⌘K</Kbd>} placeholder="Search docs" />`, render: 'preview' },
     ],
     api: [
       { prop: 'variant', type: '"outline" | "filled"', default: '"outline"', desc: '描边，或浅灰底无边框', descEn: 'Outlined, or a light grey fill with no border' },
@@ -105,7 +105,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/dialog',
     usage: `import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogClose } from "@/components/ui/dialog"\n\n<Dialog>\n  <DialogTrigger>Open</DialogTrigger>\n  <DialogContent>\n    <DialogTitle>Title</DialogTitle>\n    <DialogClose>Close</DialogClose>\n  </DialogContent>\n</Dialog>`,
     examples: [
-      { title: '操作说明', titleEn: 'Instructions', code: `<Dialog>\n  <DialogTrigger>Open instructions</DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Confirm configuration</DialogTitle>\n      <DialogDescription>Follow the prompts to finish setup.</DialogDescription>\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose>Back</DialogClose>\n      <DialogClose><Button>Next</Button></DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`, render: 'preview' },
+      { title: '操作说明', titleEn: 'Instructions', code: `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog"\nimport { Button } from "@/components/ui/button"\n\n<Dialog>\n  <DialogTrigger>Open instructions</DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Confirm configuration</DialogTitle>\n      <DialogDescription>Follow the prompts to finish setup.</DialogDescription>\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose>Back</DialogClose>\n      <DialogClose><Button>Next</Button></DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`, render: 'preview' },
     ],
     api: [
       { prop: 'defaultOpen', type: 'boolean', default: 'false', desc: 'Dialog 根组件：默认是否打开', descEn: 'Dialog root: whether it is open by default' },
@@ -122,7 +122,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/tabs',
     usage: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"\n\n<Tabs defaultValue="a">\n  <TabsList>\n    <TabsTrigger value="a">A</TabsTrigger>\n  </TabsList>\n  <TabsContent value="a">Content</TabsContent>\n</Tabs>`,
     examples: [
-      { title: '三个面板', titleEn: 'Three panels', code: `<Tabs defaultValue="spec">\n  <TabsList>\n    <TabsTrigger value="spec">Specs</TabsTrigger>\n    <TabsTrigger value="review">Reviews</TabsTrigger>\n    <TabsTrigger value="care">Care</TabsTrigger>\n  </TabsList>\n  <TabsContent value="spec">Solid pine frame.</TabsContent>\n  <TabsContent value="review">Takes ten minutes to assemble.</TabsContent>\n  <TabsContent value="care">Wipe with a soft cloth.</TabsContent>\n</Tabs>`, render: 'preview' },
+      { title: '三个面板', titleEn: 'Three panels', code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"\n\n<Tabs defaultValue="spec">\n  <TabsList>\n    <TabsTrigger value="spec">Specs</TabsTrigger>\n    <TabsTrigger value="review">Reviews</TabsTrigger>\n    <TabsTrigger value="care">Care</TabsTrigger>\n  </TabsList>\n  <TabsContent value="spec">Solid pine frame.</TabsContent>\n  <TabsContent value="review">Takes ten minutes to assemble.</TabsContent>\n  <TabsContent value="care">Wipe with a soft cloth.</TabsContent>\n</Tabs>`, render: 'preview' },
     ],
     api: [
       { prop: 'defaultValue', type: 'string', desc: 'Tabs 根组件：默认激活项', descEn: 'Tabs root: tab active by default' },
@@ -138,7 +138,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/sheet',
     usage: `import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet"\n\n<Sheet>\n  <SheetTrigger>Open</SheetTrigger>\n  <SheetContent title="Title">Content</SheetContent>\n</Sheet>`,
     examples: [
-      { title: '购物车', titleEn: 'Cart', code: `<Sheet>\n  <SheetTrigger>Cart (2)</SheetTrigger>\n  <SheetContent title="Cart">\n    {/* Line items */}\n    <Button style={{ width: '100%' }}>Checkout</Button>\n  </SheetContent>\n</Sheet>`, render: 'preview' },
+      { title: '购物车', titleEn: 'Cart', code: `import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet"\nimport { Button } from "@/components/ui/button"\n\n<Sheet>\n  <SheetTrigger>Cart (2)</SheetTrigger>\n  <SheetContent title="Cart">\n    {/* Line items */}\n    <Button style={{ width: '100%' }}>Checkout</Button>\n  </SheetContent>\n</Sheet>`, render: 'preview' },
     ],
     api: [
       { prop: 'defaultOpen', type: 'boolean', default: 'false', desc: '默认是否打开', descEn: 'Whether it is open by default' },
@@ -152,7 +152,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/dropdown-menu',
     usage: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"\n\n<DropdownMenu>\n  <DropdownMenuTrigger>Menu</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>Item</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>`,
     examples: [
-      { title: '商品分类', titleEn: 'Categories', code: `<DropdownMenu>\n  <DropdownMenuTrigger>Category</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>Living room</DropdownMenuItem>\n    <DropdownMenuItem>Bedroom</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>Office and study</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>`, render: 'preview' },
+      { title: '商品分类', titleEn: 'Categories', code: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"\n\n<DropdownMenu>\n  <DropdownMenuTrigger>Category</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>Living room</DropdownMenuItem>\n    <DropdownMenuItem>Bedroom</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>Office and study</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>`, render: 'preview' },
     ],
     api: [
       { prop: 'onSelect', type: '() => void', desc: 'DropdownMenuItem：选中回调', descEn: 'DropdownMenuItem: select callback' },
@@ -168,7 +168,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/sidebar',
     usage: `import { Sidebar, SidebarSection, SidebarItem } from "@/components/ui/sidebar"\n\n<Sidebar>\n  <SidebarSection label="Workspace">\n    <SidebarItem active>Overview</SidebarItem>\n    <SidebarItem>Orders</SidebarItem>\n  </SidebarSection>\n</Sidebar>`,
     examples: [
-      { title: '工作台导航', titleEn: 'Workspace navigation', code: `<Sidebar aria-label="Workspace">\n  <SidebarSection label="Workspace">\n    <SidebarItem icon={<LayoutGrid size={16} />} active>Overview</SidebarItem>\n    <SidebarItem icon={<BookOpen size={16} />}>Library</SidebarItem>\n    <SidebarItem icon={<Heart size={16} />}>Saved</SidebarItem>\n  </SidebarSection>\n  <SidebarSection label="Account">\n    <SidebarItem icon={<Moon size={16} />}>Appearance</SidebarItem>\n  </SidebarSection>\n</Sidebar>`, render: 'preview' },
+      { title: '工作台导航', titleEn: 'Workspace navigation', code: `import { Sidebar, SidebarSection, SidebarItem } from "@/components/ui/sidebar"\nimport { LayoutGrid, BookOpen, Heart, Moon } from "lucide-react"\n\n<Sidebar aria-label="Workspace">\n  <SidebarSection label="Workspace">\n    <SidebarItem icon={<LayoutGrid size={16} />} active>Overview</SidebarItem>\n    <SidebarItem icon={<BookOpen size={16} />}>Library</SidebarItem>\n    <SidebarItem icon={<Heart size={16} />}>Saved</SidebarItem>\n  </SidebarSection>\n  <SidebarSection label="Account">\n    <SidebarItem icon={<Moon size={16} />}>Appearance</SidebarItem>\n  </SidebarSection>\n</Sidebar>`, render: 'preview' },
     ],
     api: [
       { prop: 'Sidebar', type: 'HTMLAttributes<HTMLElement>', desc: '外框，渲染 <aside>，HTML 属性透传', descEn: 'The frame: renders an <aside> and forwards HTML attributes' },
@@ -186,7 +186,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/table',
     usage: `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table"\n\n<Table>\n  <TableHeader>\n    <TableRow><TableHead>Column</TableHead></TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Value</TableCell></TableRow>\n  </TableBody>\n</Table>`,
     examples: [
-      { title: '物料清单', titleEn: 'Item list', code: `<Table>\n  <TableCaption>ITEM LIST</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Item</TableHead><TableHead>Qty</TableHead><TableHead>Status</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Monitor</TableCell><TableCell>1</TableCell>\n      <TableCell><Badge variant="outline">Done</Badge></TableCell>\n    </TableRow>\n  </TableBody>\n</Table>`, render: 'preview' },
+      { title: '物料清单', titleEn: 'Item list', code: `import { Table, TableCaption, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table"\nimport { Badge } from "@/components/ui/badge"\n\n<Table>\n  <TableCaption>ITEM LIST</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Item</TableHead><TableHead>Qty</TableHead><TableHead>Status</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Monitor</TableCell><TableCell>1</TableCell>\n      <TableCell><Badge variant="outline">Done</Badge></TableCell>\n    </TableRow>\n  </TableBody>\n</Table>`, render: 'preview' },
     ],
     api: [{ prop: '...props', type: 'Native table attributes', desc: '各子组件透传 HTML 属性', descEn: 'Each subcomponent forwards HTML attributes' }],
   },
@@ -197,7 +197,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/primitives',
     usage: `import { Separator, Kicker } from "@/components/ui/primitives"\n\n<Kicker>Autumn collection</Kicker>\n<h2>Quiet rooms, fewer things</h2>\n<Separator />`,
     examples: [
-      { title: '分区标题', titleEn: 'Section heading', code: `<div>\n  <Kicker>Autumn collection</Kicker>\n  <h2>Quiet rooms, fewer things</h2>\n</div>\n<Separator />\n<p>Twelve pieces, each sized for a small flat.</p>`, render: 'preview' },
+      { title: '分区标题', titleEn: 'Section heading', code: `import { Kicker, Separator } from "@/components/ui/primitives"\n\n<div>\n  <Kicker>Autumn collection</Kicker>\n  <h2>Quiet rooms, fewer things</h2>\n</div>\n<Separator />\n<p>Twelve pieces, each sized for a small flat.</p>`, render: 'preview' },
     ],
     api: [
       { prop: 'Separator', type: 'HTMLAttributes<HTMLHRElement>', desc: '渲染 <hr>：一条 1px 的 --fp-line 横线，HTML 属性透传', descEn: 'Renders an <hr>: a 1px rule in --fp-line. HTML attributes are forwarded' },
@@ -211,7 +211,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/breadcrumb',
     usage: `import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbCurrent, BreadcrumbSeparator } from "@/components/ui/breadcrumb"\n\n<Breadcrumb>\n  <BreadcrumbItem><BreadcrumbLink>Home</BreadcrumbLink></BreadcrumbItem>\n  <BreadcrumbSeparator />\n  <BreadcrumbItem><BreadcrumbCurrent>Current</BreadcrumbCurrent></BreadcrumbItem>\n</Breadcrumb>`,
     examples: [
-      { title: '层级导航', titleEn: 'Hierarchy', code: `<Breadcrumb>\n  <BreadcrumbItem><BreadcrumbLink>Home</BreadcrumbLink></BreadcrumbItem>\n  <BreadcrumbSeparator />\n  <BreadcrumbItem><BreadcrumbLink>Bedroom</BreadcrumbLink></BreadcrumbItem>\n  <BreadcrumbSeparator />\n  <BreadcrumbItem><BreadcrumbCurrent>Beds and mattresses</BreadcrumbCurrent></BreadcrumbItem>\n</Breadcrumb>`, render: 'preview' },
+      { title: '层级导航', titleEn: 'Hierarchy', code: `import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbCurrent } from "@/components/ui/breadcrumb"\n\n<Breadcrumb>\n  <BreadcrumbItem><BreadcrumbLink>Home</BreadcrumbLink></BreadcrumbItem>\n  <BreadcrumbSeparator />\n  <BreadcrumbItem><BreadcrumbLink>Bedroom</BreadcrumbLink></BreadcrumbItem>\n  <BreadcrumbSeparator />\n  <BreadcrumbItem><BreadcrumbCurrent>Beds and mattresses</BreadcrumbCurrent></BreadcrumbItem>\n</Breadcrumb>`, render: 'preview' },
     ],
     api: [
       { prop: 'href', type: 'string', default: '"#"', desc: 'BreadcrumbLink：链接地址', descEn: 'BreadcrumbLink: link target' },
@@ -224,8 +224,8 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/image',
     usage: `import { Image } from "@/components/ui/image"\n\n<Image ratio="4:3" alt="Side table" src="/product.jpg" />`,
     examples: [
-      { title: '四种比例', titleEn: 'Four ratios', code: `<Image ratio="square" alt="Square" src="/a.jpg" />\n<Image ratio="4:3" alt="Four by three" src="/b.jpg" />\n<Image ratio="16:9" alt="Widescreen" src="/c.jpg" />\n<Image ratio="3:4" alt="Portrait" src="/d.jpg" />`, render: 'preview' },
-      { title: '降级占位', titleEn: 'Fallback', code: `<Image ratio="4:3" alt="No image yet" />\n{/* Shows the alt text placeholder when src is empty or fails to load */}`, render: 'preview' },
+      { title: '四种比例', titleEn: 'Four ratios', code: `import { Image } from "@/components/ui/image"\n\n<Image ratio="square" alt="Square" src="/a.jpg" />\n<Image ratio="4:3" alt="Four by three" src="/b.jpg" />\n<Image ratio="16:9" alt="Widescreen" src="/c.jpg" />\n<Image ratio="3:4" alt="Portrait" src="/d.jpg" />`, render: 'preview' },
+      { title: '降级占位', titleEn: 'Fallback', code: `import { Image } from "@/components/ui/image"\n\n<Image ratio="4:3" alt="No image yet" />\n{/* Shows the alt text placeholder when src is empty or fails to load */}`, render: 'preview' },
     ],
     api: [
       { prop: 'ratio', type: '"square" | "4:3" | "16:9" | "3:4"', default: '"4:3"', desc: '宽高比', descEn: 'Aspect ratio' },
@@ -240,7 +240,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/avatar',
     usage: `import { Avatar } from "@/components/ui/avatar"\n\n<Avatar name="Alex Wang" />`,
     examples: [
-      { title: '尺寸与首字母', titleEn: 'Sizes & initials', code: `<Avatar size="sm" name="Ann" />\n<Avatar size="md" name="Alex Wang" />\n<Avatar size="lg" name="Anna" />`, render: 'preview' },
+      { title: '尺寸与首字母', titleEn: 'Sizes & initials', code: `import { Avatar } from "@/components/ui/avatar"\n\n<Avatar size="sm" name="Ann" />\n<Avatar size="md" name="Alex Wang" />\n<Avatar size="lg" name="Anna" />`, render: 'preview' },
     ],
     api: [
       { prop: 'size', type: '"sm" | "md" | "lg"', default: '"md"', desc: '尺寸', descEn: 'Size' },
@@ -255,7 +255,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/empty',
     usage: `import { Empty } from "@/components/ui/empty"\n\n<Empty title="Nothing here yet" description="Try a different filter" />`,
     examples: [
-      { title: '无搜索结果', titleEn: 'No results', code: `<Empty\n  title="No matching results"\n  description="Try another category, or adjust your size filters."\n  action={<Button size="sm">Clear filters</Button>}\n/>`, render: 'preview' },
+      { title: '无搜索结果', titleEn: 'No results', code: `import { Empty } from "@/components/ui/empty"\nimport { Button } from "@/components/ui/button"\n\n<Empty\n  title="No matching results"\n  description="Try another category, or adjust your size filters."\n  action={<Button size="sm">Clear filters</Button>}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'title', type: 'string', default: '"这里还空着"', desc: '标题', descEn: 'Title' },
@@ -271,7 +271,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/steps',
     usage: `import { Steps } from "@/components/ui/steps"\n\n<Steps current={0} steps={[{ title: 'Create project' }, { title: 'Publish' }]} />`,
     examples: [
-      { title: '任务流程', titleEn: 'Task flow', code: `<Steps\n  current={1}\n  steps={[\n    { title: 'Create project', description: 'Enter the basic project details' },\n    { title: 'Configure', description: 'Set the core parameters' },\n    { title: 'Go live', description: 'Review and save' },\n    { title: 'Done' },\n  ]}\n/>`, render: 'preview' },
+      { title: '任务流程', titleEn: 'Task flow', code: `import { Steps } from "@/components/ui/steps"\n\n<Steps\n  current={1}\n  steps={[\n    { title: 'Create project', description: 'Enter the basic project details' },\n    { title: 'Configure', description: 'Set the core parameters' },\n    { title: 'Go live', description: 'Review and save' },\n    { title: 'Done' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'steps', type: '{ title: string; description?: string }[]', desc: '步骤数组', descEn: 'Array of steps' },
@@ -285,8 +285,8 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/select',
     usage: `import { Select } from "@/components/ui/select"\n\n<Select\n  options={[{ value: 'a', label: 'A' }]}\n  defaultValue="a"\n/>`,
     examples: [
-      { title: '房间选择', titleEn: 'Room picker', code: `<Select\n  options={[\n    { value: 'living', label: 'Living room' },\n    { value: 'bedroom', label: 'Bedroom' },\n    { value: 'kitchen', label: 'Kitchen' },\n  ]}\n  defaultValue="living"\n  onValueChange={(value) => console.log(value)}\n/>`, render: 'preview' },
-      { title: '占位提示', titleEn: 'Placeholder', code: `<Select\n  options={[{ value: 'a', label: 'A' }]}\n  placeholder="Select a room"\n/>`, render: 'preview' },
+      { title: '房间选择', titleEn: 'Room picker', code: `import { Select } from "@/components/ui/select"\n\n<Select\n  options={[\n    { value: 'living', label: 'Living room' },\n    { value: 'bedroom', label: 'Bedroom' },\n    { value: 'kitchen', label: 'Kitchen' },\n  ]}\n  defaultValue="living"\n  onValueChange={(value) => console.log(value)}\n/>`, render: 'preview' },
+      { title: '占位提示', titleEn: 'Placeholder', code: `import { Select } from "@/components/ui/select"\n\n<Select\n  options={[{ value: 'a', label: 'A' }]}\n  placeholder="Select a room"\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'options', type: '{ value: string; label: string }[]', desc: '选项数组', descEn: 'Array of options' },
@@ -307,7 +307,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/checkbox',
     usage: `import { Checkbox } from "@/components/ui/checkbox"\n\n<Checkbox label="Sofa" />`,
     examples: [
-      { title: '各种状态', titleEn: 'States', code: `<Checkbox defaultChecked label="Sofa" />\n<Checkbox label="Coffee table" />\n<Checkbox indeterminate label="Rug" />\n<Checkbox disabled defaultChecked label="Discontinued" />`, render: 'preview' },
+      { title: '各种状态', titleEn: 'States', code: `import { Checkbox } from "@/components/ui/checkbox"\n\n<Checkbox defaultChecked label="Sofa" />\n<Checkbox label="Coffee table" />\n<Checkbox indeterminate label="Rug" />\n<Checkbox disabled defaultChecked label="Discontinued" />`, render: 'preview' },
     ],
     api: [
       { prop: 'checked / defaultChecked', type: 'boolean', desc: '受控值 / 默认值', descEn: 'Controlled value / default value' },
@@ -325,7 +325,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/radio',
     usage: `import { RadioGroup } from "@/components/ui/radio"\n\n<RadioGroup\n  options={[{ value: 'a', label: 'A' }]}\n  defaultValue="a"\n/>`,
     examples: [
-      { title: '配送方式', titleEn: 'Delivery options', code: `<RadioGroup\n  defaultValue="standard"\n  options={[\n    { value: 'standard', label: 'Standard delivery (3-5 days)' },\n    { value: 'express', label: 'Express delivery (next day)' },\n    { value: 'pickup', label: 'Store pickup', disabled: true },\n  ]}\n/>`, render: 'preview' },
+      { title: '配送方式', titleEn: 'Delivery options', code: `import { RadioGroup } from "@/components/ui/radio"\n\n<RadioGroup\n  defaultValue="standard"\n  options={[\n    { value: 'standard', label: 'Standard delivery (3-5 days)' },\n    { value: 'express', label: 'Express delivery (next day)' },\n    { value: 'pickup', label: 'Store pickup', disabled: true },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'options', type: '{ value; label; disabled? }[]', desc: '选项数组', descEn: 'Array of options' },
@@ -341,7 +341,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/switch',
     usage: `import { Switch } from "@/components/ui/switch"\n\n<Switch label="Receive notifications" />`,
     examples: [
-      { title: '设置项', titleEn: 'Settings', code: `<Switch defaultChecked label="New product alerts" />\n<Switch label="Price alerts" />\n<Switch disabled label="Locked" />`, render: 'preview' },
+      { title: '设置项', titleEn: 'Settings', code: `import { Switch } from "@/components/ui/switch"\n\n<Switch defaultChecked label="New product alerts" />\n<Switch label="Price alerts" />\n<Switch disabled label="Locked" />`, render: 'preview' },
     ],
     api: [
       { prop: 'checked / defaultChecked', type: 'boolean', desc: '受控值 / 默认值', descEn: 'Controlled value / default value' },
@@ -359,7 +359,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/alert',
     usage: `import { Alert } from "@/components/ui/alert"\n\n<Alert variant="info" title="Note">Content</Alert>`,
     examples: [
-      { title: '四种语义', titleEn: 'Four variants', code: `<Alert variant="info" title="Delivery">Estimated delivery on the 20th.</Alert>\n<Alert variant="success" title="Added to cart">Your side table has been added.</Alert>\n<Alert variant="warning" title="Low stock">Only 3 left.</Alert>\n<Alert variant="error" title="Address missing" onClose={() => {}}>Please add a shipping address.</Alert>`, render: 'preview' },
+      { title: '四种语义', titleEn: 'Four variants', code: `import { Alert } from "@/components/ui/alert"\n\n<Alert variant="info" title="Delivery">Estimated delivery on the 20th.</Alert>\n<Alert variant="success" title="Added to cart">Your side table has been added.</Alert>\n<Alert variant="warning" title="Low stock">Only 3 left.</Alert>\n<Alert variant="error" title="Address missing" onClose={() => {}}>Please add a shipping address.</Alert>`, render: 'preview' },
     ],
     api: [
       { prop: 'variant', type: '"info" | "success" | "warning" | "error"', default: '"info"', desc: '语义变体', descEn: 'Semantic variant' },
@@ -376,7 +376,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/skeleton',
     usage: `import { Skeleton, SkeletonText } from "@/components/ui/skeleton"\n\n<Skeleton circle width={44} height={44} />\n<SkeletonText lines={3} />`,
     examples: [
-      { title: '加载占位', titleEn: 'Loading', code: `<Skeleton circle width={44} height={44} />\n<SkeletonText lines={3} />`, render: 'preview' },
+      { title: '加载占位', titleEn: 'Loading', code: `import { Skeleton, SkeletonText } from "@/components/ui/skeleton"\n\n<Skeleton circle width={44} height={44} />\n<SkeletonText lines={3} />`, render: 'preview' },
     ],
     api: [
       { prop: 'width / height', type: 'number | string', desc: '尺寸', descEn: 'Size' },
@@ -391,7 +391,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/tooltip',
     usage: `import { Tooltip } from "@/components/ui/tooltip"\n\n<Tooltip content="Tooltip text">\n  <Button>Hover me</Button>\n</Tooltip>`,
     examples: [
-      { title: '上下方向', titleEn: 'Top & bottom', code: `<Tooltip content="Tooltip on top">\n  <Button size="sm" variant="outline">Top tooltip</Button>\n</Tooltip>\n<Tooltip content="Tooltip on bottom" side="bottom">\n  <Button size="sm" variant="outline">Bottom tooltip</Button>\n</Tooltip>`, render: 'preview' },
+      { title: '上下方向', titleEn: 'Top & bottom', code: `import { Tooltip } from "@/components/ui/tooltip"\nimport { Button } from "@/components/ui/button"\n\n<Tooltip content="Tooltip on top">\n  <Button size="sm" variant="outline">Top tooltip</Button>\n</Tooltip>\n<Tooltip content="Tooltip on bottom" side="bottom">\n  <Button size="sm" variant="outline">Bottom tooltip</Button>\n</Tooltip>`, render: 'preview' },
     ],
     api: [
       { prop: 'content', type: 'ReactNode', desc: '提示内容', descEn: 'Tooltip content' },
@@ -408,7 +408,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/progress',
     usage: `import { Progress } from "@/components/ui/progress"\n\n<Progress value={64} label="Task progress" showValue />`,
     examples: [
-      { title: '三种尺寸', titleEn: 'Three sizes', code: `<Progress value={64} label="Task progress" showValue />\n<Progress value={30} size="sm" />\n<Progress value={90} size="lg" showValue />`, render: 'preview' },
+      { title: '三种尺寸', titleEn: 'Three sizes', code: `import { Progress } from "@/components/ui/progress"\n\n<Progress value={64} label="Task progress" showValue />\n<Progress value={30} size="sm" />\n<Progress value={90} size="lg" showValue />`, render: 'preview' },
     ],
     api: [
       { prop: 'value', type: 'number', desc: '当前值', descEn: 'Current value' },
@@ -427,7 +427,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/popover',
     usage: `import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"\n\n<Popover>\n  <PopoverTrigger>Open</PopoverTrigger>\n  <PopoverContent title="Title">Content</PopoverContent>\n</Popover>`,
     examples: [
-      { title: '配送详情', titleEn: 'Delivery details', code: `<Popover>\n  <PopoverTrigger>Delivery details</PopoverTrigger>\n  <PopoverContent title="Estimated delivery">\n    Your order arrives on Nov 20.\n  </PopoverContent>\n</Popover>`, render: 'preview' },
+      { title: '配送详情', titleEn: 'Delivery details', code: `import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"\n\n<Popover>\n  <PopoverTrigger>Delivery details</PopoverTrigger>\n  <PopoverContent title="Estimated delivery">\n    Your order arrives on Nov 20.\n  </PopoverContent>\n</Popover>`, render: 'preview' },
     ],
     api: [
       { prop: 'defaultOpen', type: 'boolean', default: 'false', desc: 'Popover 根：默认打开', descEn: 'Popover root: open by default' },
@@ -444,7 +444,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/segmented',
     usage: `import { Segmented } from "@/components/ui/segmented"\n\n<Segmented options={[{ value: 'a', label: 'A' }]} defaultValue="a" />`,
     examples: [
-      { title: '时间范围', titleEn: 'Time range', code: `<Segmented\n  defaultValue="week"\n  options={[\n    { value: 'day', label: 'Day' },\n    { value: 'week', label: 'Week' },\n    { value: 'month', label: 'Month' },\n    { value: 'year', label: 'Year', disabled: true },\n  ]}\n/>`, render: 'preview' },
+      { title: '时间范围', titleEn: 'Time range', code: `import { Segmented } from "@/components/ui/segmented"\n\n<Segmented\n  defaultValue="week"\n  options={[\n    { value: 'day', label: 'Day' },\n    { value: 'week', label: 'Week' },\n    { value: 'month', label: 'Month' },\n    { value: 'year', label: 'Year', disabled: true },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'options', type: '{ value; label; disabled? }[]', desc: '选项数组', descEn: 'Array of options' },
@@ -459,7 +459,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/divider',
     usage: `import { Divider } from "@/components/ui/divider"\n\n<Divider />\n<Divider label="Or pick a room" />\n<Divider orientation="vertical" />`,
     examples: [
-      { title: '三种形式', titleEn: 'Three forms', code: `<Divider />\n<Divider label="Or pick a room" />\n<div>\n  <span>Living room</span><Divider orientation="vertical" /><span>Bedroom</span>\n</div>`, render: 'preview' },
+      { title: '三种形式', titleEn: 'Three forms', code: `import { Divider } from "@/components/ui/divider"\n\n<Divider />\n<Divider label="Or pick a room" />\n<div>\n  <span>Living room</span><Divider orientation="vertical" /><span>Bedroom</span>\n</div>`, render: 'preview' },
     ],
     api: [
       { prop: 'label', type: 'string', desc: '水平分割线的居中文字', descEn: 'Centered text on a horizontal divider' },
@@ -473,7 +473,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/statistic',
     usage: `import { Statistic } from "@/components/ui/statistic"\n\n<Statistic label="Orders" value="1,472" />`,
     examples: [
-      { title: '指标卡', titleEn: 'Metric cards', code: `<Statistic\n  label="Orders"\n  value="1,472"\n  trend={{ value: 12.4 }}\n  hint="vs last month"\n/>\n<Statistic label="Avg. order" value="899" prefix="¥" />`, render: 'preview' },
+      { title: '指标卡', titleEn: 'Metric cards', code: `import { Statistic } from "@/components/ui/statistic"\n\n<Statistic\n  label="Orders"\n  value="1,472"\n  trend={{ value: 12.4 }}\n  hint="vs last month"\n/>\n<Statistic label="Avg. order" value="899" prefix="¥" />`, render: 'preview' },
     ],
     api: [
       { prop: 'label', type: 'string', desc: '标签', descEn: 'Label' },
@@ -490,7 +490,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/collapse',
     usage: `import { Collapse } from "@/components/ui/collapse"\n\n<Collapse items={[{ key: 'a', title: 'Title', children: 'Content' }]} />`,
     examples: [
-      { title: '常见问题', titleEn: 'FAQ', code: `<Collapse\n  defaultActive={['ship']}\n  items={[\n    { key: 'ship', title: 'Shipping and pickup', children: 'Free shipping over ¥199.' },\n    { key: 'return', title: 'Returns and exchanges', children: 'Return or exchange within 365 days.' },\n    { key: 'pay', title: 'Payment methods', children: 'We accept Alipay and WeChat Pay.' },\n  ]}\n/>`, render: 'preview' },
+      { title: '常见问题', titleEn: 'FAQ', code: `import { Collapse } from "@/components/ui/collapse"\n\n<Collapse\n  defaultActive={['ship']}\n  items={[\n    { key: 'ship', title: 'Shipping and pickup', children: 'Free shipping over ¥199.' },\n    { key: 'return', title: 'Returns and exchanges', children: 'Return or exchange within 365 days.' },\n    { key: 'pay', title: 'Payment methods', children: 'We accept Alipay and WeChat Pay.' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'items', type: '{ key; title; children }[]', desc: '面板数组', descEn: 'Array of panels' },
@@ -506,7 +506,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/pagination',
     usage: `import { Pagination } from "@/components/ui/pagination"\n\n<Pagination total={96} pageSize={10} />`,
     examples: [
-      { title: '带省略号', titleEn: 'With ellipsis', code: `<Pagination\n  total={96}\n  pageSize={10}\n  defaultValue={4}\n  onValueChange={(page) => console.log(page)}\n/>`, render: 'preview' },
+      { title: '带省略号', titleEn: 'With ellipsis', code: `import { Pagination } from "@/components/ui/pagination"\n\n<Pagination\n  total={96}\n  pageSize={10}\n  defaultValue={4}\n  onValueChange={(page) => console.log(page)}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'total', type: 'number', desc: '总条目数', descEn: 'Total number of items' },
@@ -525,8 +525,8 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/border-beam',
     usage: `import { BorderBeam } from "@/components/ui/border-beam"\n\n<BorderBeam>\n  <Card>Workspace overview</Card>\n</BorderBeam>`,
     examples: [
-      { title: '基础用法', titleEn: 'Basic', code: `<BorderBeam>\n  <Card style={{ padding: 20 }}>\n    Deliveries, invoices and returns in one panel.\n  </Card>\n</BorderBeam>`, render: 'preview' },
-      { title: '速度与线宽', titleEn: 'Speed & width', code: `<BorderBeam duration={3} lineWidth={2} size={140}>\n  <Card style={{ padding: 20 }}>Faster, thicker beam</Card>\n</BorderBeam>`, render: 'preview' },
+      { title: '基础用法', titleEn: 'Basic', code: `import { BorderBeam } from "@/components/ui/border-beam"\nimport { Card } from "@/components/ui/card"\n\n<BorderBeam>\n  <Card style={{ padding: 20 }}>\n    Deliveries, invoices and returns in one panel.\n  </Card>\n</BorderBeam>`, render: 'preview' },
+      { title: '速度与线宽', titleEn: 'Speed & width', code: `import { BorderBeam } from "@/components/ui/border-beam"\nimport { Card } from "@/components/ui/card"\n\n<BorderBeam duration={3} lineWidth={2} size={140}>\n  <Card style={{ padding: 20 }}>Faster, thicker beam</Card>\n</BorderBeam>`, render: 'preview' },
     ],
     api: [
       { prop: 'children', type: 'ReactNode', desc: '被装饰的内容', descEn: 'The decorated content' },
@@ -547,8 +547,8 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/masonry',
     usage: `import { Masonry } from "@/components/ui/masonry"\n\n<Masonry\n  columns={3}\n  gutter={12}\n  items={items}\n  itemRender={({ data }) => <Card>{data}</Card>}\n/>`,
     examples: [
-      { title: '基础用法', titleEn: 'Basic', code: `<Masonry\n  columns={3}\n  gutter={12}\n  items={[\n    { key: 1, height: 120 },\n    { key: 2, height: 80 },\n    { key: 3, height: 160 },\n  ]}\n  itemRender={({ height }) => <div style={{ height }} />}\n/>`, render: 'preview' },
-      { title: '响应式列数', titleEn: 'Responsive', code: `<Masonry\n  columns={{ xs: 1, sm: 2, md: 3 }}\n  gutter={{ xs: 8, md: 16 }}\n  items={items}\n  itemRender={renderCard}\n/>`, render: 'preview' },
+      { title: '基础用法', titleEn: 'Basic', code: `import { Masonry } from "@/components/ui/masonry"\n\n<Masonry\n  columns={3}\n  gutter={12}\n  items={[\n    { key: 1, height: 120 },\n    { key: 2, height: 80 },\n    { key: 3, height: 160 },\n  ]}\n  itemRender={({ height }) => <div style={{ height }} />}\n/>`, render: 'preview' },
+      { title: '响应式列数', titleEn: 'Responsive', code: `import { Masonry } from "@/components/ui/masonry"\n\n<Masonry\n  columns={{ xs: 1, sm: 2, md: 3 }}\n  gutter={{ xs: 8, md: 16 }}\n  items={items}\n  itemRender={renderCard}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'items', type: 'MasonryItem[]', desc: '瀑布流项（key / data / height / column / children）', descEn: 'Items (key / data / height / column / children)' },
@@ -567,7 +567,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/textarea',
     usage: `import { Textarea } from "@/components/ui/textarea"\n\n<Textarea placeholder="Delivery notes" />`,
     examples: [
-      { title: '基础用法', titleEn: 'Basic', code: `<Label>Delivery notes</Label>\n<Textarea placeholder="Leave it at the front desk" rows={4} />`, render: 'preview' },
+      { title: '基础用法', titleEn: 'Basic', code: `import { Label } from "@/components/ui/input"\nimport { Textarea } from "@/components/ui/textarea"\n\n<Label>Delivery notes</Label>\n<Textarea placeholder="Leave it at the front desk" rows={4} />`, render: 'preview' },
     ],
     api: [
       { prop: '...props', type: 'TextareaHTMLAttributes', desc: '原生 textarea 属性', descEn: 'Native textarea attributes' },
@@ -580,7 +580,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/field',
     usage: `import { Field, Fieldset, FieldControl } from "@/components/ui/field"\n\n<Field label="Email" description="We only use it for receipts.">\n  <FieldControl render={<Input />} />\n</Field>`,
     examples: [
-      { title: '帮助文字与错误', titleEn: 'Help and error', code: `<Fieldset legend="Shipping">\n  <Field label="Name" required description="As on your ID.">\n    <FieldControl render={<Input />} />\n  </Field>\n  <Field label="Postcode" error="Enter a 6-digit postcode.">\n    <FieldControl render={<Input defaultValue="1000" />} />\n  </Field>\n</Fieldset>`, render: 'preview' },
+      { title: '帮助文字与错误', titleEn: 'Help and error', code: `import { Fieldset, Field, FieldControl } from "@/components/ui/field"\nimport { Input } from "@/components/ui/input"\n\n<Fieldset legend="Shipping">\n  <Field label="Name" required description="As on your ID.">\n    <FieldControl render={<Input />} />\n  </Field>\n  <Field label="Postcode" error="Enter a 6-digit postcode.">\n    <FieldControl render={<Input defaultValue="1000" />} />\n  </Field>\n</Fieldset>`, render: 'preview' },
     ],
     api: [
       { prop: 'label', type: 'ReactNode', desc: '标签', descEn: 'Label' },
@@ -598,7 +598,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/number-input',
     usage: `import { NumberInput } from "@/components/ui/number-input"\n\n<NumberInput defaultValue={1} min={1} max={10} />`,
     examples: [
-      { title: '数量', titleEn: 'Quantity', code: `<NumberInput defaultValue={2} min={1} max={10} aria-label="Quantity" />`, render: 'preview' },
+      { title: '数量', titleEn: 'Quantity', code: `import { NumberInput } from "@/components/ui/number-input"\n\n<NumberInput defaultValue={2} min={1} max={10} aria-label="Quantity" />`, render: 'preview' },
     ],
     api: [
       { prop: 'value / defaultValue', type: 'number', desc: '受控值 / 默认值', descEn: 'Controlled / default value' },
@@ -616,7 +616,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/slider',
     usage: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={40} label="Volume" showValue />`,
     examples: [
-      { title: '单值与区间', titleEn: 'Single and range', code: `<Slider defaultValue={40} label="Seat height" showValue format={(v) => v + ' cm'} />\n<Slider defaultValue={[200, 800]} min={0} max={1000} step={50} label="Price" showValue format={(v) => '¥' + v} />`, render: 'preview' },
+      { title: '单值与区间', titleEn: 'Single and range', code: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={40} label="Seat height" showValue format={(v) => v + ' cm'} />\n<Slider defaultValue={[200, 800]} min={0} max={1000} step={50} label="Price" showValue format={(v) => '¥' + v} />`, render: 'preview' },
     ],
     api: [
       { prop: 'value / defaultValue', type: 'number | number[]', desc: '单值或区间', descEn: 'Single value or range' },
@@ -634,7 +634,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/combobox',
     usage: `import { Combobox } from "@/components/ui/combobox"\n\n<Combobox options={cities} placeholder="Search a city" />`,
     examples: [
-      { title: '城市搜索', titleEn: 'City search', code: `<Combobox\n  placeholder="Search a city"\n  options={[\n    { value: 'sh', label: 'Shanghai' },\n    { value: 'bj', label: 'Beijing' },\n    { value: 'sz', label: 'Shenzhen' },\n    { value: 'hz', label: 'Hangzhou' },\n  ]}\n  onValueChange={(v) => console.log(v)}\n/>`, render: 'preview' },
+      { title: '城市搜索', titleEn: 'City search', code: `import { Combobox } from "@/components/ui/combobox"\n\n<Combobox\n  placeholder="Search a city"\n  options={[\n    { value: 'sh', label: 'Shanghai' },\n    { value: 'bj', label: 'Beijing' },\n    { value: 'sz', label: 'Shenzhen' },\n    { value: 'hz', label: 'Hangzhou' },\n  ]}\n  onValueChange={(v) => console.log(v)}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'options', type: '{ value: string; label: string }[]', desc: '选项', descEn: 'Options' },
@@ -653,9 +653,9 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/chip-group',
     usage: `import { ChipGroup } from "@/components/ui/chip-group"\n\n<ChipGroup defaultValue="all" options={[\n  { value: 'all', label: '全部作品', count: 11 },\n  { value: 'dev', label: '开发与发布' },\n]} />`,
     examples: [
-      { title: '分类筛选，带数量', titleEn: 'Category filter with a count', code: `<ChipGroup\n  defaultValue="all"\n  options={[\n    { value: 'all', label: '全部作品', count: 11 },\n    { value: 'dev', label: '开发与发布' },\n    { value: 'tools', label: '效率工具' },\n    { value: 'research', label: '研究与创作' },\n    { value: 'family', label: '亲子与家庭' },\n  ]}\n/>`, render: 'preview' },
-      { title: '多选', titleEn: 'Multiple', code: `<ChipGroup multiple size="sm" defaultValue={['oak']} options={[\n  { value: 'oak', label: 'Oak' },\n  { value: 'pine', label: 'Pine' },\n  { value: 'walnut', label: 'Walnut' },\n]} />`, render: 'preview' },
-      { title: '组合：筛选、搜索与外链按钮', titleEn: 'Together: filter, search and a link button', code: `<ChipGroup defaultValue="all" options={categories} />\n<Input variant="filled" leading={<Search size={16} />} placeholder="找一个项目" />\n<Button variant="outline">GitHub <ArrowUpRight size={16} /></Button>`, render: 'preview' },
+      { title: '分类筛选，带数量', titleEn: 'Category filter with a count', code: `import { ChipGroup } from "@/components/ui/chip-group"\n\n<ChipGroup\n  defaultValue="all"\n  options={[\n    { value: 'all', label: '全部作品', count: 11 },\n    { value: 'dev', label: '开发与发布' },\n    { value: 'tools', label: '效率工具' },\n    { value: 'research', label: '研究与创作' },\n    { value: 'family', label: '亲子与家庭' },\n  ]}\n/>`, render: 'preview' },
+      { title: '多选', titleEn: 'Multiple', code: `import { ChipGroup } from "@/components/ui/chip-group"\n\n<ChipGroup multiple size="sm" defaultValue={['oak']} options={[\n  { value: 'oak', label: 'Oak' },\n  { value: 'pine', label: 'Pine' },\n  { value: 'walnut', label: 'Walnut' },\n]} />`, render: 'preview' },
+      { title: '组合：筛选、搜索与外链按钮', titleEn: 'Together: filter, search and a link button', code: `import { ChipGroup } from "@/components/ui/chip-group"\nimport { Input } from "@/components/ui/input"\nimport { Search, ArrowUpRight } from "lucide-react"\nimport { Button } from "@/components/ui/button"\n\n<ChipGroup defaultValue="all" options={categories} />\n<Input variant="filled" leading={<Search size={16} />} placeholder="找一个项目" />\n<Button variant="outline">GitHub <ArrowUpRight size={16} /></Button>`, render: 'preview' },
     ],
     api: [
       { prop: 'options', type: '{ value; label; count?; disabled? }[]', desc: '筛选项', descEn: 'Chips' },
@@ -672,7 +672,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/toggle-group',
     usage: `import { ToggleGroup, ButtonGroup } from "@/components/ui/toggle-group"\n\n<ToggleGroup defaultValue={['grid']} options={[{ value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} />`,
     examples: [
-      { title: '单选、多选与按钮组', titleEn: 'Single, multiple, button group', code: `<ToggleGroup\n  defaultValue={['left']}\n  options={[\n    { value: 'left', label: <AlignLeft size={16} />, 'aria-label': 'Left' },\n    { value: 'center', label: <AlignCenter size={16} />, 'aria-label': 'Center' },\n    { value: 'right', label: <AlignRight size={16} />, 'aria-label': 'Right' },\n  ]}\n/>\n<ToggleGroup multiple defaultValue={['b']} options={[{ value: 'b', label: 'B' }, { value: 'i', label: 'I' }, { value: 'u', label: 'U' }]} />\n<ButtonGroup>\n  <Button variant="outline">Day</Button>\n  <Button variant="outline">Week</Button>\n  <Button variant="outline">Month</Button>\n</ButtonGroup>`, render: 'preview' },
+      { title: '单选、多选与按钮组', titleEn: 'Single, multiple, button group', code: `import { ToggleGroup, ButtonGroup } from "@/components/ui/toggle-group"\nimport { AlignLeft, AlignCenter, AlignRight } from "lucide-react"\nimport { Button } from "@/components/ui/button"\n\n<ToggleGroup\n  defaultValue={['left']}\n  options={[\n    { value: 'left', label: <AlignLeft size={16} />, 'aria-label': 'Left' },\n    { value: 'center', label: <AlignCenter size={16} />, 'aria-label': 'Center' },\n    { value: 'right', label: <AlignRight size={16} />, 'aria-label': 'Right' },\n  ]}\n/>\n<ToggleGroup multiple defaultValue={['b']} options={[{ value: 'b', label: 'B' }, { value: 'i', label: 'I' }, { value: 'u', label: 'U' }]} />\n<ButtonGroup>\n  <Button variant="outline">Day</Button>\n  <Button variant="outline">Week</Button>\n  <Button variant="outline">Month</Button>\n</ButtonGroup>`, render: 'preview' },
     ],
     api: [
       { prop: 'options', type: '{ value; label; aria-label?; disabled? }[]', desc: '按钮列表', descEn: 'Buttons' },
@@ -689,7 +689,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/toolbar',
     usage: `import { Toolbar, ToolbarButton, ToolbarToggle, ToolbarSeparator } from "@/components/ui/toolbar"\n\n<Toolbar>\n  <ToolbarToggle aria-label="Bold"><Bold size={16} /></ToolbarToggle>\n  <ToolbarSeparator />\n  <ToolbarButton>Share</ToolbarButton>\n</Toolbar>`,
     examples: [
-      { title: '编辑器工具条', titleEn: 'Editor toolbar', code: `<Toolbar aria-label="Formatting">\n  <ToolbarGroup>\n    <ToolbarToggle aria-label="Bold" defaultPressed><Bold size={16} /></ToolbarToggle>\n    <ToolbarToggle aria-label="Italic"><Italic size={16} /></ToolbarToggle>\n    <ToolbarToggle aria-label="Underline"><Underline size={16} /></ToolbarToggle>\n  </ToolbarGroup>\n  <ToolbarSeparator />\n  <ToolbarButton aria-label="Link"><Link2 size={16} /></ToolbarButton>\n  <ToolbarSpacer />\n  <ToolbarButton>Share</ToolbarButton>\n</Toolbar>`, render: 'preview' },
+      { title: '编辑器工具条', titleEn: 'Editor toolbar', code: `import { Toolbar, ToolbarGroup, ToolbarToggle, ToolbarSeparator, ToolbarButton, ToolbarSpacer } from "@/components/ui/toolbar"\nimport { Bold, Italic, Underline, Link2 } from "lucide-react"\n\n<Toolbar aria-label="Formatting">\n  <ToolbarGroup>\n    <ToolbarToggle aria-label="Bold" defaultPressed><Bold size={16} /></ToolbarToggle>\n    <ToolbarToggle aria-label="Italic"><Italic size={16} /></ToolbarToggle>\n    <ToolbarToggle aria-label="Underline"><Underline size={16} /></ToolbarToggle>\n  </ToolbarGroup>\n  <ToolbarSeparator />\n  <ToolbarButton aria-label="Link"><Link2 size={16} /></ToolbarButton>\n  <ToolbarSpacer />\n  <ToolbarButton>Share</ToolbarButton>\n</Toolbar>`, render: 'preview' },
     ],
     api: [
       { prop: 'Toolbar', type: 'Toolbar.Root props', desc: '容器，orientation 默认 horizontal', descEn: 'Container; orientation defaults to horizontal' },
@@ -705,7 +705,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/alert-dialog',
     usage: `import { AlertDialog } from "@/components/ui/alert-dialog"\n\n<AlertDialog\n  trigger={<Button variant="outline">Delete</Button>}\n  title="Delete project?"\n  danger\n  onConfirm={remove}\n/>`,
     examples: [
-      { title: '删除确认', titleEn: 'Delete confirm', code: `<AlertDialog\n  trigger={<Button variant="outline">Delete project</Button>}\n  title="Delete this project?"\n  description="Its 12 pages and all comments go with it. This cannot be undone."\n  confirmLabel="Delete"\n  cancelLabel="Keep"\n  danger\n  onConfirm={() => toast({ title: 'Project deleted' })}\n/>`, render: 'preview' },
+      { title: '删除确认', titleEn: 'Delete confirm', code: `import { AlertDialog } from "@/components/ui/alert-dialog"\nimport { Button } from "@/components/ui/button"\n\n<AlertDialog\n  trigger={<Button variant="outline">Delete project</Button>}\n  title="Delete this project?"\n  description="Its 12 pages and all comments go with it. This cannot be undone."\n  confirmLabel="Delete"\n  cancelLabel="Keep"\n  danger\n  onConfirm={() => toast({ title: 'Project deleted' })}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'trigger', type: 'ReactElement', desc: '打开弹窗的元素', descEn: 'The element that opens it' },
@@ -723,7 +723,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/toast',
     usage: `import { Toaster, toast } from "@/components/ui/toast"\n\n// once, near the root\n<Toaster />\n\ntoast({ title: 'Saved', type: 'success' })`,
     examples: [
-      { title: '三种类型', titleEn: 'Three types', code: `<Button variant="outline" onClick={() => toast({ title: 'Added to cart', description: 'Side table × 1' })}>Default</Button>\n<Button variant="outline" onClick={() => toast({ title: 'Order placed', type: 'success' })}>Success</Button>\n<Button variant="outline" onClick={() => toast({ title: 'Payment failed', description: 'Try another card.', type: 'error' })}>Error</Button>`, render: 'preview' },
+      { title: '三种类型', titleEn: 'Three types', code: `import { Button } from "@/components/ui/button"\n\n<Button variant="outline" onClick={() => toast({ title: 'Added to cart', description: 'Side table × 1' })}>Default</Button>\n<Button variant="outline" onClick={() => toast({ title: 'Order placed', type: 'success' })}>Success</Button>\n<Button variant="outline" onClick={() => toast({ title: 'Payment failed', description: 'Try another card.', type: 'error' })}>Error</Button>`, render: 'preview' },
     ],
     api: [
       { prop: 'toast(options)', type: '{ title; description?; type?; timeout?; action? }', desc: '弹出一条提示，返回 id', descEn: 'Show a toast; returns its id' },
@@ -742,7 +742,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/hover-card',
     usage: `import { HoverCard } from "@/components/ui/hover-card"\n\n<HoverCard trigger="@alex" href="#">Profile preview</HoverCard>`,
     examples: [
-      { title: '用户预览', titleEn: 'Profile preview', code: `<p>Assembled by <HoverCard trigger="Alex Wang" href="#">\n  <Avatar name="Alex Wang" />\n  <strong>Alex Wang</strong>\n  <p>Product designer. 42 reviews.</p>\n</HoverCard>.</p>`, render: 'preview' },
+      { title: '用户预览', titleEn: 'Profile preview', code: `import { HoverCard } from "@/components/ui/hover-card"\nimport { Avatar } from "@/components/ui/avatar"\n\n<p>Assembled by <HoverCard trigger="Alex Wang" href="#">\n  <Avatar name="Alex Wang" />\n  <strong>Alex Wang</strong>\n  <p>Product designer. 42 reviews.</p>\n</HoverCard>.</p>`, render: 'preview' },
     ],
     api: [
       { prop: 'trigger', type: 'ReactNode', desc: '触发文本（渲染为下划线链接）', descEn: 'Trigger text, rendered as an underlined link' },
@@ -758,7 +758,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/scroll-area',
     usage: `import { ScrollArea } from "@/components/ui/scroll-area"\n\n<ScrollArea style={{ height: 200 }}>{longList}</ScrollArea>`,
     examples: [
-      { title: '长列表', titleEn: 'Long list', code: `<ScrollArea style={{ height: 180 }}>\n  {orders.map((o) => <div key={o}>{o}</div>)}\n</ScrollArea>`, render: 'preview' },
+      { title: '长列表', titleEn: 'Long list', code: `import { ScrollArea } from "@/components/ui/scroll-area"\n\n<ScrollArea style={{ height: 180 }}>\n  {orders.map((o) => <div key={o}>{o}</div>)}\n</ScrollArea>`, render: 'preview' },
     ],
     api: [
       { prop: 'style', type: 'CSSProperties', desc: '需要给定高度', descEn: 'Give it a height' },
@@ -772,7 +772,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/command-palette',
     usage: `import { CommandPalette } from "@/components/ui/command-palette"\n\n<CommandPalette commands={[{ id: 'new', label: 'New project', onSelect: create }]} />`,
     examples: [
-      { title: '⌘K 搜索', titleEn: '⌘K search', code: `const [open, setOpen] = useState(false)\n\n<Button variant="outline" onClick={() => setOpen(true)}>Search <KbdGroup keys={['⌘', 'K']} /></Button>\n<CommandPalette\n  open={open}\n  onOpenChange={setOpen}\n  commands={[\n    { id: 'new', group: 'Actions', label: 'New project', shortcut: 'N', onSelect: create },\n    { id: 'theme', group: 'Actions', label: 'Toggle theme', onSelect: toggleTheme },\n    { id: 'docs', group: 'Go to', label: 'Docs', onSelect: () => go('docs') },\n  ]}\n/>`, render: 'preview' },
+      { title: '⌘K 搜索', titleEn: '⌘K search', code: `import { Button } from "@/components/ui/button"\nimport { KbdGroup } from "@/components/ui/kbd"\nimport { CommandPalette } from "@/components/ui/command-palette"\nimport { useState } from "react"\n\nconst [open, setOpen] = useState(false)\n\n<Button variant="outline" onClick={() => setOpen(true)}>Search <KbdGroup keys={['⌘', 'K']} /></Button>\n<CommandPalette\n  open={open}\n  onOpenChange={setOpen}\n  commands={[\n    { id: 'new', group: 'Actions', label: 'New project', shortcut: 'N', onSelect: create },\n    { id: 'theme', group: 'Actions', label: 'Toggle theme', onSelect: toggleTheme },\n    { id: 'docs', group: 'Go to', label: 'Docs', onSelect: () => go('docs') },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'commands', type: '{ id; label; group?; icon?; shortcut?; keywords?; onSelect }[]', desc: '命令列表，按出现顺序分组', descEn: 'Commands, grouped in order of appearance' },
@@ -791,7 +791,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/kbd',
     usage: `import { Kbd, KbdGroup } from "@/components/ui/kbd"\n\n<KbdGroup keys={['⌘', 'K']} />`,
     examples: [
-      { title: '快捷键', titleEn: 'Shortcuts', code: `<KbdGroup keys={['⌘', 'K']} /> Search\n<KbdGroup keys={['Shift', 'Enter']} /> New line\n<Kbd>Esc</Kbd> Close`, render: 'preview' },
+      { title: '快捷键', titleEn: 'Shortcuts', code: `import { KbdGroup, Kbd } from "@/components/ui/kbd"\n\n<KbdGroup keys={['⌘', 'K']} /> Search\n<KbdGroup keys={['Shift', 'Enter']} /> New line\n<Kbd>Esc</Kbd> Close`, render: 'preview' },
     ],
     api: [
       { prop: 'Kbd', type: 'HTMLAttributes<HTMLElement>', desc: '单个按键', descEn: 'One key' },
@@ -805,7 +805,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/reveal',
     usage: `import { RevealGroup } from "@/components/ui/reveal"\n\n<RevealGroup>\n  <h2 data-reveal="enter">Hello</h2>\n  <p data-reveal="enter" data-reveal-step="1">Plays once, a step later.</p>\n  <section data-reveal="scroll">Waits until it scrolls into view.</section>\n</RevealGroup>`,
     examples: [
-      { title: '依次入场', titleEn: 'Staggered entrance', code: `<RevealGroup>\n  <h2 data-reveal="enter">Write it down once.</h2>\n  <p data-reveal="enter" data-reveal-step="1">Find it every time.</p>\n  <Button data-reveal="enter" data-reveal-step="2">Try it</Button>\n</RevealGroup>`, render: 'preview' },
+      { title: '依次入场', titleEn: 'Staggered entrance', code: `import { RevealGroup } from "@/components/ui/reveal"\nimport { Button } from "@/components/ui/button"\n\n<RevealGroup>\n  <h2 data-reveal="enter">Write it down once.</h2>\n  <p data-reveal="enter" data-reveal-step="1">Find it every time.</p>\n  <Button data-reveal="enter" data-reveal-step="2">Try it</Button>\n</RevealGroup>`, render: 'preview' },
     ],
     api: [
       { prop: 'data-reveal', type: '"enter" | "scroll"', desc: 'enter：载入时播放一次；scroll：由 RevealGroup 在进入视口时播放', descEn: 'enter plays once on load; scroll waits until RevealGroup sees it enter the viewport' },
@@ -821,7 +821,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/spinner',
     usage: `import { Spinner } from "@/components/ui/spinner"\n\n<Spinner />`,
     examples: [
-      { title: '尺寸与按钮内', titleEn: 'Sizes and in a button', code: `<Spinner />\n<Spinner size="lg" />\n<Button disabled><Spinner /> Saving</Button>`, render: 'preview' },
+      { title: '尺寸与按钮内', titleEn: 'Sizes and in a button', code: `import { Spinner } from "@/components/ui/spinner"\nimport { Button } from "@/components/ui/button"\n\n<Spinner />\n<Spinner size="lg" />\n<Button disabled><Spinner /> Saving</Button>`, render: 'preview' },
     ],
     api: [
       { prop: 'size', type: '"md" | "lg"', default: '"md"', desc: '方块 4px / 6px', descEn: '4px / 6px squares' },
@@ -835,7 +835,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/avatar-group',
     usage: `import { AvatarGroup } from "@/components/ui/avatar-group"\n\n<AvatarGroup people={team} max={4} />`,
     examples: [
-      { title: '团队成员', titleEn: 'Team', code: `<AvatarGroup\n  max={4}\n  people={[\n    { name: 'Alex Wang' }, { name: 'Lea Li' }, { name: 'Ming Zhao' },\n    { name: 'Anna Chen' }, { name: 'Tom Xu' }, { name: 'Yu Sun' },\n  ]}\n/>`, render: 'preview' },
+      { title: '团队成员', titleEn: 'Team', code: `import { AvatarGroup } from "@/components/ui/avatar-group"\n\n<AvatarGroup\n  max={4}\n  people={[\n    { name: 'Alex Wang' }, { name: 'Lea Li' }, { name: 'Ming Zhao' },\n    { name: 'Anna Chen' }, { name: 'Tom Xu' }, { name: 'Yu Sun' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'people', type: '{ name: string; src?: string }[]', desc: '成员', descEn: 'People' },
@@ -850,7 +850,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/code-block',
     usage: `import { CodeBlock, Code } from "@/components/ui/code-block"\n\n<CodeBlock code={source} label="TSX" />`,
     examples: [
-      { title: '代码与行内代码', titleEn: 'Block and inline', code: `<CodeBlock label="Terminal" code="npm run build:tokens -- --preset fp1-c-i-s-15-6-2-n" />\n<p>Run <Code>npm run dev</Code> to start.</p>`, render: 'preview' },
+      { title: '代码与行内代码', titleEn: 'Block and inline', code: `import { CodeBlock, Code } from "@/components/ui/code-block"\n\n<CodeBlock label="Terminal" code="npm run build:tokens -- --preset fp1-c-i-s-15-6-2-n" />\n<p>Run <Code>npm run dev</Code> to start.</p>`, render: 'preview' },
     ],
     api: [
       { prop: 'code', type: 'string', desc: '代码文本', descEn: 'Source text' },
@@ -866,7 +866,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/calendar',
     usage: `import { Calendar } from "@/components/ui/calendar"\n\n<Calendar value={date} onValueChange={setDate} />`,
     examples: [
-      { title: '单选', titleEn: 'Single date', code: `const [date, setDate] = useState<Date | null>(new Date())\n\n<Calendar value={date} onValueChange={setDate} />`, render: 'preview' },
+      { title: '单选', titleEn: 'Single date', code: `import { Calendar } from "@/components/ui/calendar"\nimport { useState } from "react"\n\nconst [date, setDate] = useState<Date | null>(new Date())\n\n<Calendar value={date} onValueChange={setDate} />`, render: 'preview' },
     ],
     api: [
       { prop: 'mode', type: '"single" | "range"', default: '"single"', desc: '单选或区间', descEn: 'Single date or range' },
@@ -886,7 +886,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/date-picker',
     usage: `import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"\n\n<DatePicker onValueChange={setDate} />`,
     examples: [
-      { title: '单日与区间', titleEn: 'Date and range', code: `<DatePicker placeholder="Delivery date" min={new Date()} />\n<DateRangePicker placeholder="Stay" />`, render: 'preview' },
+      { title: '单日与区间', titleEn: 'Date and range', code: `import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"\n\n<DatePicker placeholder="Delivery date" min={new Date()} />\n<DateRangePicker placeholder="Stay" />`, render: 'preview' },
     ],
     api: [
       { prop: 'value / defaultValue', type: 'Date | null  ·  { from; to }', desc: '受控值 / 默认值', descEn: 'Controlled / default value' },
@@ -905,7 +905,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/file-input',
     usage: `import { FileInput } from "@/components/ui/file-input"\n\n<FileInput multiple onFilesChange={setFiles} />`,
     examples: [
-      { title: '多文件', titleEn: 'Multiple files', code: `<FileInput\n  multiple\n  accept="image/*"\n  maxSize={5 * 1024 * 1024}\n  hint="PNG or JPG, up to 5 MB"\n  onFilesChange={(files) => console.log(files)}\n  onReject={(files) => toast({ title: files[0].name + ' is too large', type: 'error' })}\n/>`, render: 'preview' },
+      { title: '多文件', titleEn: 'Multiple files', code: `import { FileInput } from "@/components/ui/file-input"\n\n<FileInput\n  multiple\n  accept="image/*"\n  maxSize={5 * 1024 * 1024}\n  hint="PNG or JPG, up to 5 MB"\n  onFilesChange={(files) => console.log(files)}\n  onReject={(files) => toast({ title: files[0].name + ' is too large', type: 'error' })}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'accept / multiple', type: 'string / boolean', desc: '同原生 input[type=file]', descEn: 'Same as native input[type=file]' },
@@ -925,7 +925,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/multi-select',
     usage: `import { MultiSelect } from "@/components/ui/multi-select"\n\n<MultiSelect options={rooms} defaultValue={['living']} />`,
     examples: [
-      { title: '房间标签', titleEn: 'Room tags', code: `<MultiSelect\n  placeholder="Add rooms"\n  defaultValue={['living', 'study']}\n  options={[\n    { value: 'living', label: 'Living room' },\n    { value: 'bedroom', label: 'Bedroom' },\n    { value: 'kitchen', label: 'Kitchen' },\n    { value: 'study', label: 'Study' },\n    { value: 'bath', label: 'Bathroom' },\n  ]}\n/>`, render: 'preview' },
+      { title: '房间标签', titleEn: 'Room tags', code: `import { MultiSelect } from "@/components/ui/multi-select"\n\n<MultiSelect\n  placeholder="Add rooms"\n  defaultValue={['living', 'study']}\n  options={[\n    { value: 'living', label: 'Living room' },\n    { value: 'bedroom', label: 'Bedroom' },\n    { value: 'kitchen', label: 'Kitchen' },\n    { value: 'study', label: 'Study' },\n    { value: 'bath', label: 'Bathroom' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'options', type: '{ value: string; label: string }[]', desc: '选项', descEn: 'Options' },
@@ -941,7 +941,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/tree',
     usage: `import { Tree } from "@/components/ui/tree"\n\n<Tree nodes={nodes} defaultExpanded={['src']} />`,
     examples: [
-      { title: '项目文件', titleEn: 'Project files', code: `<Tree\n  aria-label="Files"\n  defaultExpanded={['src', 'ui']}\n  defaultSelected="button"\n  nodes={[\n    { id: 'src', label: 'src', children: [\n      { id: 'ui', label: 'components/ui', children: [\n        { id: 'button', label: 'button.tsx' },\n        { id: 'card', label: 'card.tsx' },\n      ] },\n      { id: 'css', label: 'flatpack.css' },\n    ] },\n    { id: 'tokens', label: 'tokens', children: [{ id: 'json', label: 'flatpack.tokens.json' }] },\n  ]}\n/>`, render: 'preview' },
+      { title: '项目文件', titleEn: 'Project files', code: `import { Tree } from "@/components/ui/tree"\n\n<Tree\n  aria-label="Files"\n  defaultExpanded={['src', 'ui']}\n  defaultSelected="button"\n  nodes={[\n    { id: 'src', label: 'src', children: [\n      { id: 'ui', label: 'components/ui', children: [\n        { id: 'button', label: 'button.tsx' },\n        { id: 'card', label: 'card.tsx' },\n      ] },\n      { id: 'css', label: 'flatpack.css' },\n    ] },\n    { id: 'tokens', label: 'tokens', children: [{ id: 'json', label: 'flatpack.tokens.json' }] },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'nodes', type: '{ id; label; children?; icon? }[]', desc: '树数据', descEn: 'Tree data' },
@@ -959,7 +959,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/description-list',
     usage: `import { DescriptionList } from "@/components/ui/description-list"\n\n<DescriptionList items={[{ term: 'Order', value: '#1042' }]} />`,
     examples: [
-      { title: '订单信息', titleEn: 'Order details', code: `<DescriptionList\n  items={[\n    { term: 'Order', value: <span className="fp-num">#1042</span> },\n    { term: 'Status', value: <StatusDot status="success">Delivered</StatusDot> },\n    { term: 'Placed', value: <Timestamp date={placedAt} format="datetime" /> },\n    { term: 'Address', value: '88 Century Ave, Shanghai' },\n  ]}\n/>`, render: 'preview' },
+      { title: '订单信息', titleEn: 'Order details', code: `import { DescriptionList } from "@/components/ui/description-list"\nimport { StatusDot } from "@/components/ui/status-dot"\nimport { Timestamp } from "@/components/ui/timestamp"\n\n<DescriptionList\n  items={[\n    { term: 'Order', value: <span className="fp-num">#1042</span> },\n    { term: 'Status', value: <StatusDot status="success">Delivered</StatusDot> },\n    { term: 'Placed', value: <Timestamp date={placedAt} format="datetime" /> },\n    { term: 'Address', value: '88 Century Ave, Shanghai' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'items', type: '{ term: ReactNode; value: ReactNode }[]', desc: '键值对', descEn: 'Pairs' },
@@ -973,7 +973,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/context-menu',
     usage: `import { ContextMenu } from "@/components/ui/context-menu"\n\n<ContextMenu entries={[{ label: 'Rename' }, { type: 'separator' }, { label: 'Delete', danger: true }]}>\n  Right-click here\n</ContextMenu>`,
     examples: [
-      { title: '文件操作', titleEn: 'File actions', code: `<ContextMenu\n  entries={[\n    { label: 'Open', shortcut: '↵' },\n    { label: 'Rename', shortcut: 'F2' },\n    { label: 'Duplicate', shortcut: '⌘D' },\n    { type: 'separator' },\n    { label: 'Delete', shortcut: '⌫', danger: true },\n  ]}\n>\n  Right-click this area\n</ContextMenu>`, render: 'preview' },
+      { title: '文件操作', titleEn: 'File actions', code: `import { ContextMenu } from "@/components/ui/context-menu"\n\n<ContextMenu\n  entries={[\n    { label: 'Open', shortcut: '↵' },\n    { label: 'Rename', shortcut: 'F2' },\n    { label: 'Duplicate', shortcut: '⌘D' },\n    { type: 'separator' },\n    { label: 'Delete', shortcut: '⌫', danger: true },\n  ]}\n>\n  Right-click this area\n</ContextMenu>`, render: 'preview' },
     ],
     api: [
       { prop: 'entries', type: 'MenuEntry[]', desc: '{ label; shortcut?; icon?; danger?; disabled?; onSelect? } 或 { type: "separator" }', descEn: '{ label; shortcut?; icon?; danger?; disabled?; onSelect? } or { type: "separator" }' },
@@ -989,7 +989,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/menubar',
     usage: `import { Menubar } from "@/components/ui/menubar"\n\n<Menubar menus={[{ label: 'File', entries: [{ label: 'New' }] }]} />`,
     examples: [
-      { title: '编辑器菜单', titleEn: 'Editor menus', code: `<Menubar\n  menus={[\n    { label: 'File', entries: [{ label: 'New', shortcut: '⌘N' }, { label: 'Open…', shortcut: '⌘O' }, { type: 'separator' }, { label: 'Export' }] },\n    { label: 'Edit', entries: [{ label: 'Undo', shortcut: '⌘Z' }, { label: 'Redo', shortcut: '⇧⌘Z' }] },\n    { label: 'View', entries: [{ label: 'Zoom in', shortcut: '⌘+' }, { label: 'Zoom out', shortcut: '⌘−' }] },\n  ]}\n/>`, render: 'preview' },
+      { title: '编辑器菜单', titleEn: 'Editor menus', code: `import { Menubar } from "@/components/ui/menubar"\n\n<Menubar\n  menus={[\n    { label: 'File', entries: [{ label: 'New', shortcut: '⌘N' }, { label: 'Open…', shortcut: '⌘O' }, { type: 'separator' }, { label: 'Export' }] },\n    { label: 'Edit', entries: [{ label: 'Undo', shortcut: '⌘Z' }, { label: 'Redo', shortcut: '⇧⌘Z' }] },\n    { label: 'View', entries: [{ label: 'Zoom in', shortcut: '⌘+' }, { label: 'Zoom out', shortcut: '⌘−' }] },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'menus', type: '{ label: string; entries: MenuEntry[] }[]', desc: '菜单列表，菜单项同 ContextMenu', descEn: 'Menus; entries as in ContextMenu' },
@@ -1003,7 +1003,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/carousel',
     usage: `import { Carousel } from "@/components/ui/carousel"\n\n<Carousel slides={photos.map((p) => <Image src={p} ratio="16:9" alt="" />)} />`,
     examples: [
-      { title: '商品图', titleEn: 'Product photos', code: `<Carousel\n  aria-label="Armchair photos"\n  slides={[PHOTOS.armchair, PHOTOS.loungeChair, PHOTOS.chair].map((src) => (\n    <Image key={src} src={src} ratio="4:3" alt="Armchair" />\n  ))}\n/>`, render: 'preview' },
+      { title: '商品图', titleEn: 'Product photos', code: `import { Carousel } from "@/components/ui/carousel"\nimport { Image } from "@/components/ui/image"\n\n<Carousel\n  aria-label="Armchair photos"\n  slides={[PHOTOS.armchair, PHOTOS.loungeChair, PHOTOS.chair].map((src) => (\n    <Image key={src} src={src} ratio="4:3" alt="Armchair" />\n  ))}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'slides', type: 'ReactNode[]', desc: '每一页内容', descEn: 'One node per slide' },
@@ -1019,7 +1019,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/lightbox',
     usage: `import { LightboxGallery } from "@/components/ui/lightbox"\n\n<LightboxGallery images={[{ src: '/a.jpg', alt: 'Sofa' }]} />`,
     examples: [
-      { title: '图集', titleEn: 'Gallery', code: `<LightboxGallery\n  columns={3}\n  images={[\n    { src: PHOTOS.livingRoom, alt: 'Living room' },\n    { src: PHOTOS.bedroom, alt: 'Bedroom' },\n    { src: PHOTOS.office, alt: 'Office' },\n  ]}\n/>`, render: 'preview' },
+      { title: '图集', titleEn: 'Gallery', code: `import { LightboxGallery } from "@/components/ui/lightbox"\n\n<LightboxGallery\n  columns={3}\n  images={[\n    { src: PHOTOS.livingRoom, alt: 'Living room' },\n    { src: PHOTOS.bedroom, alt: 'Bedroom' },\n    { src: PHOTOS.office, alt: 'Office' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'images', type: '{ src; alt; thumb? }[]', desc: '图片列表', descEn: 'Images' },
@@ -1037,7 +1037,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/timestamp',
     usage: `import { Timestamp } from "@/components/ui/timestamp"\n\n<Timestamp date={comment.createdAt} />`,
     examples: [
-      { title: '三种格式', titleEn: 'Three formats', code: `<Timestamp date={Date.now() - 3 * 60 * 1000} />\n<Timestamp date={Date.now() - 2 * 86400 * 1000} locale="zh-CN" />\n<Timestamp date="2026-11-20T09:30:00" format="datetime" />`, render: 'preview' },
+      { title: '三种格式', titleEn: 'Three formats', code: `import { Timestamp } from "@/components/ui/timestamp"\n\n<Timestamp date={Date.now() - 3 * 60 * 1000} />\n<Timestamp date={Date.now() - 2 * 86400 * 1000} locale="zh-CN" />\n<Timestamp date="2026-11-20T09:30:00" format="datetime" />`, render: 'preview' },
     ],
     api: [
       { prop: 'date', type: 'Date | string | number', desc: '时间', descEn: 'The time' },
@@ -1053,7 +1053,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/status-dot',
     usage: `import { StatusDot } from "@/components/ui/status-dot"\n\n<StatusDot status="success">Online</StatusDot>`,
     examples: [
-      { title: '四种状态', titleEn: 'Four states', code: `<StatusDot>Running</StatusDot>\n<StatusDot status="success">Delivered</StatusDot>\n<StatusDot status="danger">Failed</StatusDot>\n<StatusDot status="idle">Paused</StatusDot>`, render: 'preview' },
+      { title: '四种状态', titleEn: 'Four states', code: `import { StatusDot } from "@/components/ui/status-dot"\n\n<StatusDot>Running</StatusDot>\n<StatusDot status="success">Delivered</StatusDot>\n<StatusDot status="danger">Failed</StatusDot>\n<StatusDot status="idle">Paused</StatusDot>`, render: 'preview' },
     ],
     api: [
       { prop: 'status', type: '"default" | "success" | "danger" | "idle"', default: '"default"', desc: '状态', descEn: 'Status' },
@@ -1067,7 +1067,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/visually-hidden',
     usage: `import { VisuallyHidden } from "@/components/ui/visually-hidden"\n\n<Button size="icon"><Heart size={16} /><VisuallyHidden>Save</VisuallyHidden></Button>`,
     examples: [
-      { title: '图标按钮', titleEn: 'Icon button', code: `<Button size="icon" variant="outline">\n  <Heart size={16} />\n  <VisuallyHidden>Add to favourites</VisuallyHidden>\n</Button>`, render: 'preview' },
+      { title: '图标按钮', titleEn: 'Icon button', code: `import { Button } from "@/components/ui/button"\nimport { Heart } from "lucide-react"\nimport { VisuallyHidden } from "@/components/ui/visually-hidden"\n\n<Button size="icon" variant="outline">\n  <Heart size={16} />\n  <VisuallyHidden>Add to favourites</VisuallyHidden>\n</Button>`, render: 'preview' },
     ],
     api: [
       { prop: '...props', type: 'HTMLAttributes<HTMLSpanElement>', desc: '原生 span 属性', descEn: 'Native span attributes' },
@@ -1080,8 +1080,8 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/drawer',
     usage: `import { Drawer, DrawerTrigger, DrawerContent, DrawerFooter, DrawerClose } from "@/components/ui/drawer"\n\n<Drawer>\n  <DrawerTrigger>Open</DrawerTrigger>\n  <DrawerContent title="Title" description="Optional">\n    Content\n    <DrawerFooter><DrawerClose>Close</DrawerClose></DrawerFooter>\n  </DrawerContent>\n</Drawer>`,
     examples: [
-      { title: '底部抽屉', titleEn: 'Bottom drawer', code: `<Drawer>\n  <DrawerTrigger>Open drawer</DrawerTrigger>\n  <DrawerContent title="Add to cart" description="Swipe down to close.">\n    Oak side table, 45 × 45 cm.\n    <DrawerFooter>\n      <DrawerClose>Keep browsing</DrawerClose>\n      <DrawerClose render={<Button />}>Add to cart</DrawerClose>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>`, render: 'preview' },
-      { title: '从右侧滑入', titleEn: 'From the right', code: `<Drawer side="right">\n  <DrawerTrigger>Open from the right</DrawerTrigger>\n  <DrawerContent title="Filters">\n    {/* Fields */}\n  </DrawerContent>\n</Drawer>`, render: 'preview' },
+      { title: '底部抽屉', titleEn: 'Bottom drawer', code: `import { Drawer, DrawerTrigger, DrawerContent, DrawerFooter, DrawerClose } from "@/components/ui/drawer"\nimport { Button } from "@/components/ui/button"\n\n<Drawer>\n  <DrawerTrigger>Open drawer</DrawerTrigger>\n  <DrawerContent title="Add to cart" description="Swipe down to close.">\n    Oak side table, 45 × 45 cm.\n    <DrawerFooter>\n      <DrawerClose>Keep browsing</DrawerClose>\n      <DrawerClose render={<Button />}>Add to cart</DrawerClose>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>`, render: 'preview' },
+      { title: '从右侧滑入', titleEn: 'From the right', code: `import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer"\n\n<Drawer side="right">\n  <DrawerTrigger>Open from the right</DrawerTrigger>\n  <DrawerContent title="Filters">\n    {/* Fields */}\n  </DrawerContent>\n</Drawer>`, render: 'preview' },
     ],
     api: [
       { prop: 'side', type: '"bottom" | "top" | "left" | "right"', default: '"bottom"', desc: 'Drawer：从哪条边滑入，同时决定向哪个方向滑动关闭', descEn: 'Drawer: the edge it slides in from, and the swipe direction that closes it' },
@@ -1101,7 +1101,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/form',
     usage: `import { Form } from "@/components/ui/form"\nimport { Field, FieldControl } from "@/components/ui/field"\n\n<Form onFormSubmit={(values) => save(values)}>\n  <Field label="Email" name="email" required>\n    <FieldControl render={<Input type="email" required />} />\n  </Field>\n  <Button type="submit">Save</Button>\n</Form>`,
     examples: [
-      { title: '内置校验 + 服务端错误', titleEn: 'Built-in checks and a server error', code: `<Form errors={errors} onFormSubmit={(v) => submit(v)}>\n  <Field label="Email" name="email" required>\n    <FieldControl render={<Input type="email" required />} />\n  </Field>\n  <Field\n    label="Password"\n    name="password"\n    validate={(v) => (String(v ?? '').length < 8 ? 'Use at least 8 characters.' : null)}\n  >\n    <FieldControl render={<Input type="password" required />} />\n  </Field>\n  <Button type="submit">Create account</Button>\n</Form>`, render: 'preview' },
+      { title: '内置校验 + 服务端错误', titleEn: 'Built-in checks and a server error', code: `import { Form } from "@/components/ui/form"\nimport { Field, FieldControl } from "@/components/ui/field"\nimport { Input } from "@/components/ui/input"\nimport { Button } from "@/components/ui/button"\n\n<Form errors={errors} onFormSubmit={(v) => submit(v)}>\n  <Field label="Email" name="email" required>\n    <FieldControl render={<Input type="email" required />} />\n  </Field>\n  <Field\n    label="Password"\n    name="password"\n    validate={(v) => (String(v ?? '').length < 8 ? 'Use at least 8 characters.' : null)}\n  >\n    <FieldControl render={<Input type="password" required />} />\n  </Field>\n  <Button type="submit">Create account</Button>\n</Form>`, render: 'preview' },
     ],
     api: [
       { prop: 'onFormSubmit', type: '(values, details) => void', desc: '校验全部通过后调用，values 以控件 name 为键', descEn: 'Called once every check passes; values are keyed by control name' },
@@ -1117,7 +1117,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/otp-field',
     usage: `import { OtpField } from "@/components/ui/otp-field"\n\n<OtpField aria-label="Verification code" length={6} onValueComplete={(code) => verify(code)} />`,
     examples: [
-      { title: '6 位，分两组', titleEn: 'Six digits in two groups', code: `<OtpField\n  aria-label="Verification code"\n  length={6}\n  groupSize={3}\n  onValueComplete={(code) => verify(code)}\n/>`, render: 'preview' },
+      { title: '6 位，分两组', titleEn: 'Six digits in two groups', code: `import { OtpField } from "@/components/ui/otp-field"\n\n<OtpField\n  aria-label="Verification code"\n  length={6}\n  groupSize={3}\n  onValueComplete={(code) => verify(code)}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'length', type: 'number', default: '6', desc: '格子数', descEn: 'Number of boxes' },
@@ -1136,7 +1136,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/meter',
     usage: `import { Meter } from "@/components/ui/meter"\n\n<Meter label="Storage used" value={68} showValue />`,
     examples: [
-      { title: '数值与格式', titleEn: 'Values and formats', code: `<Meter label="Storage used" value={68} max={100} showValue format={{ style: 'unit', unit: 'gigabyte' }} />\n<Meter label="Review score" value={0.9} min={0} max={1} showValue format={{ style: 'percent' }} size="lg" />\n<Meter aria-label="Battery" value={20} size="sm" />`, render: 'preview' },
+      { title: '数值与格式', titleEn: 'Values and formats', code: `import { Meter } from "@/components/ui/meter"\n\n<Meter label="Storage used" value={68} max={100} showValue format={{ style: 'unit', unit: 'gigabyte' }} />\n<Meter label="Review score" value={0.9} min={0} max={1} showValue format={{ style: 'percent' }} size="lg" />\n<Meter aria-label="Battery" value={20} size="sm" />`, render: 'preview' },
     ],
     api: [
       { prop: 'value', type: 'number', desc: '当前值', descEn: 'Current value' },
@@ -1153,7 +1153,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/input-group',
     usage: `import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupButton } from "@/components/ui/input-group"\n\n<InputGroup>\n  <InputGroupAddon>https://</InputGroupAddon>\n  <InputGroupInput aria-label="Site" />\n  <InputGroupButton>Copy</InputGroupButton>\n</InputGroup>`,
     examples: [
-      { title: '图标 + 快捷键 / 前缀 + 按钮', titleEn: 'Icon and shortcut / prefix and button', code: `<InputGroup>\n  <InputGroupAddon aria-hidden="true"><Search size={16} /></InputGroupAddon>\n  <InputGroupInput aria-label="Search" placeholder="Search products" />\n  <InputGroupAddon><KbdGroup keys={['⌘', 'K']} /></InputGroupAddon>\n</InputGroup>\n\n<InputGroup>\n  <InputGroupAddon>https://</InputGroupAddon>\n  <InputGroupInput aria-label="Site" defaultValue="flatpack.dev" />\n  <InputGroupButton>Copy</InputGroupButton>\n</InputGroup>`, render: 'preview' },
+      { title: '图标 + 快捷键 / 前缀 + 按钮', titleEn: 'Icon and shortcut / prefix and button', code: `import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupButton } from "@/components/ui/input-group"\nimport { Search } from "lucide-react"\nimport { KbdGroup } from "@/components/ui/kbd"\n\n<InputGroup>\n  <InputGroupAddon aria-hidden="true"><Search size={16} /></InputGroupAddon>\n  <InputGroupInput aria-label="Search" placeholder="Search products" />\n  <InputGroupAddon><KbdGroup keys={['⌘', 'K']} /></InputGroupAddon>\n</InputGroup>\n\n<InputGroup>\n  <InputGroupAddon>https://</InputGroupAddon>\n  <InputGroupInput aria-label="Site" defaultValue="flatpack.dev" />\n  <InputGroupButton>Copy</InputGroupButton>\n</InputGroup>`, render: 'preview' },
     ],
     api: [
       { prop: 'size', type: '"sm" | "md" | "lg"', default: '"md"', desc: 'InputGroup：与 Button、Input 同一套高度', descEn: 'InputGroup: same heights as Button and Input' },
@@ -1169,7 +1169,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/composer',
     usage: `import { Composer } from "@/components/ui/composer"\n\n<Composer placeholder="Ask anything" onSubmit={(text) => send(text)} />`,
     examples: [
-      { title: '带提示与附件按钮', titleEn: 'With a hint and an attach button', code: `<Composer\n  placeholder="Ask anything"\n  loading={busy}\n  onStop={() => abort()}\n  onSubmit={(text) => send(text)}\n  leading={<><Kbd>⏎</Kbd> send · <Kbd>⇧⏎</Kbd> new line</>}\n  actions={<Button size="icon" variant="ghost" aria-label="Attach file"><Paperclip size={16} /></Button>}\n/>`, render: 'preview' },
+      { title: '带提示与附件按钮', titleEn: 'With a hint and an attach button', code: `import { Composer } from "@/components/ui/composer"\nimport { Kbd } from "@/components/ui/kbd"\nimport { Button } from "@/components/ui/button"\n\n<Composer\n  placeholder="Ask anything"\n  loading={busy}\n  onStop={() => abort()}\n  onSubmit={(text) => send(text)}\n  leading={<><Kbd>⏎</Kbd> send · <Kbd>⇧⏎</Kbd> new line</>}\n  actions={<Button size="icon" variant="ghost" aria-label="Attach file"><Paperclip size={16} /></Button>}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'onSubmit', type: '(text: string) => void', desc: '回车或点发送时调用，参数已去掉首尾空白。空内容不会触发', descEn: 'Called on Enter or the send button with trimmed text. Empty text never fires' },
@@ -1188,7 +1188,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/data-table',
     usage: `import { DataTable, type DataTableColumn } from "@/components/ui/data-table"\n\nconst columns: DataTableColumn<Order>[] = [\n  { key: 'customer', header: 'Customer', sortable: true },\n  { key: 'total', header: 'Total', sortable: true, align: 'end', cell: (o) => money(o.total) },\n]\n\n<DataTable aria-label="Orders" columns={columns} data={orders} getRowId={(o) => o.id} />`,
     examples: [
-      { title: '排序、选择与分页', titleEn: 'Sorting, selection and paging', code: `const [selected, setSelected] = useState<string[]>([])\n\n<DataTable\n  aria-label="Orders"\n  columns={[\n    { key: 'id', header: 'Order', sortable: true },\n    { key: 'customer', header: 'Customer', sortable: true },\n    { key: 'status', header: 'Status', cell: (o) => <Badge variant="outline">{o.status}</Badge> },\n    { key: 'total', header: 'Total', sortable: true, align: 'end', cell: (o) => money(o.total) },\n  ]}\n  data={orders}\n  getRowId={(o) => o.id}\n  defaultSort={{ key: 'total', direction: 'desc' }}\n  selectable\n  selected={selected}\n  onSelectedChange={setSelected}\n  pageSize={4}\n/>`, render: 'preview' },
+      { title: '排序、选择与分页', titleEn: 'Sorting, selection and paging', code: `import { DataTable } from "@/components/ui/data-table"\nimport { Badge } from "@/components/ui/badge"\nimport { useState } from "react"\n\nconst [selected, setSelected] = useState<string[]>([])\n\n<DataTable\n  aria-label="Orders"\n  columns={[\n    { key: 'id', header: 'Order', sortable: true },\n    { key: 'customer', header: 'Customer', sortable: true },\n    { key: 'status', header: 'Status', cell: (o) => <Badge variant="outline">{o.status}</Badge> },\n    { key: 'total', header: 'Total', sortable: true, align: 'end', cell: (o) => money(o.total) },\n  ]}\n  data={orders}\n  getRowId={(o) => o.id}\n  defaultSort={{ key: 'total', direction: 'desc' }}\n  selectable\n  selected={selected}\n  onSelectedChange={setSelected}\n  pageSize={4}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'columns', type: 'DataTableColumn<T>[]', desc: '列：key、header；可选 cell（显示）、value（排序取值）、sortable、align、width', descEn: 'Columns: key and header; optional cell (display), value (what sorting compares), sortable, align, width' },
@@ -1209,7 +1209,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/message',
     usage: `import { Message } from "@/components/ui/message"\n\n<Message role="user">Which chairs are low on stock?</Message>\n<Message>Three chairs are below 10 units.</Message>`,
     examples: [
-      { title: '一问一答', titleEn: 'A question and an answer', code: `<Message role="user">Which chairs are low on stock?</Message>\n<Message>\n  <ToolCall name="Searched inventory" detail="3 results" />\n  <p>Three chairs are below 10 units.</p>\n</Message>`, render: 'preview' },
+      { title: '一问一答', titleEn: 'A question and an answer', code: `import { Message } from "@/components/ui/message"\nimport { ToolCall } from "@/components/ui/tool-call"\n\n<Message role="user">Which chairs are low on stock?</Message>\n<Message>\n  <ToolCall name="Searched inventory" detail="3 results" />\n  <p>Three chairs are below 10 units.</p>\n</Message>`, render: 'preview' },
     ],
     api: [
       { prop: 'role', type: '"user" | "assistant"', default: '"assistant"', desc: '谁写的。决定位置和底色', descEn: 'Who wrote it. Sets the side and the ground' },
@@ -1225,7 +1225,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/thinking',
     usage: `import { Thinking } from "@/components/ui/thinking"\n\n<Thinking duration={12}>\n  Checked stock for the three chairs, then read the reorder rule.\n</Thinking>`,
     examples: [
-      { title: '思考中与已完成', titleEn: 'Working and finished', code: `<Thinking status="thinking">\n  Looking for chairs with fewer than 10 units.\n</Thinking>\n<Thinking duration={12}>\n  Checked stock for the three chairs, then read the reorder rule.\n</Thinking>`, render: 'preview' },
+      { title: '思考中与已完成', titleEn: 'Working and finished', code: `import { Thinking } from "@/components/ui/thinking"\n\n<Thinking status="thinking">\n  Looking for chairs with fewer than 10 units.\n</Thinking>\n<Thinking duration={12}>\n  Checked stock for the three chairs, then read the reorder rule.\n</Thinking>`, render: 'preview' },
     ],
     api: [
       { prop: 'status', type: '"thinking" | "done"', default: '"done"', desc: '思考中显示加载指示并默认展开', descEn: 'While thinking it shows a spinner and starts open' },
@@ -1242,7 +1242,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/tool-call',
     usage: `import { ToolCall } from "@/components/ui/tool-call"\n\n<ToolCall name="Searched inventory" detail="3 results" />`,
     examples: [
-      { title: '三种状态', titleEn: 'The three states', code: `<ToolCall status="running" name="Searching inventory" />\n<ToolCall name="Searched inventory" detail="3 results" />\n<ToolCall status="error" name="Edit orders.ts" detail="file is read-only" />`, render: 'preview' },
+      { title: '三种状态', titleEn: 'The three states', code: `import { ToolCall } from "@/components/ui/tool-call"\n\n<ToolCall status="running" name="Searching inventory" />\n<ToolCall name="Searched inventory" detail="3 results" />\n<ToolCall status="error" name="Edit orders.ts" detail="file is read-only" />`, render: 'preview' },
     ],
     api: [
       { prop: 'name', type: 'string', desc: '调用了什么', descEn: 'What was called' },
@@ -1258,7 +1258,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/task-list',
     usage: `import { TaskList } from "@/components/ui/task-list"\n\n<TaskList\n  aria-label="Agent tasks"\n  tasks={[\n    { id: '1', title: 'Read the order export', status: 'done', detail: '2.1s' },\n    { id: '2', title: 'Update reorder rules', status: 'running' },\n  ]}\n/>`,
     examples: [
-      { title: '一次运行的进度', titleEn: 'The progress of one run', code: `<TaskList\n  aria-label="Agent tasks"\n  tasks={[\n    { id: '1', title: 'Read the order export', status: 'done', detail: '2.1s' },\n    { id: '2', title: 'Check stock levels', status: 'failed', detail: 'Timed out' },\n    { id: '3', title: 'Update reorder rules', status: 'running' },\n    { id: '4', title: 'Write the summary', status: 'queued' },\n  ]}\n/>`, render: 'preview' },
+      { title: '一次运行的进度', titleEn: 'The progress of one run', code: `import { TaskList } from "@/components/ui/task-list"\n\n<TaskList\n  aria-label="Agent tasks"\n  tasks={[\n    { id: '1', title: 'Read the order export', status: 'done', detail: '2.1s' },\n    { id: '2', title: 'Check stock levels', status: 'failed', detail: 'Timed out' },\n    { id: '3', title: 'Update reorder rules', status: 'running' },\n    { id: '4', title: 'Write the summary', status: 'queued' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'tasks', type: 'Task[]', desc: '每项：id、title、status（queued / running / done / failed），可选 detail', descEn: 'Each task: id, title, status (queued / running / done / failed) and an optional detail' },
@@ -1273,7 +1273,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/approval',
     usage: `import { Approval } from "@/components/ui/approval"\n\n<Approval\n  title="Delete 12 draft orders?"\n  description="This cannot be undone."\n  onApprove={() => run()}\n  onDeny={() => cancel()}\n/>`,
     examples: [
-      { title: '执行前确认', titleEn: 'Confirm before acting', code: `<Approval\n  title="Delete 12 draft orders?"\n  description="The assistant wants to remove every draft older than 30 days. This cannot be undone."\n  onApprove={() => run()}\n  onDeny={() => cancel()}\n/>`, render: 'preview' },
+      { title: '执行前确认', titleEn: 'Confirm before acting', code: `import { Approval } from "@/components/ui/approval"\n\n<Approval\n  title="Delete 12 draft orders?"\n  description="The assistant wants to remove every draft older than 30 days. This cannot be undone."\n  onApprove={() => run()}\n  onDeny={() => cancel()}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'title / description', type: 'ReactNode', desc: '要做什么，和补充说明', descEn: 'What the assistant wants to do, and a note' },
@@ -1290,7 +1290,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/diff',
     usage: `import { Diff, DiffValue } from "@/components/ui/diff"\n\n<Diff file="rules/armchair.json" patch={patch} />\n<DiffValue from="10" to="6" />`,
     examples: [
-      { title: '代码改动与单元格改动', titleEn: 'A code change and a changed cell', code: `<Diff\n  file="rules/armchair.json"\n  patch={[\n    '@@ -1,3 +1,3 @@',\n    ' {',\n    '-  "reorderPoint": 10,',\n    '+  "reorderPoint": 6,',\n    '   "supplier": "Nordic Wood"',\n    ' }',\n  ].join('\\n')}\n/>\n\n<DiffValue from="10" to="6" />`, render: 'preview' },
+      { title: '代码改动与单元格改动', titleEn: 'A code change and a changed cell', code: `import { Diff, DiffValue } from "@/components/ui/diff"\n\n<Diff\n  file="rules/armchair.json"\n  patch={[\n    '@@ -1,3 +1,3 @@',\n    ' {',\n    '-  "reorderPoint": 10,',\n    '+  "reorderPoint": 6,',\n    '   "supplier": "Nordic Wood"',\n    ' }',\n  ].join('\\n')}\n/>\n\n<DiffValue from="10" to="6" />`, render: 'preview' },
     ],
     api: [
       { prop: 'patch', type: 'string', desc: '统一 diff：以 + 开头是加入，- 是删除，空格是未改动，@@ 行标记一段的开始。有 @@ 行时，开头的 --- / +++ 文件头会被去掉', descEn: 'A unified diff: "+" adds, "-" removes, a space leaves a line as is, and an @@ line starts a section. When the patch has an @@ line, the leading --- / +++ file headers are dropped' },
@@ -1306,7 +1306,7 @@ export const docs: ComponentDoc[] = [
     importPath: '@/components/ui/sources',
     usage: `import { Citation, Sources } from "@/components/ui/sources"\n\n<p>Oak stools are low <Citation n={1} title="Inventory export" href="https://example.com/stock" />.</p>\n<Sources items={[{ title: "Inventory export", href: "https://example.com/stock" }]} />`,
     examples: [
-      { title: '行内引用与来源清单', titleEn: 'Inline citations and the list', code: `<p>\n  The armchair is down to 4 units <Citation n={1} title="Inventory export" href="https://example.com/stock" />\n  and the supplier needs two weeks <Citation n={2} title="Supplier terms" href="https://example.org/terms" />.\n</p>\n<Sources\n  items={[\n    { title: 'Inventory export', href: 'https://example.com/stock' },\n    { title: 'Supplier terms', href: 'https://example.org/terms' },\n  ]}\n/>`, render: 'preview' },
+      { title: '行内引用与来源清单', titleEn: 'Inline citations and the list', code: `import { Citation, Sources } from "@/components/ui/sources"\n\n<p>\n  The armchair is down to 4 units <Citation n={1} title="Inventory export" href="https://example.com/stock" />\n  and the supplier needs two weeks <Citation n={2} title="Supplier terms" href="https://example.org/terms" />.\n</p>\n<Sources\n  items={[\n    { title: 'Inventory export', href: 'https://example.com/stock' },\n    { title: 'Supplier terms', href: 'https://example.org/terms' },\n  ]}\n/>`, render: 'preview' },
     ],
     api: [
       { prop: 'Citation: n', type: 'number', desc: '来源编号，对应 Sources 清单里的序号', descEn: 'The source number, as in the Sources list' },

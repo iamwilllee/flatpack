@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "type": "registry:ui",
+  "title": "Number Input",
+  "description": "Flatpack UI Number Input component.",
+  "dependencies": [
+    "@base-ui/react@1.9.0",
+    "lucide-react@^1.78.0"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/number-input.tsx",
+      "type": "registry:ui",
+      "content": "import { NumberField } from '@base-ui/react/number-field'\nimport { Minus, Plus } from 'lucide-react'\n\nexport type NumberInputProps = Omit<NumberField.Root.Props, 'className' | 'children' | 'render' | 'onValueChange'> & {\n  onValueChange?: (value: number | null) => void\n  /** sm 32 / md 40 / lg 48, same as Button. `default` is an alias of `md`. */\n  size?: 'sm' | 'md' | 'default' | 'lg'\n  className?: string\n  'aria-label'?: string\n  'aria-labelledby'?: string\n  /** Accessible names of the stepper buttons, for localized products. */\n  decrementLabel?: string\n  incrementLabel?: string\n}\n\n/**\n * A number with − / + steppers. Arrow keys and the scroll wheel step too. Controlled (`value`)\n * or uncontrolled (`defaultValue`); Base UI root props (name, required, format, locale…) pass through.\n */\nexport function NumberInput({\n  onValueChange, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, size = 'md',\n  className, decrementLabel = 'Decrease', incrementLabel = 'Increase', ...props\n}: NumberInputProps) {\n  return (\n    <NumberField.Root {...props} onValueChange={(v) => onValueChange?.(v)}>\n      <NumberField.Group data-slot=\"number-input\" data-size={size === 'default' ? 'md' : size} className={className}>\n        <NumberField.Decrement data-slot=\"number-input-step\" aria-label={decrementLabel}><Minus size={16} /></NumberField.Decrement>\n        <NumberField.Input data-slot=\"number-input-field\" aria-label={ariaLabel} aria-labelledby={labelledBy} />\n        <NumberField.Increment data-slot=\"number-input-step\" aria-label={incrementLabel}><Plus size={16} /></NumberField.Increment>\n      </NumberField.Group>\n    </NumberField.Root>\n  )\n}\n"
+    }
+  ]
+}

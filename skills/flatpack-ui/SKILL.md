@@ -19,7 +19,7 @@ Flatpack UI installs through the shadcn CLI. In a target project that has Tailwi
 
 1. Install the theme once. It writes `src/styles/flatpack.css`, which holds the styles of every component:
    ```bash
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/flatpack-theme.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/flatpack-theme.json
    ```
 2. Import it in the entry stylesheet. The file already contains `@import "tailwindcss"`, so use it **in place of** your own Tailwind import:
    ```css
@@ -27,8 +27,8 @@ Flatpack UI installs through the shadcn CLI. In a target project that has Tailwi
    ```
 3. Add each component or block you need. Its dependencies (other Flatpack components, `@base-ui/react`, `lucide-react`, `clsx`, `tailwind-merge`) come with it, with the versions this repo is tested against:
    ```bash
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/button.json
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/login-01.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/button.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/login-01.json
    ```
 4. Remove any stock shadcn `:root` / `.dark` color variables. Flatpack defines its own.
 

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Flatpack UI Tabs component.",
+  "dependencies": [
+    "@base-ui/react@1.9.0"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "type": "registry:ui",
+      "content": "import { Tabs as BaseTabs } from '@base-ui/react/tabs'\n\nexport type TabsProps = Omit<BaseTabs.Root.Props, 'className'> & { className?: string }\n\n/** Controlled (`value` + `onValueChange`) or uncontrolled (`defaultValue`). The active tab is styled from Base UI's data-active. */\nexport function Tabs({ className, ...props }: TabsProps) {\n  return <BaseTabs.Root data-slot=\"tabs\" className={className} {...props} />\n}\n\nexport function TabsList({ className, ...props }: Omit<BaseTabs.List.Props, 'className'> & { className?: string }) {\n  return <BaseTabs.List data-slot=\"tabs-list\" className={className} {...props} />\n}\n\nexport function TabsTrigger({ className, ...props }: Omit<BaseTabs.Tab.Props, 'className'> & { className?: string }) {\n  return <BaseTabs.Tab data-slot=\"tabs-trigger\" className={className} {...props} />\n}\n\n/** Panels stay mounted by default so form state survives a tab switch. Pass keepMounted={false} to unmount. */\nexport function TabsContent({ className, keepMounted = true, ...props }: Omit<BaseTabs.Panel.Props, 'className'> & { className?: string }) {\n  return <BaseTabs.Panel data-slot=\"tabs-content\" keepMounted={keepMounted} className={className} {...props} />\n}\n"
+    }
+  ]
+}

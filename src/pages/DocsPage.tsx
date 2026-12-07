@@ -194,7 +194,7 @@ export default function App() {
         <h2 style={{ fontSize: 'var(--fp-text-lg)', fontWeight: 'var(--fp-weight-semibold)', marginBottom: 'var(--fp-space-3)' }}>{t('docs.figmaTitle')}</h2>
         <p style={{ color: 'var(--fp-muted)', marginBottom: 'var(--fp-space-4)' }}>{t('docs.figmaDesc')}</p>
         <div style={{ display: 'flex', gap: 'var(--fp-space-2)', flexWrap: 'wrap' }}>
-          <a href="./figma/flatpack-tokens.json" download><Button variant="outline">{t('docs.figmaDownload')}</Button></a>
+          <a href={`${REGISTRY_ORIGIN}/figma/flatpack-tokens.json`} download><Button variant="outline">{t('docs.figmaDownload')}</Button></a>
           <a href="./registry.json" target="_blank" rel="noreferrer"><Button variant="outline">{t('docs.viewRegistry')}</Button></a>
           <a href="https://ui.shadcn.com/docs/registry" target="_blank" rel="noreferrer"><Button variant="ghost">{t('docs.registryDocs')} ↗</Button></a>
         </div>

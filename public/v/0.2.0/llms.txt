@@ -1,0 +1,124 @@
+# Flatpack UI
+
+> A React 19 + Base UI + Tailwind CSS 4 component library. Tools on paper: square to read, round to touch; black and white; whitespace. Copy the source into your project; one stylesheet themes everything through data-slot attributes.
+
+Install a component with the shadcn CLI: `npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.0/r/<name>.json`. Install the theme first: `npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.0/r/flatpack-theme.json`, then import it in your entry stylesheet (such as src/index.css). It already includes @import "tailwindcss", so use it in place of your own Tailwind import: `@import "./styles/flatpack.css";`.
+
+## Guides
+
+- [Design language](https://iamwilllee.github.io/flatpack/#/docs): the three rules, tokens, themes and presets
+- [Agent skill](https://github.com/iamwilllee/flatpack/blob/v0.2.0/skills/flatpack-ui/SKILL.md): component list, imports and constraints for coding agents
+- [Full documentation in one file](https://iamwilllee.github.io/flatpack/v/0.2.0/llms-full.txt)
+- [Migrating from shadcn/ui](https://github.com/iamwilllee/flatpack/blob/v0.2.0/MIGRATION.md): renamed props, forms, token map
+
+## Blocks
+
+Whole screens, installed into components/blocks/ with `npx shadcn@latest add <url>`.
+
+- [Agent 01](https://iamwilllee.github.io/flatpack/v/0.2.0/r/agent-01.json): Agent run: a plan with live task states, a log of tool calls, an approval before the destructive step, and a cited summary.
+- [Chat 01](https://iamwilllee.github.io/flatpack/v/0.2.0/r/chat-01.json): Assistant screen: conversation list, messages and a Composer with stop.
+- [Data Table 01](https://iamwilllee.github.io/flatpack/v/0.2.0/r/data-table-01.json): Orders list: search, status chips with counts, a sortable and selectable table, bulk delete.
+- [Login 01](https://iamwilllee.github.io/flatpack/v/0.2.0/r/login-01.json): Sign-in screen: brand panel and a validated email and password form.
+- [Material Selector 01](https://iamwilllee.github.io/flatpack/v/0.2.0/r/material-selector-01.json): Dining chair configurator with four photographed finishes, close-ups, specifications, price and dispatch time.
+- [Settings 01](https://iamwilllee.github.io/flatpack/v/0.2.0/r/settings-01.json): Account settings: section list and a profile form with switches and a toast on save.
+
+## General
+
+- [Button](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/button.md): A button triggers an action.
+- [Primitives](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/primitives.md): Two small parts: Separator, a plain 1px horizontal rule, and Kicker, the grey line of text above a heading.
+- [ChipGroup](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/chip-group.md): A row of separate filter chips with gaps between them (Segmented is one joined bar).
+- [ToggleGroup / ButtonGroup](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/toggle-group.md): Joined toggle buttons; the pressed one turns into an ink block.
+- [Toolbar](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/toolbar.md): Action bar above an editor or table.
+
+## Data display
+
+- [Card](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/card.md): Paperboard surface container built from Card, CardHeader, CardTitle, CardDescription, CardContent and CardFooter.
+- [Badge](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/badge.md): Small label for status and category.
+- [Table](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/table.md): Table with monospace uppercase headers and hover highlight, built for list-style data such as item lists.
+- [Image](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/image.md): Image container with fixed-ratio cropping that falls back to a placeholder when loading fails.
+- [Avatar](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/avatar.md): Avatar.
+- [Empty](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/empty.md): Empty state with a built-in line illustration and customizable title, description and action button.
+- [Statistic](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/statistic.md): Statistic value with a large number, prefix/suffix and trend marker, built for dashboard data.
+- [Collapse](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/collapse.md): Collapsible panels: accordion by default, or enable multiple to keep several panels open at once.
+- [HoverCard](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/hover-card.md): A preview card that appears when hovering a link.
+- [Kbd](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/kbd.md): Keyboard key label: mono face in a 1px hairline box, one box per key.
+- [AvatarGroup](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/avatar-group.md): Overlapping avatars; anything past max collapses into +N.
+- [CodeBlock](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/code-block.md): Code sample with a copy button on a light surface, no border.
+- [Tree](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/tree.md): File tree.
+- [DescriptionList](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/description-list.md): Key / value list (Metadata List in Astryx): grey term on the left, value on the right, hairlines between rows.
+- [Carousel](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/carousel.md): Horizontal slides with scroll snapping; swipe, arrow keys or buttons move it.
+- [Lightbox](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/lightbox.md): Full-screen image viewer: title and count on top, a thumbnail strip below, ← / → to switch, Esc to close.
+- [Timestamp](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/timestamp.md): Relative time ("3 minutes ago") or a localized date.
+- [StatusDot](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/status-dot.md): Status mark.
+- [Meter](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/meter.md): A value inside a known range, such as disk used or a score.
+- [DataTable](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/data-table.md): A table for one array of rows: click a header to sort (ascending, descending, off), select rows, page through and show an empty state.
+
+## Data entry
+
+- [Input / Label](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/input.md): Text input and label.
+- [Select](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/select.md): Select menu with a custom listbox that closes on an outside click or ESC; supports controlled and uncontrolled use.
+- [Checkbox](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/checkbox.md): Checkbox with checked, unchecked and indeterminate states, plus a disabled state.
+- [RadioGroup](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/radio.md): Radio group with mutually exclusive options inside the group; individual options can be disabled.
+- [Switch](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/switch.md): Switch for boolean settings that take effect immediately.
+- [Textarea](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/textarea.md): Multi-line input.
+- [Field / Fieldset](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/field.md): Wraps one control with its label, help text and error, wiring up aria for you.
+- [NumberInput](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/number-input.md): Numeric input for quantities and prices, with − / + steppers.
+- [Slider](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/slider.md): Range input.
+- [Combobox](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/combobox.md): A select you can type into (Typeahead).
+- [Calendar](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/calendar.md): Month grid for a single date or a range.
+- [DatePicker / DateRange](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/date-picker.md): An input-style trigger with a popover calendar.
+- [FileInput](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/file-input.md): Drop zone: a dashed frame that turns solid ink while dragging.
+- [MultiSelect](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/multi-select.md): Multi-value tag input (Tokenizer).
+- [Form](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/form.md): A form with validation.
+- [OtpField](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/otp-field.md): One-time code entry: a row of single-character boxes.
+- [InputGroup](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/input-group.md): One frame around an input with icons, units, shortcuts and buttons inside.
+
+## Feedback
+
+- [Dialog](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/dialog.md): Modal dialog rendered into a portal on body; closes on ESC or an overlay click.
+- [Sheet](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/sheet.md): Right-side drawer rendered in a portal.
+- [Alert](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/alert.md): Inline alert with four semantic variants; a 3px color bar on the left marks the type and the primary color stays untouched.
+- [Skeleton](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/skeleton.md): Skeleton placeholder with a subtle shimmer; SkeletonText quickly builds multi-line text placeholders.
+- [Tooltip](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/tooltip.md): Tooltip that appears on hover or focus, with top and bottom placement.
+- [Progress](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/progress.md): Progress bar in three sizes, optionally showing a label and a percentage.
+- [Popover](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/popover.md): Popover card anchored to its trigger that closes on an outside click.
+- [AlertDialog](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/alert-dialog.md): A modal that needs an explicit answer, such as "Delete this?".
+- [Toast](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/toast.md): Operation feedback in the bottom-right corner; closes after 4 s and pauses on hover.
+- [Reveal](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/reveal.md): Entrance motion (opt-in): add data-reveal to an element and it fades in on load or when scrolled to.
+- [Spinner](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/spinner.md): Loading: three small squares light up in turn, opacity only.
+- [Drawer](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/drawer.md): A panel that slides in from a screen edge and closes with a swipe.
+
+## Navigation
+
+- [Tabs](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/tabs.md): Tab switching, composed of Tabs / TabsList / TabsTrigger / TabsContent.
+- [DropdownMenu](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/dropdown-menu.md): Dropdown menu that closes on an outside click; composed of Trigger / Content / Item / Separator.
+- [Sidebar](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/sidebar.md): Side navigation, composed of Sidebar / SidebarSection / SidebarItem.
+- [Breadcrumb](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/breadcrumb.md): Breadcrumb navigation that shows where the current page sits in the hierarchy.
+- [Steps](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/steps.md): Step indicator with done / current / upcoming states and a vertical rail — the core component for task flows.
+- [Segmented](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/segmented.md): Segmented control for mutually exclusive choices; lighter than Tabs and ideal for switching views.
+- [Pagination](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/pagination.md): Pagination that computes page numbers and inserts ellipses; supports controlled and uncontrolled use.
+- [CommandPalette](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/command-palette.md): Search panel opened with ⌘K / Ctrl+K.
+- [ContextMenu](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/context-menu.md): Right-click menu (long-press on touch).
+- [Menubar](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/menubar.md): Desktop-style menu bar: File, Edit, View… Once one is open, hovering moves to its neighbours.
+
+## Layout
+
+- [Divider](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/divider.md): Divider in horizontal, vertical and labeled forms.
+- [BorderBeam](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/border-beam.md): Optional decorative component: an ink line that travels along a container border.
+- [Masonry](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/masonry.md): Waterfall layout: each item drops into the shortest column, with responsive columns and gutters.
+- [ScrollArea](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/scroll-area.md): Custom scroll container: a thin square scrollbar that appears on hover or while scrolling and takes no content width.
+
+## Utility
+
+- [VisuallyHidden](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/visually-hidden.md): Text hidden on screen but still read by screen readers.
+
+## AI
+
+- [Composer](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/composer.md): The message box of a chat or assistant screen: a textarea that grows with its text, an action bar and a send button.
+- [Message](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/message.md): One turn of a conversation: an avatar and the content.
+- [Thinking](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/thinking.md): The assistant's reasoning, folded under one line so the answer stays in front.
+- [ToolCall](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/tool-call.md): A tool call or code edit as one compact chip in the middle of a message: a status icon, a name and a short detail in the mono face.
+- [TaskList](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/task-list.md): What an agent is working on, one row per task with its state: queued, running, done or failed.
+- [Approval](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/approval.md): A question the assistant asks before it acts, placed in the message flow.
+- [Diff](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/diff.md): What the assistant changed.
+- [Sources](https://iamwilllee.github.io/flatpack/v/0.2.0/docs/sources.md): The sources an answer was built from.

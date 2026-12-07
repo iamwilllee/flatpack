@@ -19,7 +19,7 @@ Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://bas
 1. 安装主题。它会写入 `src/styles/flatpack.css`，所有组件的样式都在这个文件里：
 
    ```bash
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/flatpack-theme.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/flatpack-theme.json
    ```
 
 2. 在入口样式文件里引入它。这个文件已经引入了 Tailwind，所以用它替换你原来的 `@import "tailwindcss"`：
@@ -31,8 +31,8 @@ Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://bas
 3. 添加组件或区块。它们依赖的其他 Flatpack 组件、`@base-ui/react` 和 `lucide-react` 会一起装上，版本和本仓库测试时用的一致：
 
    ```bash
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/button.json
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/login-01.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/button.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/login-01.json
    ```
 
 4. 删掉 shadcn 默认的 `:root` / `.dark` 颜色变量，Flatpack 有自己的一套。
@@ -51,7 +51,7 @@ Flatpack UI 是一个 React 组件库。交互部分基于 [Base UI](https://bas
   ```json
   {
     "registries": {
-      "@flatpack": "https://iamwilllee.github.io/flatpack/r/{name}.json"
+      "@flatpack": "https://iamwilllee.github.io/flatpack/v/0.2.1/r/{name}.json"
     }
   }
   ```
@@ -141,15 +141,21 @@ npm run test:registry  # 把 registry 装进一个全新的 Vite 项目并构建
 - **组件文档。** `src/site/componentDocs.ts` 是文档页、`llms.txt` 和每个组件 Markdown 的来源。改了组件的 props，要同步改它和技能文件；单元测试会检查技能文件是否列全了所有组件，以及里面的代码示例能否通过类型检查。
 - **Registry。** `npm run build:registry` 生成 `registry.json` 和 `public/r/*.json`。依赖都写成完整 URL，CLI 不会误装 shadcn 自带的同名组件；npm 依赖的版本按 `package.json` 里声明的范围写入。
 
-每次推送到 `main`，CI 会跑单元测试和浏览器测试，然后把站点部署到 GitHub Pages。registry 安装检查每周跑一次。
+每次推送到 `main`，CI 会跑单元测试和浏览器测试，然后把站点部署到 GitHub Pages。部署前会校验快照，并用空项目分别安装当前版和上一版；每周还会复查上游依赖变化。
 
 ## 路线图
 
 - [x] 组件、区块和整站示例
-- [x] shadcn registry、Figma tokens 和三套主题
+- [x] shadcn registry、Figma tokens 和六套主题
 - [x] AI：llms.txt、每个组件的 Markdown、Agent 技能、shadcn MCP、AI 组件和区块
 - [x] CI 里的 registry 安装检查
 - [ ] Vue 和 Solid 版本
+
+## 版本发布
+
+变更与升级说明见[更新日志](./CHANGELOG.md)。生产项目从 `/v/<版本>/r/` 安装，并提交业务项目的依赖锁文件。无版本号的入口跟随最新版。
+
+发版时更新包版本、安装链接和日志，运行 `npm run build`，再运行 `node scripts/release-snapshot.mjs`。提交新增的 `public/v/` 快照及其 SHA-256 清单。主分支部署后，验证新旧版本地址，再给已部署的提交打标签，并用同一条日志发布 Release。回滚官网时在主分支恢复应用代码，保留所有已公开的快照目录。
 
 ## 许可证
 

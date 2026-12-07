@@ -1,0 +1,1044 @@
+{
+  "$description": "Flatpack UI design tokens, generated from tokens/flatpack.tokens.json. Import with the Tokens Studio plugin.",
+  "$license": "MIT",
+  "global": {
+    "gray": {
+      "0": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "1": {
+        "value": "#fafafa",
+        "type": "color"
+      },
+      "2": {
+        "value": "#f5f5f5",
+        "type": "color"
+      },
+      "3": {
+        "value": "#e5e5e5",
+        "type": "color"
+      },
+      "4": {
+        "value": "#a3a3a3",
+        "type": "color"
+      },
+      "5": {
+        "value": "#6b6b6b",
+        "type": "color"
+      },
+      "6": {
+        "value": "#525252",
+        "type": "color"
+      },
+      "7": {
+        "value": "#262626",
+        "type": "color"
+      },
+      "8": {
+        "value": "#0a0a0a",
+        "type": "color"
+      },
+      "9": {
+        "value": "#000000",
+        "type": "color"
+      }
+    },
+    "fontSize": {
+      "xs": {
+        "value": "12",
+        "type": "fontSizes"
+      },
+      "sm": {
+        "value": "14",
+        "type": "fontSizes"
+      },
+      "base": {
+        "value": "16",
+        "type": "fontSizes"
+      },
+      "lg": {
+        "value": "20",
+        "type": "fontSizes"
+      },
+      "xl": {
+        "value": "28",
+        "type": "fontSizes"
+      },
+      "2xl": {
+        "value": "40",
+        "type": "fontSizes"
+      },
+      "3xl": {
+        "value": "64",
+        "type": "fontSizes"
+      },
+      "4xl": {
+        "value": "96",
+        "type": "fontSizes"
+      }
+    },
+    "lineHeight": {
+      "body": {
+        "value": "160%",
+        "type": "lineHeights"
+      },
+      "heading": {
+        "value": "110.00000000000001%",
+        "type": "lineHeights"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "value": "400",
+        "type": "fontWeights"
+      },
+      "medium": {
+        "value": "500",
+        "type": "fontWeights"
+      },
+      "semibold": {
+        "value": "600",
+        "type": "fontWeights"
+      }
+    },
+    "fontFamily": {
+      "sans": {
+        "value": "Noto Sans SC",
+        "type": "fontFamilies"
+      },
+      "mono": {
+        "value": "IBM Plex Mono",
+        "type": "fontFamilies"
+      }
+    },
+    "letterSpacing": {
+      "display": {
+        "value": "-0.02em",
+        "type": "letterSpacing"
+      }
+    },
+    "spacing": {
+      "1": {
+        "value": "4",
+        "type": "spacing"
+      },
+      "2": {
+        "value": "8",
+        "type": "spacing"
+      },
+      "3": {
+        "value": "12",
+        "type": "spacing"
+      },
+      "4": {
+        "value": "16",
+        "type": "spacing"
+      },
+      "5": {
+        "value": "24",
+        "type": "spacing"
+      },
+      "6": {
+        "value": "32",
+        "type": "spacing"
+      },
+      "7": {
+        "value": "48",
+        "type": "spacing"
+      },
+      "8": {
+        "value": "64",
+        "type": "spacing"
+      },
+      "9": {
+        "value": "96",
+        "type": "spacing"
+      },
+      "10": {
+        "value": "128",
+        "type": "spacing"
+      }
+    },
+    "borderRadius": {
+      "control": {
+        "value": "9999",
+        "type": "borderRadius",
+        "description": "可点的单行小件（直角预设下为 0）"
+      },
+      "surface": {
+        "value": "0",
+        "type": "borderRadius",
+        "description": "承载内容的面，默认 0，主题可以改成小圆角"
+      },
+      "floating": {
+        "value": "20",
+        "type": "borderRadius",
+        "description": "浮在页面上的层（弹窗、菜单、Toast）和多行的输入框（Textarea、Composer、多选框），默认 20px，直角预设下为 0"
+      },
+      "round": {
+        "value": "50%",
+        "type": "borderRadius",
+        "description": "头像、单选圆点"
+      }
+    },
+    "borderWidth": {
+      "default": {
+        "value": "1",
+        "type": "borderWidth"
+      }
+    },
+    "sizing": {
+      "control-sm": {
+        "value": "32",
+        "type": "sizing"
+      },
+      "control-md": {
+        "value": "40",
+        "type": "sizing"
+      },
+      "control-lg": {
+        "value": "48",
+        "type": "sizing"
+      },
+      "icon": {
+        "value": "16",
+        "type": "sizing"
+      },
+      "page-max": {
+        "value": "1280",
+        "type": "sizing",
+        "description": "页面容器最大宽度：顶栏、页面、页脚共用，左右边对齐"
+      }
+    }
+  },
+  "light": {
+    "bg": {
+      "value": "{gray.0}",
+      "type": "color",
+      "description": "页面底色"
+    },
+    "surface": {
+      "value": "{gray.2}",
+      "type": "color",
+      "description": "抬升面、占位图"
+    },
+    "line": {
+      "value": "{gray.3}",
+      "type": "color",
+      "description": "唯一的线色"
+    },
+    "line-strong": {
+      "value": "{gray.4}",
+      "type": "color",
+      "description": "输入框、悬停时的边框"
+    },
+    "muted": {
+      "value": "{gray.5}",
+      "type": "color",
+      "description": "次要文字（只有这一个）"
+    },
+    "ink": {
+      "value": "{gray.8}",
+      "type": "color",
+      "description": "文字、边框强调"
+    },
+    "accent": {
+      "value": "{ink}",
+      "type": "color",
+      "description": "主按钮、选中、激活态、焦点框。默认就是墨色，主题可以换成品牌色"
+    },
+    "on-accent": {
+      "value": "{bg}",
+      "type": "color",
+      "description": "强调色上的文字和图标"
+    },
+    "danger": {
+      "value": "#c62828",
+      "type": "color",
+      "description": "错误，只用于文字和图标"
+    },
+    "success": {
+      "value": "#2e7d32",
+      "type": "color",
+      "description": "成功，只用于文字和图标"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.4)",
+      "type": "color",
+      "description": "弹窗背后的遮罩"
+    },
+    "shadowPop": {
+      "value": "0 8px 24px rgba(0, 0, 0, 0.12)",
+      "type": "boxShadow",
+      "description": "只给 Dialog、Popover、Select、Dropdown、Tooltip 这类浮层"
+    }
+  },
+  "dark": {
+    "bg": {
+      "value": "{gray.9}",
+      "type": "color",
+      "description": "页面底色"
+    },
+    "surface": {
+      "value": "{gray.8}",
+      "type": "color",
+      "description": "抬升面、占位图"
+    },
+    "line": {
+      "value": "{gray.7}",
+      "type": "color",
+      "description": "唯一的线色"
+    },
+    "line-strong": {
+      "value": "{gray.6}",
+      "type": "color",
+      "description": "输入框、悬停时的边框"
+    },
+    "muted": {
+      "value": "{gray.4}",
+      "type": "color",
+      "description": "次要文字（只有这一个）"
+    },
+    "ink": {
+      "value": "{gray.1}",
+      "type": "color",
+      "description": "文字、边框强调"
+    },
+    "accent": {
+      "value": "{ink}",
+      "type": "color",
+      "description": "主按钮、选中、激活态、焦点框。默认就是墨色，主题可以换成品牌色"
+    },
+    "on-accent": {
+      "value": "{bg}",
+      "type": "color",
+      "description": "强调色上的文字和图标"
+    },
+    "danger": {
+      "value": "#ef5350",
+      "type": "color",
+      "description": "错误，只用于文字和图标"
+    },
+    "success": {
+      "value": "#66bb6a",
+      "type": "color",
+      "description": "成功，只用于文字和图标"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.7)",
+      "type": "color",
+      "description": "弹窗背后的遮罩"
+    },
+    "shadowPop": {
+      "value": "0 8px 24px rgba(0, 0, 0, 0.6)",
+      "type": "boxShadow",
+      "description": "只给 Dialog、Popover、Select、Dropdown、Tooltip 这类浮层"
+    }
+  },
+  "density-compact": {
+    "space-1": {
+      "value": "4",
+      "type": "spacing"
+    },
+    "space-2": {
+      "value": "6",
+      "type": "spacing"
+    },
+    "space-3": {
+      "value": "8",
+      "type": "spacing"
+    },
+    "space-4": {
+      "value": "12",
+      "type": "spacing"
+    },
+    "space-5": {
+      "value": "16",
+      "type": "spacing"
+    },
+    "space-6": {
+      "value": "24",
+      "type": "spacing"
+    },
+    "space-7": {
+      "value": "32",
+      "type": "spacing"
+    },
+    "space-8": {
+      "value": "48",
+      "type": "spacing"
+    },
+    "space-9": {
+      "value": "64",
+      "type": "spacing"
+    },
+    "space-10": {
+      "value": "96",
+      "type": "spacing"
+    },
+    "control-sm": {
+      "value": "28",
+      "type": "sizing"
+    },
+    "control-md": {
+      "value": "32",
+      "type": "sizing"
+    },
+    "control-lg": {
+      "value": "40",
+      "type": "sizing"
+    }
+  },
+  "density-roomy": {
+    "space-1": {
+      "value": "4",
+      "type": "spacing"
+    },
+    "space-2": {
+      "value": "8",
+      "type": "spacing"
+    },
+    "space-3": {
+      "value": "16",
+      "type": "spacing"
+    },
+    "space-4": {
+      "value": "20",
+      "type": "spacing"
+    },
+    "space-5": {
+      "value": "32",
+      "type": "spacing"
+    },
+    "space-6": {
+      "value": "40",
+      "type": "spacing"
+    },
+    "space-7": {
+      "value": "64",
+      "type": "spacing"
+    },
+    "space-8": {
+      "value": "80",
+      "type": "spacing"
+    },
+    "space-9": {
+      "value": "128",
+      "type": "spacing"
+    },
+    "space-10": {
+      "value": "160",
+      "type": "spacing"
+    },
+    "control-sm": {
+      "value": "36",
+      "type": "sizing"
+    },
+    "control-md": {
+      "value": "44",
+      "type": "sizing"
+    },
+    "control-lg": {
+      "value": "56",
+      "type": "sizing"
+    }
+  },
+  "theme-industrial-light": {
+    "bg": {
+      "value": "#191d20",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#24282a",
+      "type": "color"
+    },
+    "line": {
+      "value": "#424647",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#787b7b",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#b5b7b5",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#f1f3ef",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#ff731a",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "2",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "2",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "8",
+      "type": "borderRadius"
+    }
+  },
+  "theme-industrial-dark": {
+    "bg": {
+      "value": "#141616",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#202222",
+      "type": "color"
+    },
+    "line": {
+      "value": "#414242",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#7b7d7d",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#bdbebe",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#ffc098",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    }
+  },
+  "theme-verdant-light": {
+    "bg": {
+      "value": "#f8f9f7",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#f0f2ee",
+      "type": "color"
+    },
+    "line": {
+      "value": "#e1e6df",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#c3ccc1",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#656f66",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#202722",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#236b4b",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#c3453d",
+      "type": "color"
+    },
+    "success": {
+      "value": "#2e7d32",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(20, 26, 22, 0.4)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "10",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "10",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "16",
+      "type": "borderRadius"
+    }
+  },
+  "theme-verdant-dark": {
+    "panel-bg": {
+      "value": "#1b231d",
+      "type": "color"
+    },
+    "bg": {
+      "value": "#141a16",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#1b231d",
+      "type": "color"
+    },
+    "line": {
+      "value": "#323d33",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#4c5a4d",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#a1ada0",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#edf0ea",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#a6d4aa",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#16271b",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#f38c85",
+      "type": "color"
+    },
+    "success": {
+      "value": "#66bb6a",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.7)",
+      "type": "color"
+    }
+  },
+  "theme-cream-light": {
+    "bg": {
+      "value": "#fffaef",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#f6f0e5",
+      "type": "color"
+    },
+    "line": {
+      "value": "#dbd4ca",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#aca39a",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#776b63",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#42342d",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#995d46",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#952b30",
+      "type": "color"
+    },
+    "success": {
+      "value": "#316643",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "999",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "16",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "16",
+      "type": "borderRadius"
+    }
+  },
+  "theme-cream-dark": {
+    "bg": {
+      "value": "#211d1b",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#2c2826",
+      "type": "color"
+    },
+    "line": {
+      "value": "#4b4745",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#837f7c",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#c1beb9",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#fffcf7",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#d1b6ac",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    }
+  },
+  "theme-bauhaus-light": {
+    "bg": {
+      "value": "#f2f2f2",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#e6e6e6",
+      "type": "color"
+    },
+    "line": {
+      "value": "#cccccc",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#939393",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#555555",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#171719",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#1745c5",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#952b30",
+      "type": "color"
+    },
+    "success": {
+      "value": "#316643",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "2",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "0",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "8",
+      "type": "borderRadius"
+    }
+  },
+  "theme-bauhaus-dark": {
+    "bg": {
+      "value": "#141414",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#201f1f",
+      "type": "color"
+    },
+    "line": {
+      "value": "#40403e",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#7a7976",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#bab9b5",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#fbf9f3",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#97abe5",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#151515",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#ffaca6",
+      "type": "color"
+    },
+    "success": {
+      "value": "#a8dbbc",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.42)",
+      "type": "color"
+    }
+  },
+  "theme-paperink-light": {
+    "bg": {
+      "value": "#ede9e4",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#e5e1d9",
+      "type": "color"
+    },
+    "line": {
+      "value": "#cbc6bd",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#868780",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#555b58",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#1f2729",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#1f2729",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#ede9e4",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#903d36",
+      "type": "color"
+    },
+    "success": {
+      "value": "#3f604a",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(31, 39, 41, 0.44)",
+      "type": "color"
+    },
+    "radius-control": {
+      "value": "999",
+      "type": "borderRadius"
+    },
+    "radius-surface": {
+      "value": "0",
+      "type": "borderRadius"
+    },
+    "radius-floating": {
+      "value": "8",
+      "type": "borderRadius"
+    }
+  },
+  "theme-paperink-dark": {
+    "bg": {
+      "value": "#1f2729",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#293132",
+      "type": "color"
+    },
+    "line": {
+      "value": "#424a49",
+      "type": "color"
+    },
+    "line-strong": {
+      "value": "#808782",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#b8bbb2",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#ede9e4",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#ede9e4",
+      "type": "color"
+    },
+    "on-accent": {
+      "value": "#1f2729",
+      "type": "color"
+    },
+    "danger": {
+      "value": "#e6a09a",
+      "type": "color"
+    },
+    "success": {
+      "value": "#adccaf",
+      "type": "color"
+    },
+    "scrim": {
+      "value": "rgba(0, 0, 0, 0.52)",
+      "type": "color"
+    }
+  },
+  "gray-warm": {
+    "0": {
+      "value": "#ffffff",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "1": {
+      "value": "#fafaf9",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "2": {
+      "value": "#f5f5f4",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "3": {
+      "value": "#e7e5e4",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "4": {
+      "value": "#a8a29e",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "5": {
+      "value": "#78716c",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "6": {
+      "value": "#57534e",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "7": {
+      "value": "#292524",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "8": {
+      "value": "#0c0a09",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    },
+    "9": {
+      "value": "#000000",
+      "type": "color",
+      "description": "可选暖灰，替换 global.gray"
+    }
+  },
+  "$themes": [],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "light",
+      "dark",
+      "density-compact",
+      "density-roomy",
+      "gray-warm",
+      "theme-industrial-light",
+      "theme-industrial-dark",
+      "theme-verdant-light",
+      "theme-verdant-dark",
+      "theme-cream-light",
+      "theme-cream-dark",
+      "theme-bauhaus-light",
+      "theme-bauhaus-dark",
+      "theme-paperink-light",
+      "theme-paperink-dark"
+    ]
+  }
+}

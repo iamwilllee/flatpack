@@ -59,8 +59,8 @@ export function InlineDemo({ id, variant }: { id: string; variant: number }) {
     case 'card':
       return (
         <Card style={{ width: 300 }}>
-          <CardHeader><CardTitle>Minimal side table</CardTitle><CardDescription>Aluminum / 65 × 65 cm</CardDescription></CardHeader>
-          <CardContent><div style={{ height: 60, background: 'var(--fp-surface)', }} /></CardContent>
+          <CardHeader><CardTitle>Walnut dining chair</CardTitle><CardDescription>Walnut / natural linen</CardDescription></CardHeader>
+          <CardContent><Image ratio="4:3" alt="Walnut dining chair" src={import.meta.env.BASE_URL + "v/0.2.1/examples/chair.webp"} /></CardContent>
           <CardFooter><strong style={{ fontSize: 'var(--fp-text-base)' }}>¥ 499</strong><Button size="sm">Add to cart</Button></CardFooter>
         </Card>
       )
@@ -74,7 +74,7 @@ export function InlineDemo({ id, variant }: { id: string; variant: number }) {
     case 'tabs':
       return <div style={{ width: '100%', maxWidth: 360 }}><Tabs defaultValue="spec"><TabsList><TabsTrigger value="spec">Specs</TabsTrigger><TabsTrigger value="review">Reviews</TabsTrigger><TabsTrigger value="care">Care</TabsTrigger></TabsList><TabsContent value="spec">Solid pine frame, holds up to 30 kg.</TabsContent><TabsContent value="review">Takes ten minutes to assemble.</TabsContent><TabsContent value="care">Wipe with a soft cloth.</TabsContent></Tabs></div>
     case 'sheet':
-      return <Sheet><SheetTrigger>Cart (2)</SheetTrigger><SheetContent title="Cart"><div style={{ padding: 'var(--fp-space-3) 0', fontSize: 'var(--fp-text-xs)' }}>Minimal side table · ¥ 499</div><Button style={{ width: '100%' }}>Checkout</Button></SheetContent></Sheet>
+      return <Sheet><SheetTrigger>Cart (2)</SheetTrigger><SheetContent title="Cart"><div style={{ padding: 'var(--fp-space-3) 0', fontSize: 'var(--fp-text-xs)' }}>Walnut dining chair · ¥ 499</div><Button style={{ width: '100%' }}>Checkout</Button></SheetContent></Sheet>
     case 'dropdown-menu':
       return <DropdownMenu><DropdownMenuTrigger>Category</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>Living room</DropdownMenuItem><DropdownMenuItem>Bedroom</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem>Office and study</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
     case 'table':

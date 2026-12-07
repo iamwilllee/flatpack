@@ -19,7 +19,7 @@ You need React 19, Tailwind CSS 4 and TypeScript.
 1. Install the theme. It writes `src/styles/flatpack.css`, which holds the styles of every component:
 
    ```bash
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/flatpack-theme.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/flatpack-theme.json
    ```
 
 2. Import it in your entry stylesheet. The file already imports Tailwind, so it replaces your own `@import "tailwindcss"`:
@@ -31,8 +31,8 @@ You need React 19, Tailwind CSS 4 and TypeScript.
 3. Add components or blocks. Their dependencies (other Flatpack components, `@base-ui/react`, `lucide-react`) come with them, at the versions this repo is tested against:
 
    ```bash
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/button.json
-   npx shadcn@latest add https://iamwilllee.github.io/flatpack/r/login-01.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/button.json
+   npx shadcn@latest add https://iamwilllee.github.io/flatpack/v/0.2.1/r/login-01.json
    ```
 
 4. Remove any stock shadcn `:root` / `.dark` color variables. Flatpack defines its own.
@@ -51,7 +51,7 @@ Pick one or combine them.
   ```json
   {
     "registries": {
-      "@flatpack": "https://iamwilllee.github.io/flatpack/r/{name}.json"
+      "@flatpack": "https://iamwilllee.github.io/flatpack/v/0.2.1/r/{name}.json"
     }
   }
   ```
@@ -141,15 +141,21 @@ npm run test:registry  # installs the registry into a fresh Vite project and bui
 - **Component docs.** `src/site/componentDocs.ts` drives the docs pages, `llms.txt` and the per-component Markdown. When you change a component's props, update it and the skill; unit tests check that the skill lists every component and that its code samples type-check.
 - **Registry.** `npm run build:registry` writes `registry.json` and `public/r/*.json`. Dependencies are full URLs, so the CLI never fetches shadcn's own component of the same name, and npm versions are pinned to the ranges in `package.json`.
 
-CI runs the unit and browser tests on every push to `main`, then deploys the site to GitHub Pages. The registry install check runs weekly.
+CI runs the unit and browser tests on every push to `main`, then deploys the site to GitHub Pages. Before deployment, CI verifies the snapshot and installs both the current and previous release into clean projects. A weekly check also catches upstream dependency changes.
 
 ## Roadmap
 
 - [x] Components, blocks and full-site templates
-- [x] shadcn registry, Figma tokens and three themes
+- [x] shadcn registry, Figma tokens and six themes
 - [x] AI: llms.txt, per-component Markdown, agent skill, shadcn MCP, AI components and blocks
 - [x] Registry install check in CI
 - [ ] Vue and Solid versions
+
+## Releases
+
+See [the changelog](./CHANGELOG.md) for changes and upgrade notes. Install from `/v/<version>/r/` and commit the consuming project's package lock. Unversioned URLs follow the latest release.
+
+To cut a release, update the package version, install links and changelog, run `npm run build`, then `node scripts/release-snapshot.mjs`. Commit the new snapshot under `public/v/`. Each snapshot includes its SHA-256 manifest. Deploy from main, verify both version URLs, then tag the deployed commit and publish its changelog entry. To roll back the site, restore the working application on main and keep all published snapshot directories.
 
 ## License
 

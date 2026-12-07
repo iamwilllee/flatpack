@@ -109,3 +109,32 @@ test('selected sidebar text and icon stay legible in both color schemes', async 
     expect(colors.icon).toBe(colors.label)
   }
 })
+
+test('home and component pages render when storage is blocked', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new DOMException('Storage blocked', 'SecurityError') },
+  }))
+  for (const route of ['/', '/components/select']) {
+    await page.goto('/#' + route)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  }
+})
+
+test('Card handoff includes versioned example dependencies and image', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/#/components/card')
+  await page.getByRole('button', { name: 'Copy for Agent' }).click()
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  for (const item of ['card', 'button', 'image']) expect(text).toMatch(new RegExp('/v/\\d+\\.\\d+\\.\\d+/r/' + item + '\\.json'))
+  expect(text).toContain('import { Card')
+  expect(text).toContain('/examples/chair.webp')
+})
+
+test('a stale lazy chunk reloads once and preserves the requested route', async ({ page }) => {
+  await page.goto('/#/components/select')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Select')
+  await page.evaluate(() => window.dispatchEvent(new Event('vite:preloadError', { cancelable: true })))
+  await expect(page).toHaveURL(/\?fp-reloaded=1#\/components\/select$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Select')
+  expect(await page.evaluate(() => window.dispatchEvent(new Event('vite:preloadError', { cancelable: true })))).toBe(true)
+})

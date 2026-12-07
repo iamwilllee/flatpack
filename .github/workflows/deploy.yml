@@ -16,9 +16,12 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -30,13 +33,46 @@ jobs:
       # Build last: `npm test` rebuilds the site (vite build empties dist/), which would delete llms.txt,
       # sitemap.xml and docs/*.md that the full build writes after vite.
       - run: npm run build
+      - name: Verify release snapshot and preserve published versions
+        env:
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          node scripts/release-snapshot.mjs --verify
+          if [[ -n "$PREVIOUS" && ! "$PREVIOUS" =~ ^0+$ ]]; then
+            for dir in $(git ls-tree --name-only "$PREVIOUS:public/v" 2>/dev/null || true); do
+              git diff --exit-code "$PREVIOUS" HEAD -- "public/v/$dir" || exit 1
+            done
+          fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
+  install:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        release: [current, previous]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install and compile from frozen registry
+        env:
+          RELEASE: ${{ matrix.release }}
+        run: |
+          if [[ "$RELEASE" == previous ]]; then
+            export FLATPACK_TEST_VERSION=$(ls public/v | sort -V | tail -2 | head -1)
+          fi
+          npm run test:registry
+
   deploy:
-    needs: build
+    needs: [build, install]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

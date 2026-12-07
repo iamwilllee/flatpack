@@ -11,6 +11,7 @@ import os from 'node:os'
 import path from 'node:path'
 import http from 'node:http'
 import { spawn } from 'node:child_process'
+import { transform } from 'esbuild'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'flatpack-e2e-'))
@@ -49,12 +50,31 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': 'application/json' }).end(fs.readFileSync(file))
 })
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
-const ORIGIN = `http://127.0.0.1:${server.address().port}/flatpack`
+const version = process.env.FLATPACK_TEST_VERSION || pkg.version
+const releasePath = '/v/' + version
+const origin = 'https://iamwilllee.github.io/flatpack' + releasePath
+const ORIGIN = `http://127.0.0.1:${server.address().port}/flatpack${releasePath}`
 
 let failed = null
 try {
-  step('build the registry')
-  await run('node', ['scripts/build-registry.mjs'], { cwd: ROOT, env: { ...process.env, FLATPACK_ORIGIN: ORIGIN, FLATPACK_OUT: SITE } })
+  step('serve the frozen registry ' + version)
+  const release = path.join(ROOT, 'public/v', version)
+  const manifest = JSON.parse(fs.readFileSync(path.join(release, 'manifest.json')))
+  const { createHash } = await import('node:crypto')
+  for (const [file, expected] of Object.entries(manifest.sha256)) {
+    const bytes = fs.readFileSync(path.join(release, file))
+    if (createHash('sha256').update(bytes).digest('hex') !== expected) throw Error('Checksum mismatch: ' + file)
+    if (!file.startsWith('r/')) continue
+    const item = JSON.parse(bytes)
+    // Mirror only the origin. A floating or cross-version dependency must fail the gate.
+    item.registryDependencies = (item.registryDependencies ?? []).map(url => {
+      if (!url.startsWith(origin + '/r/')) throw Error('Unpinned dependency: ' + url)
+      return ORIGIN + url.slice(origin.length)
+    })
+    const target = path.join(SITE, releasePath, file)
+    fs.mkdirSync(path.dirname(target), { recursive: true })
+    fs.writeFileSync(target, JSON.stringify(item))
+  }
 
   step('create an empty Vite project')
   write('package.json', JSON.stringify({
@@ -87,7 +107,7 @@ export default defineConfig({ plugins: [react(), tailwindcss()], resolve: { alia
   await run('npm', ['install', '--no-audit', '--no-fund'], { cwd: APP })
 
   step('shadcn add: theme, components, block')
-  for (const name of ['flatpack-theme', 'button', 'sidebar', 'primitives', 'dropdown-menu', 'data-table-01', 'login-01', 'material-selector-01',
+  for (const name of ['flatpack-theme', 'button', 'card', 'image', 'sidebar', 'primitives', 'dropdown-menu', 'data-table-01', 'login-01', 'material-selector-01',
     // Used by examples/project-overview, the page an agent built from SKILL.md.
     'input', 'badge', 'avatar', 'segmented', 'select', 'statistic', 'status-dot', 'field', 'form', 'dialog', 'toast',
     // The AI group.
@@ -140,6 +160,21 @@ createRoot(document.getElementById('root')!).render(
   </>,
 )
 `)
+  if (version === pkg.version) {
+    async function readModule(name) {
+      const source = fs.readFileSync(path.join(ROOT, 'src/site', name + '.ts'), 'utf8')
+      const { code } = await transform(source, { loader: 'ts', format: 'esm' })
+      return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'))
+    }
+    const { selectSamples, buttonSamples } = await readModule('recommendedExamples')
+    const { docs } = await readModule('componentDocs')
+    const samples = [false, true].flatMap(zh => [...buttonSamples(zh), ...selectSamples(zh)])
+    samples.push(...docs.find(doc => doc.id === 'card').examples)
+    for (const [index, sample] of samples.entries()) {
+      const [imports, ...body] = sample.code.split('\n\n')
+      write(`src/recommended-${index}.tsx`, imports + '\nexport default function Example() { return (' + body.join('\n\n') + ') }\n')
+    }
+  }
   await run('npx', ['tsc', '--noEmit'], { cwd: APP })
   await run('npx', ['vite', 'build'], { cwd: APP })
 
@@ -168,7 +203,7 @@ createRoot(document.getElementById('root')!).render(
   const unknown = [...new Set([...exampleSrc.matchAll(/var\((--fp-[a-z0-9-]+)/g)].map((m) => m[1]))].filter((v) => !defined.has(v))
   if (unknown.length) throw new Error(`examples/project-overview uses undefined tokens: ${unknown.join(', ')}`)
   // Re-adding a component must not offer to overwrite the theme (no component lists it as a dependency).
-  const registry = JSON.parse(fs.readFileSync(path.join(SITE, '..', 'flatpack', 'registry.json'), 'utf8'))
+  const registry = JSON.parse(fs.readFileSync(path.join(release, 'registry.json'), 'utf8'))
   const withTheme = registry.items.filter((i) => i.type === 'registry:ui' && (i.registryDependencies ?? []).some((d) => d.includes('flatpack-theme')))
   if (withTheme.length) throw new Error(`these items depend on flatpack-theme: ${withTheme.map((i) => i.name).join(', ')}`)
   console.log('  all checks passed')

@@ -77,6 +77,7 @@ function AppShell() {
             <Separator />
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--fp-space-2)', paddingTop: 'var(--fp-space-5)' }}>
               <span className="fp-label">{t('app.footerA')}</span>
+              <a className="fp-label" href="https://github.com/iamwilllee/flatpack/blob/main/CHANGELOG.md">{t('app.changelog')}</a>
               <span className="fp-label">{t('app.footerB')}</span>
             </div>
           </footer>
